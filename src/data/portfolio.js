@@ -1,5 +1,5 @@
 // Portfolio data generated from Cloudinary folders
-// Generated: 2026-12-04T18:09:21.902478Z
+// Generated: 2026-12-04T18:10:36.693876Z
 
 const CLOUDINARY_BASE_URL = 'https://res.cloudinary.com/g55oyjhn/image/upload/f_auto,q_auto,c_limit';
 const cloudinaryUrl = (path) => {
@@ -79,7 +79,7 @@ export const categories = [
     "id": "ky-yeu",
     "label": "Kỷ Yếu",
     "mode": "art",
-    "cover": cloudinaryUrl("/20210525-DSC01694") ,
+    "cover": cloudinaryUrl("/DSC03310") ,
     "items": [
       {
         "id": "ky-yeu-0",

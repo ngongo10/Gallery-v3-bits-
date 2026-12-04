@@ -271,6 +271,7 @@ def main():
     preferred_covers = {
         'chan-dung': '/Still_2026-09-05_010136_1.4.1',
         'grass': '/20210505-DSC00913',
+        'ky-yeu': '/DSC03310',
         'run-away': '/IMG20240619111217',
         'tiec-bai-bien-cos': '/20210505-DSC00939',
         'tomoyo-cos': '/DSC01244',
