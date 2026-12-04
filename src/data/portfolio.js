@@ -1,5 +1,5 @@
 // Portfolio data generated from Cloudinary folders
-// Generated: 2026-12-04T18:10:36.693876Z
+// Generated: 2026-12-04T18:20:43.782189Z
 
 const CLOUDINARY_BASE_URL = 'https://res.cloudinary.com/g55oyjhn/image/upload/f_auto,q_auto,c_limit';
 const cloudinaryUrl = (path) => {
@@ -253,7 +253,7 @@ export const categories = [
       },
       {
         "id": "ky-yeu-34",
-        "image": cloudinaryUrl("/DSC03286") ,
+        "image": cloudinaryUrl("/DSC03286-Edit-Recovered-Edit") ,
         "caption": "Kỷ Yếu #35",
       },
       {
@@ -263,7 +263,7 @@ export const categories = [
       },
       {
         "id": "ky-yeu-36",
-        "image": cloudinaryUrl("/DSC03322-Edit") ,
+        "image": cloudinaryUrl("/DSC03322_2") ,
         "caption": "Kỷ Yếu #37",
       },
     ]
@@ -1029,7 +1029,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-34",
-    "image": cloudinaryUrl("/DSC03286") ,
+    "image": cloudinaryUrl("/DSC03286-Edit-Recovered-Edit") ,
     "title": "Kỷ Yếu #35",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -1045,7 +1045,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-36",
-    "image": cloudinaryUrl("/DSC03322-Edit") ,
+    "image": cloudinaryUrl("/DSC03322_2") ,
     "title": "Kỷ Yếu #37",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
