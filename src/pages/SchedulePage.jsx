@@ -111,23 +111,67 @@ const SchedulePage = () => {
   }, []);
 
   const [viewDate, setViewDate] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1));
-  const [dayConfigs, setDayConfigs] = useState(() => ({
-    [formatDateKey(today.getFullYear(), today.getMonth(), today.getDate())]: {
-      slot: TIME_SLOTS[0],
-      pkgId: PACKAGES[0].id,
-    },
-  }));
+  const [dayConfigs, setDayConfigs] = useState(() => {
+    try {
+      const saved = localStorage.getItem('schedule_day_configs');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === 'object') return parsed;
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    return {
+      [formatDateKey(today.getFullYear(), today.getMonth(), today.getDate())]: {
+        slot: TIME_SLOTS[0],
+        pkgId: PACKAGES[0].id,
+      },
+    };
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('schedule_day_configs', JSON.stringify(dayConfigs));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [dayConfigs]);
   const dragRef = useRef(null);
   const [bookedDates, setBookedDates] = useState(() => new Set());
   const [showBookingForm, setShowBookingForm] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
-  const [formData, setFormData] = useState({
-    fullName: '',
-    phone: '',
-    bookingType: PACKAGES[0].id,
+  const [formData, setFormData] = useState(() => {
+    try {
+      const saved = localStorage.getItem('schedule_form_data');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === 'object') {
+          return {
+            fullName: parsed.fullName || '',
+            phone: parsed.phone || '',
+            bookingType: parsed.bookingType || PACKAGES[0].id,
+          };
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    return {
+      fullName: '',
+      phone: '',
+      bookingType: PACKAGES[0].id,
+    };
   });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('schedule_form_data', JSON.stringify(formData));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [formData]);
   const [showCursorDemo, setShowCursorDemo] = useState(() => {
     if (typeof window === 'undefined') return false;
     return !localStorage.getItem('schedule_cursor_demo_seen');
