@@ -6,11 +6,38 @@ const WEEKDAYS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 const TIME_SLOTS = ['Buổi sáng', 'Buổi chiều', 'Cả ngày'];
 
 const PACKAGES = [
-  { id: 'pkg-chup', name: 'Gói chụp cơ bản', price: '399.000🐟/buổi · Ưu đãi 149.000🐟/h' },
-  { id: 'pkg-theo-yeu-cau', name: 'Gói chụp theo yêu cầu', price: 'Từ 499.000🐟/buổi · Ưu đãi 209.000🐟/h' },
-  { id: 'pkg-video', name: 'Gói quay video', price: '299.000 🐟 / buổi' },
-  { id: 'pkg-cinematic', name: 'Gói Cinematic', price: 'Từ 1.899.000 🐟' },
+  {
+    id: 'pkg-chup',
+    name: 'Gói chụp cơ bản',
+    sessionPrice: '399.000 🐟 / buổi',
+    fullDayPrice: '699.000 🐟 / cả ngày',
+    note: 'Ưu đãi giờ: 149.000🐟/h',
+  },
+  {
+    id: 'pkg-theo-yeu-cau',
+    name: 'Gói chụp theo yêu cầu',
+    sessionPrice: 'Từ 499.000 🐟 / buổi',
+    fullDayPrice: 'Từ 899.000 🐟 / cả ngày',
+    note: 'Ưu đãi giờ: 209.000🐟/h',
+  },
+  {
+    id: 'pkg-video',
+    name: 'Gói quay video',
+    sessionPrice: '299.000 🐟 / buổi',
+    fullDayPrice: '549.000 🐟 / cả ngày',
+  },
+  {
+    id: 'pkg-cinematic',
+    name: 'Gói Cinematic',
+    sessionPrice: 'Từ 1.899.000 🐟 / buổi',
+    fullDayPrice: 'Từ 3.299.000 🐟 / cả ngày',
+  },
 ];
+
+function getPackagePrice(pkgId, slot) {
+  const pkg = PACKAGES.find((p) => p.id === pkgId) || PACKAGES[0];
+  return slot === 'Cả ngày' ? pkg.fullDayPrice : pkg.sessionPrice;
+}
 
 const ICS_URL =
   import.meta.env.VITE_GOOGLE_CALENDAR_ICS_URL ||
@@ -48,12 +75,13 @@ const SchedulePage = () => {
   }, []);
 
   const [viewDate, setViewDate] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1));
-  const [selectedDates, setSelectedDates] = useState(() => new Set([
-    formatDateKey(today.getFullYear(), today.getMonth(), today.getDate()),
-  ]));
+  const [dayConfigs, setDayConfigs] = useState(() => ({
+    [formatDateKey(today.getFullYear(), today.getMonth(), today.getDate())]: {
+      slot: TIME_SLOTS[0],
+      pkgId: PACKAGES[0].id,
+    },
+  }));
   const dragRef = useRef(null);
-  const [selectedSlot, setSelectedSlot] = useState(TIME_SLOTS[0]);
-  const [selectedPkg, setSelectedPkg] = useState(PACKAGES[0]);
   const [bookedDates, setBookedDates] = useState(() => new Set());
   const [showCursorDemo, setShowCursorDemo] = useState(() => {
     if (typeof window === 'undefined') return false;
@@ -131,12 +159,12 @@ const SchedulePage = () => {
       const drag = dragRef.current;
       if (!drag?.active) return;
       if (!drag.dragged && drag.startKey) {
-        setSelectedDates((prev) => {
-          const next = new Set(prev);
-          if (next.has(drag.startKey)) {
-            next.delete(drag.startKey);
+        setDayConfigs((prev) => {
+          const next = { ...prev };
+          if (next[drag.startKey]) {
+            delete next[drag.startKey];
           } else {
-            next.add(drag.startKey);
+            next[drag.startKey] = { slot: TIME_SLOTS[0], pkgId: PACKAGES[0].id };
           }
           return next;
         });
@@ -148,16 +176,37 @@ const SchedulePage = () => {
     return () => window.removeEventListener('pointerup', handlePointerUp);
   }, []);
 
-  const selectedDateLabel = useMemo(() => {
-    if (selectedDates.size === 0) return 'Chưa chọn ngày';
-    const sorted = Array.from(selectedDates).sort();
-    const formatted = sorted.map((key) => {
-      const [y, m, d] = key.split('-');
-      return sorted.length === 1 ? `${d}/${m}/${y}` : `${d}/${m}`;
+  const sortedSelectedKeys = useMemo(
+    () => Object.keys(dayConfigs).sort(),
+    [dayConfigs]
+  );
+
+  const updateDayConfig = (dateKey, patch) => {
+    setDayConfigs((prev) => {
+      if (!prev[dateKey]) return prev;
+      return {
+        ...prev,
+        [dateKey]: { ...prev[dateKey], ...patch },
+      };
     });
-    if (sorted.length === 1) return formatted[0];
-    return `${sorted.length} ngày (${formatted.join(', ')})`;
-  }, [selectedDates]);
+  };
+
+  const removeDayConfig = (dateKey) => {
+    setDayConfigs((prev) => {
+      const next = { ...prev };
+      delete next[dateKey];
+      return next;
+    });
+  };
+
+  const selectedDateLabel = useMemo(() => {
+    if (sortedSelectedKeys.length === 0) return 'Chưa chọn ngày';
+    if (sortedSelectedKeys.length === 1) {
+      const [y, m, d] = sortedSelectedKeys[0].split('-');
+      return `${d}/${m}/${y}`;
+    }
+    return `${sortedSelectedKeys.length} ngày đã chọn`;
+  }, [sortedSelectedKeys]);
 
   const renderMonthGrid = (targetDate) => {
     const y = targetDate.getFullYear();
@@ -186,7 +235,7 @@ const SchedulePage = () => {
             const isPast = cellDate < today;
             const dateKey = formatDateKey(y, m, day);
             const isBooked = bookedDates.has(dateKey);
-            const isSelected = !isBooked && selectedDates.has(dateKey);
+            const isSelected = !isBooked && Boolean(dayConfigs[dateKey]);
 
             return (
               <button
@@ -200,7 +249,7 @@ const SchedulePage = () => {
                     active: true,
                     dragged: false,
                     startKey: dateKey,
-                    action: selectedDates.has(dateKey) ? 'remove' : 'add',
+                    action: dayConfigs[dateKey] ? 'remove' : 'add',
                   };
                   if (showCursorDemo) dismissCursorDemo();
                 }}
@@ -208,14 +257,18 @@ const SchedulePage = () => {
                   const drag = dragRef.current;
                   if (!drag?.active || isPast || isBooked) return;
                   drag.dragged = true;
-                  setSelectedDates((prev) => {
-                    const next = new Set(prev);
+                  setDayConfigs((prev) => {
+                    const next = { ...prev };
                     if (drag.action === 'add') {
-                      next.add(drag.startKey);
-                      next.add(dateKey);
+                      if (!next[drag.startKey]) {
+                        next[drag.startKey] = { slot: TIME_SLOTS[0], pkgId: PACKAGES[0].id };
+                      }
+                      if (!next[dateKey]) {
+                        next[dateKey] = { slot: TIME_SLOTS[0], pkgId: PACKAGES[0].id };
+                      }
                     } else {
-                      next.delete(drag.startKey);
-                      next.delete(dateKey);
+                      delete next[drag.startKey];
+                      delete next[dateKey];
                     }
                     return next;
                   });
@@ -286,6 +339,57 @@ const SchedulePage = () => {
               </span>
             </div>
 
+            {sortedSelectedKeys.length > 0 && (
+              <div className="schedule-selected-list">
+                <div className="schedule-section-label" style={{ marginBottom: 4 }}>
+                  Chi tiết từng ngày đã chọn (chọn buổi &amp; gói riêng)
+                </div>
+                {sortedSelectedKeys.map((dateKey) => {
+                  const cfg = dayConfigs[dateKey];
+                  const [y, m, d] = dateKey.split('-');
+                  const priceText = getPackagePrice(cfg.pkgId, cfg.slot);
+                  return (
+                    <div key={dateKey} className="schedule-selected-row">
+                      <span className="schedule-selected-date">{d}/{m}/{y}</span>
+                      <div className="schedule-selected-controls">
+                        {TIME_SLOTS.map((slot) => (
+                          <button
+                            key={slot}
+                            type="button"
+                            onClick={() => updateDayConfig(dateKey, { slot })}
+                            className={`schedule-slot-mini${cfg.slot === slot ? ' is-active' : ''}`}
+                          >
+                            {slot}
+                          </button>
+                        ))}
+                        <select
+                          className="schedule-pkg-select"
+                          value={cfg.pkgId}
+                          onChange={(e) => updateDayConfig(dateKey, { pkgId: e.target.value })}
+                          aria-label={`Chọn gói cho ngày ${d}/${m}/${y}`}
+                        >
+                          {PACKAGES.map((pkg) => (
+                            <option key={pkg.id} value={pkg.id}>
+                              {pkg.name}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <span className="schedule-row-price">{priceText}</span>
+                      <button
+                        type="button"
+                        className="schedule-remove-btn"
+                        onClick={() => removeDayConfig(dateKey)}
+                        aria-label={`Hủy ngày ${d}/${m}/${y}`}
+                      >
+                        ×
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
             {showCursorDemo && (
               <div className="schedule-demo-cursor" aria-hidden="true">
                 <span className="schedule-demo-ripple" />
@@ -310,49 +414,42 @@ const SchedulePage = () => {
 
           <section className="schedule-card">
             <div className="schedule-card-head">
-              <h2 className="schedule-card-title">Chi phí &amp; Đặt lịch</h2>
+              <h2 className="schedule-card-title">Bảng giá tham khảo (Theo buổi vs Cả ngày)</h2>
             </div>
 
-            <div className="schedule-section-label">Khung giờ dự kiến</div>
-            <div className="schedule-slots">
-              {TIME_SLOTS.map((slot) => (
-                <button
-                  key={slot}
-                  type="button"
-                  onClick={() => setSelectedSlot(slot)}
-                  className={`schedule-slot-btn${selectedSlot === slot ? ' is-active' : ''}`}
-                >
-                  {slot}
-                </button>
-              ))}
-            </div>
-
-            <div className="schedule-section-label">Chọn gói dịch vụ</div>
             <div className="schedule-packages-grid">
               {PACKAGES.map((pkg) => (
-                <button
-                  key={pkg.id}
-                  type="button"
-                  onClick={() => setSelectedPkg(pkg)}
-                  className={`schedule-pkg-card${selectedPkg.id === pkg.id ? ' is-active' : ''}`}
-                >
+                <div key={pkg.id} className="schedule-pkg-card">
                   <span className="schedule-pkg-name">{pkg.name}</span>
-                  <span className="schedule-pkg-price">{pkg.price}</span>
-                </button>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '12px' }}>
+                    <span><strong>Theo buổi:</strong> <span className="schedule-pkg-price">{pkg.sessionPrice}</span></span>
+                    <span><strong>Cả ngày:</strong> <span className="schedule-pkg-price">{pkg.fullDayPrice}</span></span>
+                    {pkg.note && <span style={{ opacity: 0.65 }}>{pkg.note}</span>}
+                  </div>
+                </div>
               ))}
             </div>
 
             <div className="schedule-bottom-bar">
               <div className="schedule-summary" style={{ marginBottom: 0, flex: '1 1 280px' }}>
-                <div><strong>Ngày chọn:</strong> {selectedDateLabel} ({selectedSlot})</div>
-                <div><strong>Gói:</strong> {selectedPkg.name} · {selectedPkg.price}</div>
+                <div><strong>Lịch đã chọn:</strong> {selectedDateLabel}</div>
+                {sortedSelectedKeys.length > 0 && (
+                  <div style={{ opacity: 0.8, marginTop: 2 }}>
+                    {sortedSelectedKeys.map((k) => {
+                      const [y, m, d] = k.split('-');
+                      const c = dayConfigs[k];
+                      const p = PACKAGES.find((x) => x.id === c.pkgId)?.name;
+                      return `${d}/${m}: ${c.slot} (${p})`;
+                    }).join(' · ')}
+                  </div>
+                )}
               </div>
               <div className="schedule-bottom-actions">
-                {selectedDates.size > 0 && (
+                {sortedSelectedKeys.length > 0 && (
                   <button
                     type="button"
                     className="schedule-guide-trigger"
-                    onClick={() => setSelectedDates(new Set())}
+                    onClick={() => setDayConfigs({})}
                   >
                     Bỏ chọn
                   </button>
