@@ -42,8 +42,10 @@ function getPackagePrice(pkgId, slot) {
 const ICS_URL =
   import.meta.env.VITE_GOOGLE_CALENDAR_ICS_URL ||
   'https://calendar.google.com/calendar/ical/jubisataka138%40gmail.com/public/basic.ics';
-const TELEGRAM_BOT_TOKEN = import.meta.env.VITE_TELEGRAM_BOT_TOKEN || '';
-const TELEGRAM_CHAT_ID = import.meta.env.VITE_TELEGRAM_CHAT_ID || '';
+const TELEGRAM_BOT_TOKEN =
+  import.meta.env.VITE_TELEGRAM_BOT_TOKEN ||
+  '9114210515:AAF-IPgKzflAX0GMQblz-WCjqk7M7wNzr6I';
+const TELEGRAM_CHAT_ID = import.meta.env.VITE_TELEGRAM_CHAT_ID || '8921344502';
 
 function formatDateKey(year, monthIndex, day) {
   const mm = String(monthIndex + 1).padStart(2, '0');
