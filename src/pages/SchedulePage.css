@@ -482,6 +482,112 @@
   border-color: rgba(255, 255, 255, 0.14);
 }
 
+/* ─── Booking Form Modal ─── */
+.schedule-form-modal {
+  width: 100%;
+  max-width: 440px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  border-radius: 22px;
+  padding: 26px;
+  background: #ffffff;
+  color: #0a0a0c;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="dark"] .schedule-form-modal {
+  background: #141720;
+  color: #f4f4f5;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.schedule-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.schedule-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.schedule-field-label {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.78;
+}
+
+.schedule-input,
+.schedule-select {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: rgba(15, 23, 42, 0.03);
+  color: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.18s ease;
+  box-sizing: border-box;
+}
+
+.schedule-input:focus,
+.schedule-select:focus {
+  border-color: #3b82f6;
+}
+
+[data-theme="dark"] .schedule-input,
+[data-theme="dark"] .schedule-select {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .schedule-select option {
+  background: #141720;
+  color: #f4f4f5;
+}
+
+.schedule-form-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.schedule-btn-secondary {
+  padding: 13px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[data-theme="dark"] .schedule-btn-secondary {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.schedule-btn-primary {
+  padding: 13px 16px;
+  border-radius: 999px;
+  border: none;
+  background: #60a5fa;
+  color: #0a0a0c;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.schedule-btn-primary:hover {
+  opacity: 0.92;
+}
+
 .schedule-pkg-btn {
   display: flex;
   align-items: center;

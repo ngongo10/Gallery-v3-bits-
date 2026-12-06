@@ -83,6 +83,15 @@ const SchedulePage = () => {
   }));
   const dragRef = useRef(null);
   const [bookedDates, setBookedDates] = useState(() => new Set());
+  const [showBookingForm, setShowBookingForm] = useState(false);
+  const [formSubmitted, setFormSubmitted] = useState(false);
+  const [formData, setFormData] = useState({
+    fullName: '',
+    company: '',
+    phone: '',
+    productLink: '',
+    bookingType: PACKAGES[0].id,
+  });
   const [showCursorDemo, setShowCursorDemo] = useState(() => {
     if (typeof window === 'undefined') return false;
     return !localStorage.getItem('schedule_cursor_demo_seen');
@@ -285,8 +294,19 @@ const SchedulePage = () => {
     );
   };
 
-  const handleBookZalo = () => {
-    window.open('https://zalo.me/0348007036', '_blank', 'noopener,noreferrer');
+  const handleOpenBookingForm = () => {
+    const firstPkgId =
+      sortedSelectedKeys.length > 0
+        ? dayConfigs[sortedSelectedKeys[0]].pkgId
+        : PACKAGES[0].id;
+    setFormData((prev) => ({ ...prev, bookingType: firstPkgId }));
+    setFormSubmitted(false);
+    setShowBookingForm(true);
+  };
+
+  const handleSubmitBooking = (e) => {
+    e.preventDefault();
+    setFormSubmitted(true);
   };
 
   return (
@@ -454,14 +474,125 @@ const SchedulePage = () => {
                     Bỏ chọn
                   </button>
                 )}
-                <button type="button" className="schedule-cta" onClick={handleBookZalo}>
-                  Đặt lịch &amp; Chốt giờ qua Zalo
+                <button type="button" className="schedule-cta" onClick={handleOpenBookingForm}>
+                  Đặt lịch &amp; Chốt giá
                 </button>
               </div>
             </div>
           </section>
         </div>
       </div>
+      {showBookingForm && (
+        <div className="schedule-guide-backdrop" onClick={() => setShowBookingForm(false)}>
+          <div className="schedule-form-modal" onClick={(e) => e.stopPropagation()}>
+            <h2 className="schedule-guide-title">Để lại thông tin</h2>
+            <p className="schedule-guide-desc">Chúng tôi sẽ liên hệ lại</p>
+
+            {formSubmitted ? (
+              <div style={{ padding: '12px 0' }}>
+                <div className="schedule-summary" style={{ marginBottom: 20 }}>
+                  <div><strong>Đã ghi nhận thông tin!</strong></div>
+                  <div style={{ marginTop: 6, opacity: 0.85 }}>
+                    Cảm ơn {formData.fullName || 'bạn'}, chúng tôi sẽ liên hệ qua số {formData.phone || 'điện thoại'} trong thời gian sớm nhất.
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="schedule-btn-primary"
+                  style={{ width: '100%' }}
+                  onClick={() => setShowBookingForm(false)}
+                >
+                  Đóng
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmitBooking}>
+                <div className="schedule-form-fields">
+                  <label className="schedule-field">
+                    <span className="schedule-field-label">Họ và tên</span>
+                    <input
+                      type="text"
+                      required
+                      className="schedule-input"
+                      value={formData.fullName}
+                      onChange={(e) => setFormData((p) => ({ ...p, fullName: e.target.value }))}
+                    />
+                  </label>
+
+                  <label className="schedule-field">
+                    <span className="schedule-field-label">Công ty / thương hiệu</span>
+                    <input
+                      type="text"
+                      className="schedule-input"
+                      value={formData.company}
+                      onChange={(e) => setFormData((p) => ({ ...p, company: e.target.value }))}
+                    />
+                  </label>
+
+                  <label className="schedule-field">
+                    <span className="schedule-field-label">Số điện thoại</span>
+                    <input
+                      type="tel"
+                      required
+                      className="schedule-input"
+                      value={formData.phone}
+                      onChange={(e) => setFormData((p) => ({ ...p, phone: e.target.value }))}
+                    />
+                  </label>
+
+                  <label className="schedule-field">
+                    <span className="schedule-field-label">Tên hoặc link sản phẩm</span>
+                    <input
+                      type="text"
+                      className="schedule-input"
+                      value={formData.productLink}
+                      onChange={(e) => setFormData((p) => ({ ...p, productLink: e.target.value }))}
+                    />
+                  </label>
+
+                  <label className="schedule-field">
+                    <span className="schedule-field-label">Ngày booking dự kiến</span>
+                    <input
+                      type="text"
+                      readOnly
+                      className="schedule-input"
+                      value={selectedDateLabel}
+                    />
+                  </label>
+
+                  <label className="schedule-field">
+                    <span className="schedule-field-label">Loại booking dự kiến</span>
+                    <select
+                      className="schedule-select"
+                      value={formData.bookingType}
+                      onChange={(e) => setFormData((p) => ({ ...p, bookingType: e.target.value }))}
+                    >
+                      {PACKAGES.map((pkg) => (
+                        <option key={pkg.id} value={pkg.id}>
+                          {pkg.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+
+                <div className="schedule-form-actions">
+                  <button
+                    type="button"
+                    className="schedule-btn-secondary"
+                    onClick={() => setShowBookingForm(false)}
+                  >
+                    Đóng
+                  </button>
+                  <button type="submit" className="schedule-btn-primary">
+                    Gửi
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };
