@@ -11,6 +11,8 @@ const PACKAGES = [
     name: 'Gói chụp cơ bản',
     sessionPrice: '399.000 🐟 / buổi',
     fullDayPrice: '699.000 🐟 / cả ngày',
+    sessionAmount: 399000,
+    fullDayAmount: 699000,
     note: 'Ưu đãi giờ: 149.000🐟/h',
   },
   {
@@ -18,6 +20,8 @@ const PACKAGES = [
     name: 'Gói chụp theo yêu cầu',
     sessionPrice: 'Từ 499.000 🐟 / buổi',
     fullDayPrice: 'Từ 899.000 🐟 / cả ngày',
+    sessionAmount: 499000,
+    fullDayAmount: 899000,
     note: 'Ưu đãi giờ: 209.000🐟/h',
   },
   {
@@ -25,18 +29,31 @@ const PACKAGES = [
     name: 'Gói quay video',
     sessionPrice: '299.000 🐟 / buổi',
     fullDayPrice: '549.000 🐟 / cả ngày',
+    sessionAmount: 299000,
+    fullDayAmount: 549000,
   },
   {
     id: 'pkg-cinematic',
     name: 'Gói Cinematic',
     sessionPrice: 'Từ 1.899.000 🐟 / buổi',
     fullDayPrice: 'Từ 3.299.000 🐟 / cả ngày',
+    sessionAmount: 1899000,
+    fullDayAmount: 3299000,
   },
 ];
 
 function getPackagePrice(pkgId, slot) {
   const pkg = PACKAGES.find((p) => p.id === pkgId) || PACKAGES[0];
   return slot === 'Cả ngày' ? pkg.fullDayPrice : pkg.sessionPrice;
+}
+
+function getPackageAmount(pkgId, slot) {
+  const pkg = PACKAGES.find((p) => p.id === pkgId) || PACKAGES[0];
+  return slot === 'Cả ngày' ? pkg.fullDayAmount : pkg.sessionAmount;
+}
+
+function formatVndFish(amount) {
+  return `${amount.toLocaleString('vi-VN')} 🐟`;
 }
 
 const ICS_URL =
@@ -217,6 +234,15 @@ const SchedulePage = () => {
     });
   };
 
+  const totalAmount = useMemo(
+    () =>
+      sortedSelectedKeys.reduce((sum, key) => {
+        const cfg = dayConfigs[key];
+        return sum + getPackageAmount(cfg.pkgId, cfg.slot);
+      }, 0),
+    [sortedSelectedKeys, dayConfigs]
+  );
+
   const selectedDateLabel = useMemo(() => {
     if (sortedSelectedKeys.length === 0) return 'Chưa chọn ngày';
     if (sortedSelectedKeys.length === 1) {
@@ -344,6 +370,7 @@ const SchedulePage = () => {
       `👤 Họ tên: ${formData.fullName}`,
       `📞 SĐT: ${formData.phone}`,
       `📦 Gói dự kiến: ${selectedPkgName}`,
+      `💰 Tổng dự kiến: ${formatVndFish(totalAmount)}`,
       '📅 Lịch đã chọn:',
       dayDetails,
     ].join('\n');
@@ -520,7 +547,12 @@ const SchedulePage = () => {
 
             <div className="schedule-bottom-bar">
               <div className="schedule-summary" style={{ marginBottom: 0, flex: '1 1 280px' }}>
-                <div><strong>Lịch đã chọn:</strong> {selectedDateLabel}</div>
+                <div>
+                  <strong>Lịch đã chọn:</strong> {selectedDateLabel}
+                  {sortedSelectedKeys.length > 0 && (
+                    <> · <strong>Tổng dự kiến:</strong> <span style={{ color: '#3b82f6' }}>{formatVndFish(totalAmount)}</span></>
+                  )}
+                </div>
                 {sortedSelectedKeys.length > 0 && (
                   <div style={{ opacity: 0.8, marginTop: 2 }}>
                     {sortedSelectedKeys.map((k) => {
