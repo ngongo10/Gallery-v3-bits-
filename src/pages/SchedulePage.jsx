@@ -154,7 +154,6 @@ const SchedulePage = () => {
           return {
             fullName: parsed.fullName || '',
             phone: parsed.phone || '',
-            bookingType: parsed.bookingType || DEFAULT_PKG_ID,
           };
         }
       }
@@ -164,7 +163,6 @@ const SchedulePage = () => {
     return {
       fullName: '',
       phone: '',
-      bookingType: DEFAULT_PKG_ID,
     };
   });
 
@@ -387,11 +385,6 @@ const SchedulePage = () => {
   };
 
   const handleOpenBookingForm = () => {
-    const firstPkgId =
-      sortedSelectedKeys.length > 0
-        ? dayConfigs[sortedSelectedKeys[0]].pkgId
-        : DEFAULT_PKG_ID;
-    setFormData((prev) => ({ ...prev, bookingType: firstPkgId }));
     setFormSubmitted(false);
     setSubmitError('');
     setShowBookingForm(true);
@@ -405,9 +398,6 @@ const SchedulePage = () => {
       setSubmitError('Số điện thoại không hợp lệ (ví dụ: 0912 345 678 hoặc +84912345678).');
       return;
     }
-
-    const selectedPkgName =
-      PACKAGES.find((p) => p.id === formData.bookingType)?.name || formData.bookingType;
 
     const dayDetails =
       sortedSelectedKeys.length > 0
@@ -427,7 +417,6 @@ const SchedulePage = () => {
       '📸 ĐƠN ĐẶT LỊCH MỚI',
       `👤 Họ tên: ${formData.fullName}`,
       `📞 SĐT: ${formData.phone}`,
-      `📦 Gói dự kiến: ${selectedPkgName}`,
       `💰 Tổng dự kiến: ${formatVndFish(totalAmount)}`,
       '📅 Lịch đã chọn:',
       dayDetails,
@@ -722,30 +711,33 @@ const SchedulePage = () => {
                     />
                   </label>
 
-                  <label className="schedule-field">
-                    <span className="schedule-field-label">Ngày booking dự kiến</span>
-                    <input
-                      type="text"
-                      readOnly
-                      className="schedule-input"
-                      value={selectedDateLabel}
-                    />
-                  </label>
-
-                  <label className="schedule-field">
-                    <span className="schedule-field-label">Loại booking dự kiến</span>
-                    <select
-                      className="schedule-select"
-                      value={formData.bookingType}
-                      onChange={(e) => setFormData((p) => ({ ...p, bookingType: e.target.value }))}
-                    >
-                      {PACKAGES.map((pkg) => (
-                        <option key={pkg.id} value={pkg.id}>
-                          {pkg.name}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                  <div className="schedule-field">
+                    <span className="schedule-field-label">Danh sách lịch &amp; gói đã chọn</span>
+                    <div className="schedule-summary" style={{ marginBottom: 0 }}>
+                      {sortedSelectedKeys.length === 0 ? (
+                        <div>Chưa chọn ngày nào</div>
+                      ) : (
+                        <>
+                          {sortedSelectedKeys.map((k) => {
+                            const [y, m, d] = k.split('-');
+                            const c = dayConfigs[k];
+                            const pName = PACKAGES.find((x) => x.id === c.pkgId)?.name || '';
+                            const slotLabel = c.slot === 'Theo giờ' ? `Theo giờ (${c.hours || 2}h)` : c.slot;
+                            const price = getPackagePrice(c.pkgId, c.slot, c.hours || 2);
+                            return (
+                              <div key={k} style={{ marginBottom: 4 }}>
+                                • <strong>{d}/{m}/{y}</strong>: {slotLabel} — {pName} ({price})
+                              </div>
+                            );
+                          })}
+                          <div style={{ marginTop: 8, paddingTop: 8, borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+                            <strong>Tổng dự kiến:</strong>{' '}
+                            <span style={{ color: '#60a5fa' }}>{formatVndFish(totalAmount)}</span>
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  </div>
                 </div>
 
                 {submitError && (
