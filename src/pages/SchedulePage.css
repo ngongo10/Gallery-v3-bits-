@@ -49,6 +49,7 @@
 }
 
 .schedule-card {
+  position: relative;
   border-radius: 20px;
   padding: 24px;
   background: rgba(15, 23, 42, 0.03);
@@ -467,6 +468,118 @@
 [data-theme="dark"] .schedule-guide-num {
   background: #ffffff;
   color: #0a0a0c;
+}
+
+/* ─── Animated Cursor Demo ─── */
+.schedule-demo-cursor {
+  position: absolute;
+  top: 52%;
+  left: 46%;
+  z-index: 20;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  animation: scheduleCursorDemo 3.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.schedule-demo-pointer {
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+  animation: scheduleCursorClick 3.6s ease-in-out forwards;
+}
+
+.schedule-demo-ripple {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #3b82f6;
+  opacity: 0;
+  animation: scheduleRipple 3.6s ease-out forwards;
+}
+
+.schedule-demo-hint {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #0a0a0c;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="dark"] .schedule-demo-hint {
+  background: #ffffff;
+  color: #0a0a0c;
+}
+
+@keyframes scheduleCursorDemo {
+  0% {
+    opacity: 0;
+    transform: translate(48px, 36px);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(0px, 0px);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(0px, 0px);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(56px, 0px);
+  }
+  90% {
+    opacity: 1;
+    transform: translate(56px, 0px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(56px, 0px);
+  }
+}
+
+@keyframes scheduleCursorClick {
+  0%, 24%, 42%, 68%, 86%, 100% {
+    transform: scale(1);
+  }
+  30%, 74% {
+    transform: scale(0.84);
+  }
+}
+
+@keyframes scheduleRipple {
+  0%, 26% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  30% {
+    opacity: 0.9;
+    transform: scale(0.7);
+  }
+  45% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+  68% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  74% {
+    opacity: 0.9;
+    transform: scale(0.7);
+  }
+  90%, 100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
 }
 
 @media (max-width: 768px) {

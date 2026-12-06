@@ -52,19 +52,27 @@ const SchedulePage = () => {
   const [selectedSlot, setSelectedSlot] = useState(TIME_SLOTS[0]);
   const [selectedPkg, setSelectedPkg] = useState(PACKAGES[0]);
   const [bookedDates, setBookedDates] = useState(() => new Set());
-  const [showGuide, setShowGuide] = useState(() => {
+  const [showCursorDemo, setShowCursorDemo] = useState(() => {
     if (typeof window === 'undefined') return false;
-    return !localStorage.getItem('schedule_guide_seen');
+    return !localStorage.getItem('schedule_cursor_demo_seen');
   });
 
-  const handleCloseGuide = () => {
-    setShowGuide(false);
+  const dismissCursorDemo = () => {
+    setShowCursorDemo(false);
     try {
-      localStorage.setItem('schedule_guide_seen', '1');
+      localStorage.setItem('schedule_cursor_demo_seen', '1');
     } catch {
       // Ignore storage errors
     }
   };
+
+  useEffect(() => {
+    if (!showCursorDemo) return;
+    const timer = setTimeout(() => {
+      dismissCursorDemo();
+    }, 3800);
+    return () => clearTimeout(timer);
+  }, [showCursorDemo]);
 
   useEffect(() => {
     if (!ICS_URL) return;
@@ -139,9 +147,9 @@ const SchedulePage = () => {
             <button
               type="button"
               className="schedule-guide-trigger"
-              onClick={() => setShowGuide(true)}
+              onClick={() => setShowCursorDemo(true)}
             >
-              ? Hướng dẫn đặt lịch
+              ? Xem mẫu thao tác
             </button>
           </div>
           <h1 className="schedule-title">Lịch · Chi phí</h1>
@@ -199,7 +207,10 @@ const SchedulePage = () => {
                     key={day}
                     type="button"
                     disabled={isPast || isBooked}
-                    onClick={() => setSelectedDay(day)}
+                    onClick={() => {
+                      setSelectedDay(day);
+                      if (showCursorDemo) dismissCursorDemo();
+                    }}
                     className={`schedule-day${isPast ? ' is-past' : ''}${isBooked ? ' is-booked' : ''}${isSelected ? ' is-selected' : ''}`}
                   >
                     <span>{day}</span>
@@ -217,6 +228,27 @@ const SchedulePage = () => {
                 <span className="schedule-dot" style={{ background: '#ef4444' }} /> Đã kín lịch
               </span>
             </div>
+
+            {showCursorDemo && (
+              <div className="schedule-demo-cursor" aria-hidden="true">
+                <span className="schedule-demo-ripple" />
+                <svg
+                  className="schedule-demo-pointer"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M5 3L19 12L12 13.5L9 20L5 3Z"
+                    fill="#ffffff"
+                    stroke="#0a0a0c"
+                    strokeWidth="1.8"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span className="schedule-demo-hint">Bấm 1 ngày để chọn lịch</span>
+              </div>
+            )}
           </section>
 
           <section className="schedule-card">
@@ -265,42 +297,6 @@ const SchedulePage = () => {
           </section>
         </div>
       </div>
-
-      {showGuide && (
-        <div className="schedule-guide-backdrop" onClick={handleCloseGuide}>
-          <div className="schedule-guide-modal" onClick={(e) => e.stopPropagation()}>
-            <h2 className="schedule-guide-title">Hướng dẫn xem lịch &amp; đặt lịch</h2>
-            <p className="schedule-guide-desc">
-              Lịch trống được cập nhật tự động theo thời gian thực. Bạn chỉ cần 3 bước đơn giản:
-            </p>
-
-            <div className="schedule-guide-steps">
-              <div className="schedule-guide-step">
-                <span className="schedule-guide-num">1</span>
-                <div>
-                  <strong>Chọn ngày còn trống:</strong> Các ngày có chấm xanh là còn lịch; ngày gạch ngang hoặc chấm đỏ là đã kín lịch.
-                </div>
-              </div>
-              <div className="schedule-guide-step">
-                <span className="schedule-guide-num">2</span>
-                <div>
-                  <strong>Chọn khung giờ &amp; gói dịch vụ:</strong> Chọn buổi phù hợp và xem trước mức chi phí tham khảo.
-                </div>
-              </div>
-              <div className="schedule-guide-step">
-                <span className="schedule-guide-num">3</span>
-                <div>
-                  <strong>Chốt lịch qua Zalo:</strong> Nhấn nút đặt lịch để trao đổi concept, địa điểm và giữ lịch chính xác.
-                </div>
-              </div>
-            </div>
-
-            <button type="button" className="schedule-cta" onClick={handleCloseGuide}>
-              Đã hiểu, bắt đầu xem lịch
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   );
 };
