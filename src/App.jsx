@@ -14,12 +14,14 @@ import './App.css';
 const _galleryPreload = import('./pages/GalleryPage');
 const _aboutPreload = import('./pages/AboutPage');
 const _contactPreload = import('./pages/ContactPage');
+const _schedulePreload = import('./pages/SchedulePage');
 
 const GooeyNav = lazy(() => import('./components/GooeyNav'));
 const ModeToggle = lazy(() => import('./components/ModeToggle'));
 const GalleryPage = lazy(() => _galleryPreload);
 const AboutPage = lazy(() => _aboutPreload);
 const ContactPage = lazy(() => _contactPreload);
+const SchedulePage = lazy(() => _schedulePreload);
 
 /** Must match OptionWheel reel-spin exit (~1100ms). */
 const HOME_EXIT_MS = 1200;
@@ -134,6 +136,14 @@ function App() {
             setNavActiveIndex(2);
             setCurrentPage('contact');
           }
+        },
+        {
+          label: 'Lịch · Chi phí',
+          href: '#schedule',
+          onClick: () => {
+            setNavActiveIndex(3);
+            setCurrentPage('schedule');
+          }
         }
       ];
     }
@@ -165,6 +175,14 @@ function App() {
         onClick: () => {
           setNavActiveIndex(2);
           setCurrentPage('contact');
+        }
+      },
+      {
+        label: 'Lịch · Chi phí',
+        href: '#schedule',
+        onClick: () => {
+          setNavActiveIndex(3);
+          setCurrentPage('schedule');
         }
       }
     ];
@@ -310,7 +328,7 @@ function App() {
           )}
 
           {/* ModeToggle góc dưới phải — chỉ desktop, chỉ trang Home */}
-          {!mobile && currentPage !== 'about' && currentPage !== 'contact' && currentPage !== 'gallery' && (
+          {!mobile && currentPage !== 'about' && currentPage !== 'contact' && currentPage !== 'schedule' && currentPage !== 'gallery' && (
             <div className="app-mode-toggle-bottom">
               <Suspense fallback={null}>
                 <ModeToggle mode={homeMode} onChange={handleModeChange} />
@@ -325,7 +343,7 @@ function App() {
             </div>
           )}
 
-          {currentPage !== 'about' && currentPage !== 'contact' && (currentPage !== 'gallery' || isExitingHome) && (
+          {currentPage !== 'about' && currentPage !== 'contact' && currentPage !== 'schedule' && (currentPage !== 'gallery' || isExitingHome) && (
             <div className={`page-wrapper ${isExitingHome ? 'is-gallery-active' : ''}`}>
               <HomePage
                 theme={theme}
@@ -353,6 +371,11 @@ function App() {
                   setCurrentPage('gallery');
                 }}
               />
+            </Suspense>
+          )}
+          {currentPage === 'schedule' && (
+            <Suspense fallback={null}>
+              <SchedulePage />
             </Suspense>
           )}
           {currentPage === 'gallery' && selectedCategory && (
