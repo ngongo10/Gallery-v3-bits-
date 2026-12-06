@@ -519,29 +519,30 @@ const SchedulePage = () => {
                       <span className="schedule-selected-date">{d}/{m}/{y}</span>
                       <div className="schedule-selected-controls">
                         {TIME_SLOTS.map((slot) => (
-                          <button
-                            key={slot}
-                            type="button"
-                            onClick={() => updateDayConfig(dateKey, { slot })}
-                            className={`schedule-slot-mini${cfg.slot === slot ? ' is-active' : ''}`}
-                          >
-                            {slot}
-                          </button>
+                          <span key={slot} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                            <button
+                              type="button"
+                              onClick={() => updateDayConfig(dateKey, { slot })}
+                              className={`schedule-slot-mini${cfg.slot === slot ? ' is-active' : ''}`}
+                            >
+                              {slot}
+                            </button>
+                            {slot === 'Theo giờ' && cfg.slot === 'Theo giờ' && (
+                              <select
+                                className="schedule-pkg-select"
+                                value={hours}
+                                onChange={(e) => updateDayConfig(dateKey, { hours: Number(e.target.value) })}
+                                aria-label={`Chọn số giờ cho ngày ${d}/${m}/${y}`}
+                              >
+                                {[1, 2, 3, 4, 5, 6].map((h) => (
+                                  <option key={h} value={h}>
+                                    {h} giờ
+                                  </option>
+                                ))}
+                              </select>
+                            )}
+                          </span>
                         ))}
-                        {cfg.slot === 'Theo giờ' && (
-                          <select
-                            className="schedule-pkg-select"
-                            value={hours}
-                            onChange={(e) => updateDayConfig(dateKey, { hours: Number(e.target.value) })}
-                            aria-label={`Chọn số giờ cho ngày ${d}/${m}/${y}`}
-                          >
-                            {[1, 2, 3, 4, 5, 6].map((h) => (
-                              <option key={h} value={h}>
-                                {h} giờ
-                              </option>
-                            ))}
-                          </select>
-                        )}
                         <select
                           className="schedule-pkg-select"
                           value={cfg.pkgId}
