@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import './SchedulePage.css';
 
 const WEEKDAYS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
@@ -48,11 +48,10 @@ const SchedulePage = () => {
   }, []);
 
   const [viewDate, setViewDate] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1));
-  const [selectedDate, setSelectedDate] = useState(() => ({
-    year: today.getFullYear(),
-    month: today.getMonth(),
-    day: today.getDate(),
-  }));
+  const [selectedDates, setSelectedDates] = useState(() => new Set([
+    formatDateKey(today.getFullYear(), today.getMonth(), today.getDate()),
+  ]));
+  const dragRef = useRef(null);
   const [selectedSlot, setSelectedSlot] = useState(TIME_SLOTS[0]);
   const [selectedPkg, setSelectedPkg] = useState(PACKAGES[0]);
   const [bookedDates, setBookedDates] = useState(() => new Set());
@@ -127,11 +126,38 @@ const SchedulePage = () => {
     setViewDate((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1));
   };
 
+  useEffect(() => {
+    const handlePointerUp = () => {
+      const drag = dragRef.current;
+      if (!drag?.active) return;
+      if (!drag.dragged && drag.startKey) {
+        setSelectedDates((prev) => {
+          const next = new Set(prev);
+          if (next.has(drag.startKey)) {
+            next.delete(drag.startKey);
+          } else {
+            next.add(drag.startKey);
+          }
+          return next;
+        });
+      }
+      dragRef.current = null;
+    };
+
+    window.addEventListener('pointerup', handlePointerUp);
+    return () => window.removeEventListener('pointerup', handlePointerUp);
+  }, []);
+
   const selectedDateLabel = useMemo(() => {
-    const dd = String(selectedDate.day).padStart(2, '0');
-    const mm = String(selectedDate.month + 1).padStart(2, '0');
-    return `${dd}/${mm}/${selectedDate.year}`;
-  }, [selectedDate]);
+    if (selectedDates.size === 0) return 'Chưa chọn ngày';
+    const sorted = Array.from(selectedDates).sort();
+    const formatted = sorted.map((key) => {
+      const [y, m, d] = key.split('-');
+      return sorted.length === 1 ? `${d}/${m}/${y}` : `${d}/${m}`;
+    });
+    if (sorted.length === 1) return formatted[0];
+    return `${sorted.length} ngày (${formatted.join(', ')})`;
+  }, [selectedDates]);
 
   const renderMonthGrid = (targetDate) => {
     const y = targetDate.getFullYear();
@@ -160,20 +186,39 @@ const SchedulePage = () => {
             const isPast = cellDate < today;
             const dateKey = formatDateKey(y, m, day);
             const isBooked = bookedDates.has(dateKey);
-            const isSelected =
-              !isBooked &&
-              selectedDate.year === y &&
-              selectedDate.month === m &&
-              selectedDate.day === day;
+            const isSelected = !isBooked && selectedDates.has(dateKey);
 
             return (
               <button
                 key={day}
                 type="button"
                 disabled={isPast || isBooked}
-                onClick={() => {
-                  setSelectedDate({ year: y, month: m, day });
+                onPointerDown={(e) => {
+                  if (isPast || isBooked) return;
+                  e.preventDefault();
+                  dragRef.current = {
+                    active: true,
+                    dragged: false,
+                    startKey: dateKey,
+                    action: selectedDates.has(dateKey) ? 'remove' : 'add',
+                  };
                   if (showCursorDemo) dismissCursorDemo();
+                }}
+                onPointerEnter={() => {
+                  const drag = dragRef.current;
+                  if (!drag?.active || isPast || isBooked) return;
+                  drag.dragged = true;
+                  setSelectedDates((prev) => {
+                    const next = new Set(prev);
+                    if (drag.action === 'add') {
+                      next.add(drag.startKey);
+                      next.add(dateKey);
+                    } else {
+                      next.delete(drag.startKey);
+                      next.delete(dateKey);
+                    }
+                    return next;
+                  });
                 }}
                 className={`schedule-day${isPast ? ' is-past' : ''}${isBooked ? ' is-booked' : ''}${isSelected ? ' is-selected' : ''}`}
               >
@@ -258,7 +303,7 @@ const SchedulePage = () => {
                     strokeLinejoin="round"
                   />
                 </svg>
-                <span className="schedule-demo-hint">Bấm 1 ngày để chọn lịch</span>
+                <span className="schedule-demo-hint">Bấm 1 ngày, hoặc giữ kéo để chọn nhiều</span>
               </div>
             )}
           </section>
@@ -303,6 +348,15 @@ const SchedulePage = () => {
                 <div><strong>Gói:</strong> {selectedPkg.name} · {selectedPkg.price}</div>
               </div>
               <div className="schedule-bottom-actions">
+                {selectedDates.size > 0 && (
+                  <button
+                    type="button"
+                    className="schedule-guide-trigger"
+                    onClick={() => setSelectedDates(new Set())}
+                  >
+                    Bỏ chọn
+                  </button>
+                )}
                 <button type="button" className="schedule-cta" onClick={handleBookZalo}>
                   Đặt lịch &amp; Chốt giờ qua Zalo
                 </button>

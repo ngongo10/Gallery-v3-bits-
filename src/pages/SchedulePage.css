@@ -51,6 +51,8 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 32px;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .schedule-month-col-title {
