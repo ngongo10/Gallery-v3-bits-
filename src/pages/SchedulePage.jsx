@@ -4,6 +4,8 @@ import './SchedulePage.css';
 const WEEKDAYS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 
 const TIME_SLOTS = ['Theo giờ', 'Buổi sáng', 'Buổi chiều', 'Cả ngày'];
+const DEFAULT_SLOT = 'Buổi sáng';
+const DEFAULT_PKG_ID = 'pkg-theo-yeu-cau';
 
 const PACKAGES = [
   {
@@ -123,8 +125,8 @@ const SchedulePage = () => {
     }
     return {
       [formatDateKey(today.getFullYear(), today.getMonth(), today.getDate())]: {
-        slot: TIME_SLOTS[0],
-        pkgId: PACKAGES[0].id,
+        slot: DEFAULT_SLOT,
+        pkgId: DEFAULT_PKG_ID,
       },
     };
   });
@@ -151,7 +153,7 @@ const SchedulePage = () => {
           return {
             fullName: parsed.fullName || '',
             phone: parsed.phone || '',
-            bookingType: parsed.bookingType || PACKAGES[0].id,
+            bookingType: parsed.bookingType || DEFAULT_PKG_ID,
           };
         }
       }
@@ -161,7 +163,7 @@ const SchedulePage = () => {
     return {
       fullName: '',
       phone: '',
-      bookingType: PACKAGES[0].id,
+      bookingType: DEFAULT_PKG_ID,
     };
   });
 
@@ -253,7 +255,7 @@ const SchedulePage = () => {
           if (next[drag.startKey]) {
             delete next[drag.startKey];
           } else {
-            next[drag.startKey] = { slot: TIME_SLOTS[0], pkgId: PACKAGES[0].id };
+            next[drag.startKey] = { slot: DEFAULT_SLOT, pkgId: DEFAULT_PKG_ID };
           }
           return next;
         });
@@ -359,10 +361,10 @@ const SchedulePage = () => {
                     const next = { ...prev };
                     if (drag.action === 'add') {
                       if (!next[drag.startKey]) {
-                        next[drag.startKey] = { slot: TIME_SLOTS[0], pkgId: PACKAGES[0].id };
+                        next[drag.startKey] = { slot: DEFAULT_SLOT, pkgId: DEFAULT_PKG_ID };
                       }
                       if (!next[dateKey]) {
-                        next[dateKey] = { slot: TIME_SLOTS[0], pkgId: PACKAGES[0].id };
+                        next[dateKey] = { slot: DEFAULT_SLOT, pkgId: DEFAULT_PKG_ID };
                       }
                     } else {
                       delete next[drag.startKey];
@@ -387,7 +389,7 @@ const SchedulePage = () => {
     const firstPkgId =
       sortedSelectedKeys.length > 0
         ? dayConfigs[sortedSelectedKeys[0]].pkgId
-        : PACKAGES[0].id;
+        : DEFAULT_PKG_ID;
     setFormData((prev) => ({ ...prev, bookingType: firstPkgId }));
     setFormSubmitted(false);
     setSubmitError('');
@@ -629,7 +631,8 @@ const SchedulePage = () => {
                       const [y, m, d] = k.split('-');
                       const c = dayConfigs[k];
                       const p = PACKAGES.find((x) => x.id === c.pkgId)?.name;
-                      return `${d}/${m}: ${c.slot} (${p})`;
+                      const slotLabel = c.slot === 'Theo giờ' ? `Theo giờ (${c.hours || 2}h)` : c.slot;
+                      return `${d}/${m}: ${slotLabel} (${p})`;
                     }).join(' · ')}
                   </div>
                 )}
