@@ -47,6 +47,11 @@ const TELEGRAM_BOT_TOKEN =
   '9114210515:AAF-IPgKzflAX0GMQblz-WCjqk7M7wNzr6I';
 const TELEGRAM_CHAT_ID = import.meta.env.VITE_TELEGRAM_CHAT_ID || '8921344502';
 
+function isValidVietnamPhone(raw) {
+  const cleaned = raw.replace(/[\s.-]/g, '');
+  return /^(?:0|\+?84)(?:3|5|7|8|9)\d{8}$/.test(cleaned);
+}
+
 function formatDateKey(year, monthIndex, day) {
   const mm = String(monthIndex + 1).padStart(2, '0');
   const dd = String(day).padStart(2, '0');
@@ -312,6 +317,11 @@ const SchedulePage = () => {
   const handleSubmitBooking = async (e) => {
     e.preventDefault();
     setSubmitError('');
+
+    if (!isValidVietnamPhone(formData.phone)) {
+      setSubmitError('Số điện thoại không hợp lệ (ví dụ: 0912 345 678 hoặc +84912345678).');
+      return;
+    }
 
     const selectedPkgName =
       PACKAGES.find((p) => p.id === formData.bookingType)?.name || formData.bookingType;
@@ -592,10 +602,15 @@ const SchedulePage = () => {
                     <span className="schedule-field-label">Số điện thoại</span>
                     <input
                       type="tel"
+                      inputMode="tel"
                       required
+                      placeholder="Ví dụ: 0912 345 678"
                       className="schedule-input"
                       value={formData.phone}
-                      onChange={(e) => setFormData((p) => ({ ...p, phone: e.target.value }))}
+                      onChange={(e) => {
+                        setFormData((p) => ({ ...p, phone: e.target.value }));
+                        if (submitError) setSubmitError('');
+                      }}
                     />
                   </label>
 
