@@ -9,7 +9,7 @@
 }
 
 .schedule-container {
-  max-width: 1040px;
+  max-width: 980px;
   margin: 0 auto;
 }
 
@@ -41,24 +41,23 @@
   margin: 0;
 }
 
-.schedule-grid {
-  display: grid;
-  grid-template-columns: 1.55fr 0.95fr;
-  gap: 24px;
-  align-items: start;
+.schedule-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .schedule-dual-months {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: 32px;
 }
 
 .schedule-month-col-title {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
-  margin: 0 0 10px;
-  opacity: 0.85;
+  margin: 0 0 12px;
+  opacity: 0.9;
 }
 
 .schedule-card {
@@ -285,11 +284,75 @@
   border-color: #ffffff;
 }
 
-.schedule-packages {
+.schedule-packages-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.schedule-pkg-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 20px;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: rgba(15, 23, 42, 0.02);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+[data-theme="dark"] .schedule-pkg-card {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.schedule-pkg-card.is-active {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.schedule-pkg-card .schedule-pkg-name {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.schedule-pkg-card .schedule-pkg-price {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3b82f6;
+  white-space: normal;
+}
+
+.schedule-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="dark"] .schedule-bottom-bar {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.schedule-bottom-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.schedule-bottom-actions .schedule-cta {
+  width: auto;
+  padding: 12px 22px;
 }
 
 .schedule-pkg-btn {
@@ -600,13 +663,13 @@
     padding: 88px 16px 100px;
   }
 
-  .schedule-grid {
-    grid-template-columns: 1fr;
-  }
-
   .schedule-dual-months {
     grid-template-columns: 1fr;
     gap: 18px;
+  }
+
+  .schedule-packages-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .schedule-card {

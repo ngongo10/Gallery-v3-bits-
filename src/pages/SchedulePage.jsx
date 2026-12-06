@@ -211,7 +211,7 @@ const SchedulePage = () => {
           </p>
         </header>
 
-        <div className="schedule-grid">
+        <div className="schedule-stack">
           <section className="schedule-card">
             <div className="schedule-card-head">
               <h2 className="schedule-card-title">Lịch trống</h2>
@@ -292,13 +292,13 @@ const SchedulePage = () => {
             </div>
 
             <div className="schedule-section-label">Chọn gói dịch vụ</div>
-            <div className="schedule-packages">
+            <div className="schedule-packages-grid">
               {PACKAGES.map((pkg) => (
                 <button
                   key={pkg.id}
                   type="button"
                   onClick={() => setSelectedPkg(pkg)}
-                  className={`schedule-pkg-btn${selectedPkg.id === pkg.id ? ' is-active' : ''}`}
+                  className={`schedule-pkg-card${selectedPkg.id === pkg.id ? ' is-active' : ''}`}
                 >
                   <span className="schedule-pkg-name">{pkg.name}</span>
                   <span className="schedule-pkg-price">{pkg.price}</span>
@@ -306,15 +306,17 @@ const SchedulePage = () => {
               ))}
             </div>
 
-            <div className="schedule-summary">
-              <div><strong>Ngày chọn:</strong> {selectedDateLabel} ({selectedSlot})</div>
-              <div><strong>Gói:</strong> {selectedPkg.name}</div>
-              <div><strong>Chi phí:</strong> {selectedPkg.price}</div>
+            <div className="schedule-bottom-bar">
+              <div className="schedule-summary" style={{ marginBottom: 0, flex: '1 1 280px' }}>
+                <div><strong>Ngày chọn:</strong> {selectedDateLabel} ({selectedSlot})</div>
+                <div><strong>Gói:</strong> {selectedPkg.name} · {selectedPkg.price}</div>
+              </div>
+              <div className="schedule-bottom-actions">
+                <button type="button" className="schedule-cta" onClick={handleBookZalo}>
+                  Đặt lịch &amp; Chốt giờ qua Zalo
+                </button>
+              </div>
             </div>
-
-            <button type="button" className="schedule-cta" onClick={handleBookZalo}>
-              Đặt lịch &amp; Chốt giờ qua Zalo
-            </button>
           </section>
         </div>
       </div>
