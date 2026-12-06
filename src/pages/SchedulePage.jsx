@@ -87,9 +87,7 @@ const SchedulePage = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     fullName: '',
-    company: '',
     phone: '',
-    productLink: '',
     bookingType: PACKAGES[0].id,
   });
   const [showCursorDemo, setShowCursorDemo] = useState(() => {
@@ -520,16 +518,6 @@ const SchedulePage = () => {
                   </label>
 
                   <label className="schedule-field">
-                    <span className="schedule-field-label">Công ty / thương hiệu</span>
-                    <input
-                      type="text"
-                      className="schedule-input"
-                      value={formData.company}
-                      onChange={(e) => setFormData((p) => ({ ...p, company: e.target.value }))}
-                    />
-                  </label>
-
-                  <label className="schedule-field">
                     <span className="schedule-field-label">Số điện thoại</span>
                     <input
                       type="tel"
@@ -537,16 +525,6 @@ const SchedulePage = () => {
                       className="schedule-input"
                       value={formData.phone}
                       onChange={(e) => setFormData((p) => ({ ...p, phone: e.target.value }))}
-                    />
-                  </label>
-
-                  <label className="schedule-field">
-                    <span className="schedule-field-label">Tên hoặc link sản phẩm</span>
-                    <input
-                      type="text"
-                      className="schedule-input"
-                      value={formData.productLink}
-                      onChange={(e) => setFormData((p) => ({ ...p, productLink: e.target.value }))}
                     />
                   </label>
 
