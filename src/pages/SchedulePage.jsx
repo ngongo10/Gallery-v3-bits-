@@ -3,7 +3,7 @@ import './SchedulePage.css';
 
 const WEEKDAYS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 
-const TIME_SLOTS = ['Buổi sáng', 'Buổi chiều', 'Cả ngày', 'Theo giờ'];
+const TIME_SLOTS = ['Theo giờ', 'Buổi sáng', 'Buổi chiều', 'Cả ngày'];
 
 const PACKAGES = [
   {
