@@ -3,7 +3,7 @@ import './SchedulePage.css';
 
 const WEEKDAYS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 
-const TIME_SLOTS = ['Buổi sáng', 'Buổi chiều', 'Cả ngày'];
+const TIME_SLOTS = ['Buổi sáng', 'Buổi chiều', 'Cả ngày', 'Theo giờ'];
 
 const PACKAGES = [
   {
@@ -11,49 +11,59 @@ const PACKAGES = [
     name: 'Gói chụp cơ bản',
     sessionPrice: '399.000 🐟 / buổi',
     fullDayPrice: '699.000 🐟 / cả ngày',
+    hourlyPrice: '149.000 🐟 / giờ',
     sessionAmount: 399000,
     fullDayAmount: 699000,
-    note: 'Ưu đãi giờ: 149.000🐟/h',
+    hourlyAmount: 149000,
   },
   {
     id: 'pkg-theo-yeu-cau',
     name: 'Gói chụp theo yêu cầu',
     sessionPrice: 'Từ 499.000 🐟 / buổi',
     fullDayPrice: 'Từ 899.000 🐟 / cả ngày',
+    hourlyPrice: 'Từ 209.000 🐟 / giờ',
     sessionAmount: 499000,
     fullDayAmount: 899000,
-    note: 'Ưu đãi giờ: 209.000🐟/h',
+    hourlyAmount: 209000,
   },
   {
     id: 'pkg-video',
     name: 'Gói quay video',
     sessionPrice: '299.000 🐟 / buổi',
     fullDayPrice: '549.000 🐟 / cả ngày',
+    hourlyPrice: '129.000 🐟 / giờ',
     sessionAmount: 299000,
     fullDayAmount: 549000,
+    hourlyAmount: 129000,
   },
   {
     id: 'pkg-cinematic',
     name: 'Gói Cinematic',
     sessionPrice: 'Từ 1.899.000 🐟 / buổi',
     fullDayPrice: 'Từ 3.299.000 🐟 / cả ngày',
+    hourlyPrice: 'Từ 599.000 🐟 / giờ',
     sessionAmount: 1899000,
     fullDayAmount: 3299000,
+    hourlyAmount: 599000,
   },
 ];
 
-function getPackagePrice(pkgId, slot) {
+function getPackageAmount(pkgId, slot, hours = 2) {
   const pkg = PACKAGES.find((p) => p.id === pkgId) || PACKAGES[0];
-  return slot === 'Cả ngày' ? pkg.fullDayPrice : pkg.sessionPrice;
-}
-
-function getPackageAmount(pkgId, slot) {
-  const pkg = PACKAGES.find((p) => p.id === pkgId) || PACKAGES[0];
-  return slot === 'Cả ngày' ? pkg.fullDayAmount : pkg.sessionAmount;
+  if (slot === 'Cả ngày') return pkg.fullDayAmount;
+  if (slot === 'Theo giờ') return pkg.hourlyAmount * Math.max(1, hours);
+  return pkg.sessionAmount;
 }
 
 function formatVndFish(amount) {
   return `${amount.toLocaleString('vi-VN')} 🐟`;
+}
+
+function getPackagePrice(pkgId, slot, hours = 2) {
+  const pkg = PACKAGES.find((p) => p.id === pkgId) || PACKAGES[0];
+  if (slot === 'Cả ngày') return pkg.fullDayPrice;
+  if (slot === 'Theo giờ') return `${formatVndFish(pkg.hourlyAmount * Math.max(1, hours))} (${hours}h)`;
+  return pkg.sessionPrice;
 }
 
 const ICS_URL =
@@ -238,7 +248,7 @@ const SchedulePage = () => {
     () =>
       sortedSelectedKeys.reduce((sum, key) => {
         const cfg = dayConfigs[key];
-        return sum + getPackageAmount(cfg.pkgId, cfg.slot);
+        return sum + getPackageAmount(cfg.pkgId, cfg.slot, cfg.hours || 2);
       }, 0),
     [sortedSelectedKeys, dayConfigs]
   );
@@ -359,8 +369,9 @@ const SchedulePage = () => {
               const [y, m, d] = k.split('-');
               const c = dayConfigs[k];
               const pName = PACKAGES.find((x) => x.id === c.pkgId)?.name || '';
-              const price = getPackagePrice(c.pkgId, c.slot);
-              return `• ${d}/${m}/${y}: ${c.slot} — ${pName} (${price})`;
+              const slotText = c.slot === 'Theo giờ' ? `Theo giờ (${c.hours || 2}h)` : c.slot;
+              const price = getPackagePrice(c.pkgId, c.slot, c.hours || 2);
+              return `• ${d}/${m}/${y}: ${slotText} — ${pName} (${price})`;
             })
             .join('\n')
         : `• ${selectedDateLabel}`;
@@ -462,7 +473,8 @@ const SchedulePage = () => {
                 {sortedSelectedKeys.map((dateKey) => {
                   const cfg = dayConfigs[dateKey];
                   const [y, m, d] = dateKey.split('-');
-                  const priceText = getPackagePrice(cfg.pkgId, cfg.slot);
+                  const hours = cfg.hours || 2;
+                  const priceText = getPackagePrice(cfg.pkgId, cfg.slot, hours);
                   return (
                     <div key={dateKey} className="schedule-selected-row">
                       <span className="schedule-selected-date">{d}/{m}/{y}</span>
@@ -477,6 +489,20 @@ const SchedulePage = () => {
                             {slot}
                           </button>
                         ))}
+                        {cfg.slot === 'Theo giờ' && (
+                          <select
+                            className="schedule-pkg-select"
+                            value={hours}
+                            onChange={(e) => updateDayConfig(dateKey, { hours: Number(e.target.value) })}
+                            aria-label={`Chọn số giờ cho ngày ${d}/${m}/${y}`}
+                          >
+                            {[1, 2, 3, 4, 5, 6].map((h) => (
+                              <option key={h} value={h}>
+                                {h} giờ
+                              </option>
+                            ))}
+                          </select>
+                        )}
                         <select
                           className="schedule-pkg-select"
                           value={cfg.pkgId}
@@ -539,7 +565,7 @@ const SchedulePage = () => {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '12px' }}>
                     <span><strong>Theo buổi:</strong> <span className="schedule-pkg-price">{pkg.sessionPrice}</span></span>
                     <span><strong>Cả ngày:</strong> <span className="schedule-pkg-price">{pkg.fullDayPrice}</span></span>
-                    {pkg.note && <span style={{ opacity: 0.65 }}>{pkg.note}</span>}
+                    <span><strong>Theo giờ:</strong> <span className="schedule-pkg-price">{pkg.hourlyPrice}</span></span>
                   </div>
                 </div>
               ))}
