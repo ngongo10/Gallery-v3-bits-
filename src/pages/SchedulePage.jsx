@@ -42,6 +42,8 @@ function getPackagePrice(pkgId, slot) {
 const ICS_URL =
   import.meta.env.VITE_GOOGLE_CALENDAR_ICS_URL ||
   'https://calendar.google.com/calendar/ical/jubisataka138%40gmail.com/public/basic.ics';
+const TELEGRAM_BOT_TOKEN = import.meta.env.VITE_TELEGRAM_BOT_TOKEN || '';
+const TELEGRAM_CHAT_ID = import.meta.env.VITE_TELEGRAM_CHAT_ID || '';
 
 function formatDateKey(year, monthIndex, day) {
   const mm = String(monthIndex + 1).padStart(2, '0');
@@ -85,6 +87,8 @@ const SchedulePage = () => {
   const [bookedDates, setBookedDates] = useState(() => new Set());
   const [showBookingForm, setShowBookingForm] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [formData, setFormData] = useState({
     fullName: '',
     phone: '',
@@ -299,12 +303,66 @@ const SchedulePage = () => {
         : PACKAGES[0].id;
     setFormData((prev) => ({ ...prev, bookingType: firstPkgId }));
     setFormSubmitted(false);
+    setSubmitError('');
     setShowBookingForm(true);
   };
 
-  const handleSubmitBooking = (e) => {
+  const handleSubmitBooking = async (e) => {
     e.preventDefault();
-    setFormSubmitted(true);
+    setSubmitError('');
+
+    const selectedPkgName =
+      PACKAGES.find((p) => p.id === formData.bookingType)?.name || formData.bookingType;
+
+    const dayDetails =
+      sortedSelectedKeys.length > 0
+        ? sortedSelectedKeys
+            .map((k) => {
+              const [y, m, d] = k.split('-');
+              const c = dayConfigs[k];
+              const pName = PACKAGES.find((x) => x.id === c.pkgId)?.name || '';
+              const price = getPackagePrice(c.pkgId, c.slot);
+              return `• ${d}/${m}/${y}: ${c.slot} — ${pName} (${price})`;
+            })
+            .join('\n')
+        : `• ${selectedDateLabel}`;
+
+    const message = [
+      '📸 ĐƠN ĐẶT LỊCH MỚI',
+      `👤 Họ tên: ${formData.fullName}`,
+      `📞 SĐT: ${formData.phone}`,
+      `📦 Gói dự kiến: ${selectedPkgName}`,
+      '📅 Lịch đã chọn:',
+      dayDetails,
+    ].join('\n');
+
+    if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+      setSubmitError('Chưa cấu hình Telegram Bot Token hoặc Chat ID trong .env.');
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const res = await fetch(
+        `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: message,
+          }),
+        }
+      );
+      if (!res.ok) {
+        throw new Error('Gửi Telegram thất bại');
+      }
+      setFormSubmitted(true);
+    } catch {
+      setSubmitError('Không gửi được thông báo Telegram. Vui lòng thử lại sau.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -554,6 +612,12 @@ const SchedulePage = () => {
                   </label>
                 </div>
 
+                {submitError && (
+                  <div style={{ color: '#ef4444', fontSize: 13, marginBottom: 12 }}>
+                    {submitError}
+                  </div>
+                )}
+
                 <div className="schedule-form-actions">
                   <button
                     type="button"
@@ -562,8 +626,12 @@ const SchedulePage = () => {
                   >
                     Đóng
                   </button>
-                  <button type="submit" className="schedule-btn-primary">
-                    Gửi
+                  <button
+                    type="submit"
+                    className="schedule-btn-primary"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? 'Đang gửi...' : 'Gửi'}
                   </button>
                 </div>
               </form>
