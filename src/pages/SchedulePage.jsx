@@ -48,7 +48,11 @@ const SchedulePage = () => {
   }, []);
 
   const [viewDate, setViewDate] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1));
-  const [selectedDay, setSelectedDay] = useState(() => today.getDate());
+  const [selectedDate, setSelectedDate] = useState(() => ({
+    year: today.getFullYear(),
+    month: today.getMonth(),
+    day: today.getDate(),
+  }));
   const [selectedSlot, setSelectedSlot] = useState(TIME_SLOTS[0]);
   const [selectedPkg, setSelectedPkg] = useState(PACKAGES[0]);
   const [bookedDates, setBookedDates] = useState(() => new Set());
@@ -104,20 +108,15 @@ const SchedulePage = () => {
     };
   }, []);
 
-  const year = viewDate.getFullYear();
-  const month = viewDate.getMonth();
-
-  const daysInMonth = useMemo(() => new Date(year, month + 1, 0).getDate(), [year, month]);
-
-  // Convert JS Sunday=0..Saturday=6 to Monday=0..Sunday=6
-  const startOffset = useMemo(() => {
-    const jsDay = new Date(year, month, 1).getDay();
-    return (jsDay + 6) % 7;
-  }, [year, month]);
+  const secondMonthDate = useMemo(
+    () => new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1),
+    [viewDate]
+  );
 
   const monthLabel = useMemo(
-    () => `Tháng ${month + 1}, ${year}`,
-    [month, year]
+    () =>
+      `Tháng ${viewDate.getMonth() + 1}/${viewDate.getFullYear()} – Tháng ${secondMonthDate.getMonth() + 1}/${secondMonthDate.getFullYear()}`,
+    [viewDate, secondMonthDate]
   );
 
   const handlePrevMonth = () => {
@@ -129,10 +128,64 @@ const SchedulePage = () => {
   };
 
   const selectedDateLabel = useMemo(() => {
-    const dd = String(selectedDay).padStart(2, '0');
-    const mm = String(month + 1).padStart(2, '0');
-    return `${dd}/${mm}/${year}`;
-  }, [selectedDay, month, year]);
+    const dd = String(selectedDate.day).padStart(2, '0');
+    const mm = String(selectedDate.month + 1).padStart(2, '0');
+    return `${dd}/${mm}/${selectedDate.year}`;
+  }, [selectedDate]);
+
+  const renderMonthGrid = (targetDate) => {
+    const y = targetDate.getFullYear();
+    const m = targetDate.getMonth();
+    const totalDays = new Date(y, m + 1, 0).getDate();
+    const jsDay = new Date(y, m, 1).getDay();
+    const offset = (jsDay + 6) % 7;
+
+    return (
+      <div key={`${y}-${m}`}>
+        <div className="schedule-month-col-title">
+          Tháng {m + 1} · {y}
+        </div>
+        <div className="schedule-weekdays">
+          {WEEKDAYS.map((wd) => (
+            <div key={wd}>{wd}</div>
+          ))}
+        </div>
+        <div className="schedule-days">
+          {Array.from({ length: offset }).map((_, idx) => (
+            <div key={`empty-${idx}`} className="schedule-day is-empty" />
+          ))}
+          {Array.from({ length: totalDays }).map((_, idx) => {
+            const day = idx + 1;
+            const cellDate = new Date(y, m, day);
+            const isPast = cellDate < today;
+            const dateKey = formatDateKey(y, m, day);
+            const isBooked = bookedDates.has(dateKey);
+            const isSelected =
+              !isBooked &&
+              selectedDate.year === y &&
+              selectedDate.month === m &&
+              selectedDate.day === day;
+
+            return (
+              <button
+                key={day}
+                type="button"
+                disabled={isPast || isBooked}
+                onClick={() => {
+                  setSelectedDate({ year: y, month: m, day });
+                  if (showCursorDemo) dismissCursorDemo();
+                }}
+                className={`schedule-day${isPast ? ' is-past' : ''}${isBooked ? ' is-booked' : ''}${isSelected ? ' is-selected' : ''}`}
+              >
+                <span>{day}</span>
+                {!isPast && <span className="schedule-dot" />}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  };
 
   const handleBookZalo = () => {
     window.open('https://zalo.me/0348007036', '_blank', 'noopener,noreferrer');
@@ -183,41 +236,9 @@ const SchedulePage = () => {
               </div>
             </div>
 
-            <div className="schedule-weekdays">
-              {WEEKDAYS.map((wd) => (
-                <div key={wd}>{wd}</div>
-              ))}
-            </div>
-
-            <div className="schedule-days">
-              {Array.from({ length: startOffset }).map((_, idx) => (
-                <div key={`empty-${idx}`} className="schedule-day is-empty" />
-              ))}
-
-              {Array.from({ length: daysInMonth }).map((_, idx) => {
-                const day = idx + 1;
-                const cellDate = new Date(year, month, day);
-                const isPast = cellDate < today;
-                const dateKey = formatDateKey(year, month, day);
-                const isBooked = bookedDates.has(dateKey);
-                const isSelected = selectedDay === day && !isBooked;
-
-                return (
-                  <button
-                    key={day}
-                    type="button"
-                    disabled={isPast || isBooked}
-                    onClick={() => {
-                      setSelectedDay(day);
-                      if (showCursorDemo) dismissCursorDemo();
-                    }}
-                    className={`schedule-day${isPast ? ' is-past' : ''}${isBooked ? ' is-booked' : ''}${isSelected ? ' is-selected' : ''}`}
-                  >
-                    <span>{day}</span>
-                    {!isPast && <span className="schedule-dot" />}
-                  </button>
-                );
-              })}
+            <div className="schedule-dual-months">
+              {renderMonthGrid(viewDate)}
+              {renderMonthGrid(secondMonthDate)}
             </div>
 
             <div className="schedule-legend">

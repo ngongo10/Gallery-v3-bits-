@@ -43,9 +43,22 @@
 
 .schedule-grid {
   display: grid;
-  grid-template-columns: 1.25fr 0.95fr;
+  grid-template-columns: 1.55fr 0.95fr;
   gap: 24px;
   align-items: start;
+}
+
+.schedule-dual-months {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.schedule-month-col-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 10px;
+  opacity: 0.85;
 }
 
 .schedule-card {
@@ -589,6 +602,11 @@
 
   .schedule-grid {
     grid-template-columns: 1fr;
+  }
+
+  .schedule-dual-months {
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
 
   .schedule-card {
