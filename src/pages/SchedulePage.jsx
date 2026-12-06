@@ -543,28 +543,39 @@ const SchedulePage = () => {
       {showBookingForm && (
         <div className="schedule-guide-backdrop" onClick={() => setShowBookingForm(false)}>
           <div className="schedule-form-modal" onClick={(e) => e.stopPropagation()}>
-            <h2 className="schedule-guide-title">Để lại thông tin</h2>
-            <p className="schedule-guide-desc">Chúng tôi sẽ liên hệ lại</p>
-
             {formSubmitted ? (
-              <div style={{ padding: '12px 0' }}>
-                <div className="schedule-summary" style={{ marginBottom: 20 }}>
-                  <div><strong>Đã ghi nhận thông tin!</strong></div>
-                  <div style={{ marginTop: 6, opacity: 0.85 }}>
-                    Cảm ơn {formData.fullName || 'bạn'}, chúng tôi sẽ liên hệ qua số {formData.phone || 'điện thoại'} trong thời gian sớm nhất.
-                  </div>
+              <div className="schedule-success-box">
+                <div className="schedule-success-circle">
+                  <svg
+                    className="schedule-success-svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      className="schedule-success-path"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
                 </div>
+                <h2 className="schedule-success-title">Cảm ơn bạn</h2>
+                <p className="schedule-success-desc">
+                  Jubi Sataka đã nhận thông tin và sẽ liên hệ lại trong 24 giờ.
+                </p>
                 <button
                   type="button"
-                  className="schedule-btn-primary"
+                  className="schedule-btn-secondary"
                   style={{ width: '100%' }}
                   onClick={() => setShowBookingForm(false)}
                 >
-                  Đóng
+                  Xong
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmitBooking}>
+              <>
+                <h2 className="schedule-guide-title">Để lại thông tin</h2>
+                <p className="schedule-guide-desc">Chúng tôi sẽ liên hệ lại</p>
+                <form onSubmit={handleSubmitBooking}>
                 <div className="schedule-form-fields">
                   <label className="schedule-field">
                     <span className="schedule-field-label">Họ và tên</span>
@@ -637,6 +648,7 @@ const SchedulePage = () => {
                   </button>
                 </div>
               </form>
+              </>
             )}
           </div>
         </div>

@@ -588,6 +588,73 @@
   opacity: 0.92;
 }
 
+/* ─── Animated Success Checkmark ─── */
+.schedule-success-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 8px 0 4px;
+}
+
+.schedule-success-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(52, 211, 153, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  animation: schedulePopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.schedule-success-svg {
+  width: 30px;
+  height: 30px;
+}
+
+.schedule-success-path {
+  stroke: #34d399;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+  animation: scheduleDrawCheck 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+.schedule-success-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.schedule-success-desc {
+  font-size: 14px;
+  line-height: 1.55;
+  opacity: 0.72;
+  margin: 0 0 22px;
+  max-width: 300px;
+}
+
+@keyframes schedulePopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes scheduleDrawCheck {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 .schedule-pkg-btn {
   display: flex;
   align-items: center;
