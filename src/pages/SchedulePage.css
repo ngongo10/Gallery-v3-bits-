@@ -354,6 +354,121 @@
   color: #0a0a0c;
 }
 
+.schedule-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.schedule-guide-trigger {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.schedule-guide-trigger:hover {
+  background: rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="dark"] .schedule-guide-trigger {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+[data-theme="dark"] .schedule-guide-trigger:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.schedule-guide-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.schedule-guide-modal {
+  width: 100%;
+  max-width: 460px;
+  border-radius: 22px;
+  padding: 26px;
+  background: #ffffff;
+  color: #0a0a0c;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+}
+
+[data-theme="dark"] .schedule-guide-modal {
+  background: #141418;
+  color: #f4f4f5;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.schedule-guide-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.schedule-guide-desc {
+  font-size: 14px;
+  line-height: 1.55;
+  opacity: 0.72;
+  margin: 0 0 18px;
+}
+
+.schedule-guide-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.schedule-guide-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.04);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+[data-theme="dark"] .schedule-guide-step {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.schedule-guide-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #0a0a0c;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .schedule-guide-num {
+  background: #ffffff;
+  color: #0a0a0c;
+}
+
 @media (max-width: 768px) {
   .schedule-page {
     padding: 88px 16px 100px;
