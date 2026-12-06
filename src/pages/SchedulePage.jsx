@@ -12,7 +12,9 @@ const PACKAGES = [
   { id: 'pkg-cinematic', name: 'Gói Cinematic', price: 'Từ 1.899.000 🐟' },
 ];
 
-const ICS_URL = import.meta.env.VITE_GOOGLE_CALENDAR_ICS_URL || '';
+const ICS_URL =
+  import.meta.env.VITE_GOOGLE_CALENDAR_ICS_URL ||
+  'https://calendar.google.com/calendar/ical/jubisataka138%40gmail.com/public/basic.ics';
 
 function formatDateKey(year, monthIndex, day) {
   const mm = String(monthIndex + 1).padStart(2, '0');
