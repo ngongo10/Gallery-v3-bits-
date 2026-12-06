@@ -195,16 +195,7 @@ const SchedulePage = () => {
     <div className="schedule-page">
       <div className="schedule-container">
         <header className="schedule-header">
-          <div className="schedule-header-top">
-            <div className="schedule-kicker">Booking &amp; Availability</div>
-            <button
-              type="button"
-              className="schedule-guide-trigger"
-              onClick={() => setShowCursorDemo(true)}
-            >
-              ? Xem mẫu thao tác
-            </button>
-          </div>
+          <div className="schedule-kicker">Booking &amp; Availability</div>
           <h1 className="schedule-title">Lịch · Chi phí</h1>
           <p className="schedule-subtitle">
             Xem lịch trống theo ngày, chọn khung giờ và gói dịch vụ phù hợp để đặt lịch chụp / quay nhanh qua Zalo.
