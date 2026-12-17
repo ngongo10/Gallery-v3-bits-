@@ -334,9 +334,11 @@ const SchedulePage = () => {
     () =>
       sortedSelectedKeys.reduce((sum, key) => {
         const cfg = dayConfigs[key];
-        return sum + getPackageAmount(cfg.pkgId, cfg.slot, cfg.hours || 2);
+        const base = getPackageAmount(cfg.pkgId, cfg.slot, cfg.hours || 2);
+        const amount = bookedDates.has(key) ? Math.round(base * 1.05) : base;
+        return sum + amount;
       }, 0),
-    [sortedSelectedKeys, dayConfigs]
+    [sortedSelectedKeys, dayConfigs, bookedDates]
   );
 
   const selectedDateLabel = useMemo(() => {
@@ -375,15 +377,15 @@ const SchedulePage = () => {
             const isPast = cellDate < today;
             const dateKey = formatDateKey(y, m, day);
             const isBooked = bookedDates.has(dateKey);
-            const isSelected = !isBooked && Boolean(dayConfigs[dateKey]);
+            const isSelected = Boolean(dayConfigs[dateKey]);
 
             return (
               <button
                 key={day}
                 type="button"
-                disabled={isPast || isBooked}
+                disabled={isPast}
                 onPointerDown={(e) => {
-                  if (isPast || isBooked) return;
+                  if (isPast) return;
                   e.preventDefault();
                   dragRef.current = {
                     active: true,
@@ -395,7 +397,7 @@ const SchedulePage = () => {
                 }}
                 onPointerEnter={() => {
                   const drag = dragRef.current;
-                  if (!drag?.active || isPast || isBooked) return;
+                  if (!drag?.active || isPast) return;
                   drag.dragged = true;
                   setDayConfigs((prev) => {
                     const next = { ...prev };
@@ -538,7 +540,7 @@ const SchedulePage = () => {
                 <span className="schedule-dot" /> Còn lịch trống
               </span>
               <span className="schedule-legend-item">
-                <span className="schedule-dot" style={{ background: '#ef4444' }} /> Đã kín lịch
+                <span className="schedule-dot" style={{ background: '#ef4444' }} /> Đã kín lịch (+5%)
               </span>
             </div>
 
@@ -551,7 +553,12 @@ const SchedulePage = () => {
                   const cfg = dayConfigs[dateKey];
                   const [y, m, d] = dateKey.split('-');
                   const hours = cfg.hours || 2;
-                  const priceText = getPackagePrice(cfg.pkgId, cfg.slot, hours);
+                  const isBooked = bookedDates.has(dateKey);
+                  const baseAmount = getPackageAmount(cfg.pkgId, cfg.slot, hours);
+                  const finalAmount = isBooked ? Math.round(baseAmount * 1.05) : baseAmount;
+                  const priceText = isBooked
+                    ? `${formatVndFish(finalAmount)} (+5%)`
+                    : getPackagePrice(cfg.pkgId, cfg.slot, hours);
                   return (
                     <div key={dateKey} className="schedule-selected-row">
                       <span className="schedule-selected-date">{d}/{m}/{y}</span>

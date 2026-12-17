@@ -53,7 +53,7 @@ html, body, #root {
 .app-top-bar {
   position: absolute;
   top: 2rem;
-  left: calc(50% - 48px);
+  left: calc(50% - 96px);
   right: auto;
   transform: translateX(-50%);
   z-index: 100;
