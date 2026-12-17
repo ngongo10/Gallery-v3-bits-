@@ -348,6 +348,47 @@
   white-space: normal;
 }
 
+.schedule-rush-note {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.schedule-thanks {
+  text-align: center;
+  padding: 36px 20px 16px;
+}
+
+.schedule-thanks-title {
+  font-size: clamp(24px, 3.2vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+
+.schedule-thanks-sub {
+  font-size: 15px;
+  opacity: 0.7;
+  margin: 0 0 22px;
+}
+
+.schedule-thanks-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.schedule-thanks-promise {
+  font-size: 12px;
+  opacity: 0.55;
+}
+
 .schedule-bottom-bar {
   display: flex;
   align-items: center;
@@ -358,7 +399,48 @@
   border-top: 1px solid rgba(15, 23, 42, 0.08);
 }
 
-[data-theme="dark"] .schedule-bottom-bar {
+[data-theme="dark"] .schedule-rush-note {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.schedule-thanks {
+  text-align: center;
+  padding: 36px 20px 16px;
+}
+
+.schedule-thanks-title {
+  font-size: clamp(24px, 3.2vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+
+.schedule-thanks-sub {
+  font-size: 15px;
+  opacity: 0.7;
+  margin: 0 0 22px;
+}
+
+.schedule-thanks-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.schedule-thanks-promise {
+  font-size: 12px;
+  opacity: 0.55;
+}
+
+.schedule-bottom-bar {
   border-top-color: rgba(255, 255, 255, 0.08);
 }
 

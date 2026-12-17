@@ -76,9 +76,51 @@ const TELEGRAM_BOT_TOKEN =
   '9114210515:AAF-IPgKzflAX0GMQblz-WCjqk7M7wNzr6I';
 const TELEGRAM_CHAT_ID = import.meta.env.VITE_TELEGRAM_CHAT_ID || '8921344502';
 
+function isValidFullName(raw) {
+  const cleaned = raw.trim().replace(/\s+/g, ' ');
+  if (cleaned.length < 2) return false;
+  // Chỉ cho phép chữ cái (bao gồm tiếng Việt có dấu) và khoảng trắng
+  if (!/^[\p{L}\s]+$/u.test(cleaned)) return false;
+  // Chặn spam lặp 1 ký tự như "aaaa"
+  const noSpace = cleaned.replace(/\s/g, '').toLowerCase();
+  if (new Set(noSpace).size < 2) return false;
+  // Chặn chuỗi gõ bừa không có nguyên âm hoặc quá nhiều phụ âm liên tiếp
+  const words = cleaned.toLowerCase().split(' ');
+  const hasVowel = /[aàáảãạăằắẳẵặâầấẩẫậeèéẻẽẹêềếểễệiìíỉĩịoòóỏõọôồốổỗộơờớởỡợuùúủũụưừứửữựyỳýỷỹỵ]/;
+  for (const w of words) {
+    if (w.length >= 2 && !hasVowel.test(w)) return false;
+    if (/[^aàáảãạăằắẳẵặâầấẩẫậeèéẻẽẹêềếểễệiìíỉĩịoòóỏõọôồốổỗộơờớởỡợuùúủũụưừứửữựyỳýỷỹỵ]{4,}/.test(w)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+const VALID_VN_PREFIXES = new Set([
+  // Viettel
+  '086', '096', '097', '098', '032', '033', '034', '035', '036', '037', '038', '039',
+  // Mobifone
+  '089', '090', '093', '070', '079', '077', '076', '078',
+  // Vinaphone
+  '088', '091', '094', '083', '084', '085', '081', '082',
+  // Vietnamobile / Gmobile / Itelecom / Wintel
+  '092', '052', '056', '058', '099', '059', '087', '055',
+]);
+
 function isValidVietnamPhone(raw) {
   const cleaned = raw.replace(/[\s.-]/g, '');
-  return /^(?:0|\+?84)(?:3|5|7|8|9)\d{8}$/.test(cleaned);
+  if (!/^(?:0|\+?84)\d{9}$/.test(cleaned)) return false;
+  const normalized = cleaned.replace(/^\+?84/, '0');
+  const prefix = normalized.slice(0, 3);
+  if (!VALID_VN_PREFIXES.has(prefix)) return false;
+  const tail = normalized.slice(2);
+  // Chặn số lặp (vd: 0900000000, 0911111111)
+  if (new Set(tail).size < 3) return false;
+  // Chặn cặp số lặp (vd: 0912121212)
+  if (/^(\d{2})\1{3}$/.test(tail)) return false;
+  // Chặn số tiến/lùi liên tiếp (vd: 0912345678, 0987654321)
+  if ('0123456789'.includes(tail) || '9876543210'.includes(tail)) return false;
+  return true;
 }
 
 function formatDateKey(year, monthIndex, day) {
@@ -341,6 +383,38 @@ const SchedulePage = () => {
     [sortedSelectedKeys, dayConfigs, bookedDates]
   );
 
+  const [copiedQuote, setCopiedQuote] = useState(false);
+
+  const hasBookedSelected = useMemo(
+    () => sortedSelectedKeys.some((key) => bookedDates.has(key)),
+    [sortedSelectedKeys, bookedDates]
+  );
+
+  const handleCopyQuote = async () => {
+    const lines = sortedSelectedKeys.map((k) => {
+      const [y, m, d] = k.split('-');
+      const c = dayConfigs[k];
+      const pkg = PACKAGES.find((x) => x.id === c.pkgId)?.name || '';
+      const slotLabel = c.slot === 'Theo giờ' ? `Theo giờ (${c.hours || 2}h)` : c.slot;
+      const base = getPackageAmount(c.pkgId, c.slot, c.hours || 2);
+      const amount = bookedDates.has(k) ? Math.round(base * 1.1) : base;
+      const note = bookedDates.has(k) ? ' (+10% lịch bận)' : '';
+      return `- ${d}/${m}/${y}: ${slotLabel} · ${pkg} — ${formatVndFish(amount)}${note}`;
+    });
+    const text = [
+      'BÁO GIÁ ĐẶT LỊCH — JUBI SATAKA',
+      ...lines,
+      `Tổng dự kiến: ${formatVndFish(totalAmount)}`,
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedQuote(true);
+      setTimeout(() => setCopiedQuote(false), 2000);
+    } catch {
+      // Ignore clipboard errors
+    }
+  };
+
   const selectedDateLabel = useMemo(() => {
     if (sortedSelectedKeys.length === 0) return 'Chưa chọn ngày';
     if (sortedSelectedKeys.length === 1) {
@@ -437,8 +511,13 @@ const SchedulePage = () => {
     e.preventDefault();
     setSubmitError('');
 
+    if (!isValidFullName(formData.name)) {
+      setSubmitError('Họ và tên không hợp lệ (chỉ nhập chữ cái, tối thiểu 2 ký tự).');
+      return;
+    }
+
     if (!isValidVietnamPhone(formData.phone)) {
-      setSubmitError('Số điện thoại không hợp lệ (ví dụ: 0912 345 678 hoặc +84912345678).');
+      setSubmitError('Số điện thoại Việt Nam không hợp lệ (gồm 10 số, bắt đầu bằng 0 hoặc +84).');
       return;
     }
 
@@ -456,10 +535,13 @@ const SchedulePage = () => {
             .join('\n')
         : `• ${selectedDateLabel}`;
 
+    const normalizedPhone = formData.phone.replace(/[\s.-]/g, '').replace(/^\+?84/, '0');
+
     const message = [
       '📸 ĐƠN ĐẶT LỊCH MỚI',
       `👤 Họ tên: ${formData.fullName}`,
-      `📞 SĐT: ${formData.phone}`,
+      `📞 SĐT: ${normalizedPhone}`,
+      `💬 Zalo: https://zalo.me/${normalizedPhone}`,
       `💰 Tổng dự kiến: ${formatVndFish(totalAmount)}`,
       '📅 Lịch đã chọn:',
       dayDetails,
@@ -656,6 +738,12 @@ const SchedulePage = () => {
               ))}
             </div>
 
+            {hasBookedSelected && (
+              <div className="schedule-rush-note">
+                <span>Ngày bạn chọn có lịch bận · giá trên đã gồm +10% (chọn ngày xanh để giữ giá thường)</span>
+              </div>
+            )}
+
             <div className="schedule-bottom-bar">
               <div className="schedule-summary" style={{ marginBottom: 0, flex: '1 1 280px' }}>
                 <div>
@@ -678,18 +766,47 @@ const SchedulePage = () => {
               </div>
               <div className="schedule-bottom-actions">
                 {sortedSelectedKeys.length > 0 && (
-                  <button
-                    type="button"
-                    className="schedule-guide-trigger"
-                    onClick={() => setDayConfigs({})}
-                  >
-                    Bỏ chọn
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      className="schedule-guide-trigger"
+                      onClick={handleCopyQuote}
+                    >
+                      {copiedQuote ? 'Đã copy báo giá' : 'Copy báo giá'}
+                    </button>
+                    <button
+                      type="button"
+                      className="schedule-guide-trigger"
+                      onClick={() => setDayConfigs({})}
+                    >
+                      Bỏ chọn
+                    </button>
+                  </>
                 )}
                 <button type="button" className="schedule-cta" onClick={handleOpenBookingForm}>
-                  Đặt lịch &amp; Chốt giá
+                  Gửi yêu cầu đặt lịch
                 </button>
               </div>
+            </div>
+          </section>
+
+          <section className="schedule-thanks">
+            <h2 className="schedule-thanks-title">Cảm ơn bạn vì đã ghé thăm</h2>
+            <p className="schedule-thanks-sub">Hi vọng được đồng hành cùng bạn.</p>
+            <div className="schedule-thanks-cta">
+              <button type="button" className="schedule-cta" onClick={handleOpenBookingForm}>
+                Để lại thông tin
+              </button>
+              <a
+                className="schedule-guide-trigger"
+                href="mailto:contact@ngothanhsinh.com?subject=Li%C3%AAn%20h%E1%BB%87%20%C4%91%E1%BA%B7t%20l%E1%BB%8Bch%20ch%E1%BB%A5p%20%2F%20quay"
+                style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}
+              >
+                Liên hệ Jubi Sataka
+              </a>
+            </div>
+            <div className="schedule-thanks-promise">
+              Chúng tôi sẽ liên hệ lại trong 24 giờ làm việc
             </div>
           </section>
         </div>

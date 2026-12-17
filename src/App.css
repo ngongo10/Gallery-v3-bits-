@@ -52,8 +52,8 @@ html, body, #root {
 
 .app-top-bar {
   position: absolute;
-  top: 2rem;
-  left: 28%;
+  top: 1.55rem;
+  left: 36%;
   right: auto;
   transform: translateX(-50%);
   z-index: 100;

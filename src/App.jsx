@@ -34,13 +34,14 @@ function isMobileDevice() {
   );
 }
 
+function getScheduledTheme(now = new Date()) {
+  const minutes = now.getHours() * 60 + now.getMinutes();
+  return minutes >= 6 * 60 + 30 && minutes < 22 * 60 ? 'light' : 'dark';
+}
+
 function App() {
   const [theme, setTheme] = useState(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('portfolio_theme');
-      if (saved === 'dark' || saved === 'light') return saved;
-    }
-    return 'light'; // Mặc định là nền trắng theo yêu cầu
+    return getScheduledTheme();
   });
 
   const [mobile, setMobile] = useState(() => isMobileDevice());
@@ -88,6 +89,18 @@ function App() {
     document.body.setAttribute('data-theme', theme);
     localStorage.setItem('portfolio_theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    let lastScheduled = getScheduledTheme();
+    const timer = setInterval(() => {
+      const currentScheduled = getScheduledTheme();
+      if (currentScheduled !== lastScheduled) {
+        lastScheduled = currentScheduled;
+        setTheme((prev) => (prev === currentScheduled ? prev : currentScheduled));
+      }
+    }, 30000);
+    return () => clearInterval(timer);
+  }, []);
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
