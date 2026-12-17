@@ -239,6 +239,7 @@ const SchedulePage = () => {
 
     const loadCalendar = async () => {
       const urls = [
+        '/api/calendar',
         `https://corsproxy.io/?${encodeURIComponent(ICS_URL)}`,
         `https://api.allorigins.win/raw?url=${encodeURIComponent(ICS_URL)}`,
         `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(ICS_URL)}`,
