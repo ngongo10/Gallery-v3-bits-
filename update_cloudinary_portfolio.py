@@ -113,7 +113,11 @@ def list_images(prefix=None):
         if not cursor:
             break
         params['next_cursor'] = cursor
-    return sorted(resources, key=lambda resource: resource['public_id'].lower())
+    return sorted(
+        resources,
+        key=lambda resource: (resource.get('created_at') or '', resource.get('public_id', '').lower()),
+        reverse=True,
+    )
 
 
 def search_all_images():
@@ -130,7 +134,11 @@ def search_all_images():
         if not cursor:
             break
         params['next_cursor'] = cursor
-    return sorted(resources, key=lambda resource: resource['public_id'].lower())
+    return sorted(
+        resources,
+        key=lambda resource: (resource.get('created_at') or '', resource.get('public_id', '').lower()),
+        reverse=True,
+    )
 
 
 def slugify(name):

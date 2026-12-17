@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import HeroWave from '../components/ui/dynamic-wave-canvas-background';
 import './SchedulePage.css';
 
 const WEEKDAYS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
@@ -494,9 +493,6 @@ const SchedulePage = () => {
 
   return (
     <div className="schedule-page">
-      <div className="schedule-wave-bg" aria-hidden="true">
-        <HeroWave />
-      </div>
       <div className="schedule-container">
         <header className="schedule-header">
           <div className="schedule-kicker">Booking &amp; Availability</div>

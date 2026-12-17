@@ -62,8 +62,11 @@ html, body, #root {
 
 @media (max-width: 768px) {
   .app-top-bar {
-    top: 1.25rem;
-    right: 1.25rem;
+    top: auto;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
     gap: 10px;
   }
 }
@@ -92,8 +95,9 @@ html, body, #root {
 
 @media (max-width: 768px) {
   .app-theme-toggle-bottom {
-    bottom: 16px;
-    right: 16px;
+    top: 1.25rem;
+    right: 1.25rem;
+    bottom: auto;
   }
 }
 
