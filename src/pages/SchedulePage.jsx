@@ -335,7 +335,7 @@ const SchedulePage = () => {
       sortedSelectedKeys.reduce((sum, key) => {
         const cfg = dayConfigs[key];
         const base = getPackageAmount(cfg.pkgId, cfg.slot, cfg.hours || 2);
-        const amount = bookedDates.has(key) ? Math.round(base * 1.05) : base;
+        const amount = bookedDates.has(key) ? Math.round(base * 1.1) : base;
         return sum + amount;
       }, 0),
     [sortedSelectedKeys, dayConfigs, bookedDates]
@@ -540,7 +540,7 @@ const SchedulePage = () => {
                 <span className="schedule-dot" /> Còn lịch trống
               </span>
               <span className="schedule-legend-item">
-                <span className="schedule-dot" style={{ background: '#ef4444' }} /> Đã kín lịch (+5%)
+                <span className="schedule-dot" style={{ background: '#ef4444' }} /> Đã kín lịch (+10%)
               </span>
             </div>
 
@@ -555,9 +555,9 @@ const SchedulePage = () => {
                   const hours = cfg.hours || 2;
                   const isBooked = bookedDates.has(dateKey);
                   const baseAmount = getPackageAmount(cfg.pkgId, cfg.slot, hours);
-                  const finalAmount = isBooked ? Math.round(baseAmount * 1.05) : baseAmount;
+                  const finalAmount = isBooked ? Math.round(baseAmount * 1.1) : baseAmount;
                   const priceText = isBooked
-                    ? `${formatVndFish(finalAmount)} (+5%)`
+                    ? `${formatVndFish(finalAmount)} (+10%)`
                     : getPackagePrice(cfg.pkgId, cfg.slot, hours);
                   return (
                     <div key={dateKey} className="schedule-selected-row">

@@ -196,18 +196,16 @@
 }
 
 .schedule-day.is-past {
-  opacity: 0.28;
-  cursor: not-allowed;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .schedule-day:not(.is-empty):not(.is-past):not(.is-booked):not(.is-selected) {
-  background: rgba(16, 185, 129, 0.12);
-  border-color: rgba(16, 185, 129, 0.28);
+  background: rgba(16, 185, 129, 0.14);
 }
 
 .schedule-day.is-booked:not(.is-selected) {
-  background: rgba(239, 68, 68, 0.16);
-  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.18);
   opacity: 1;
   text-decoration: none;
   cursor: pointer;
@@ -226,7 +224,7 @@
 }
 
 .schedule-day.is-booked.is-selected {
-  box-shadow: inset 0 0 0 2px #ef4444;
+  /* No colored border */
 }
 
 .schedule-day .schedule-dot {
