@@ -88,10 +88,26 @@ function formatDateKey(year, monthIndex, day) {
   return `${year}-${mm}-${dd}`;
 }
 
-function parseIcsDate(raw) {
-  const match = raw.match(/(\d{4})(\d{2})(\d{2})/);
-  if (!match) return null;
-  return `${match[1]}-${match[2]}-${match[3]}`;
+function parseIcsDateTime(raw) {
+  const value = raw.trim();
+  // Format: YYYYMMDDTHHMMSSZ (UTC)
+  const utcMatch = value.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/);
+  if (utcMatch) {
+    const [, y, m, d, hh, mm, ss] = utcMatch;
+    return {
+      date: new Date(Date.UTC(Number(y), Number(m) - 1, Number(d), Number(hh), Number(mm), Number(ss))),
+      isAllDay: false,
+    };
+  }
+  // Format: YYYYMMDDTHHMMSS (local/floating) or YYYYMMDD (all-day)
+  const localMatch = value.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2}))?/);
+  if (!localMatch) return null;
+  const [, y, m, d, hh, mm, ss] = localMatch;
+  const isAllDay = hh === undefined;
+  return {
+    date: new Date(Number(y), Number(m) - 1, Number(d), Number(hh || 0), Number(mm || 0), Number(ss || 0)),
+    isAllDay,
+  };
 }
 
 function parseIcsBookedDates(icsText) {
@@ -100,8 +116,31 @@ function parseIcsBookedDates(icsText) {
   for (const event of events) {
     const startMatch = event.match(/DTSTART[^:]*:([^\r\n]+)/);
     if (!startMatch) continue;
-    const startKey = parseIcsDate(startMatch[1].trim());
-    if (startKey) booked.add(startKey);
+    const startParsed = parseIcsDateTime(startMatch[1]);
+    if (!startParsed) continue;
+
+    const endMatch = event.match(/DTEND[^:]*:([^\r\n]+)/);
+    const endParsed = endMatch ? parseIcsDateTime(endMatch[1]) : null;
+
+    const startDay = new Date(startParsed.date);
+    startDay.setHours(0, 0, 0, 0);
+
+    let lastDay = new Date(startDay);
+    if (endParsed) {
+      const endDate = new Date(endParsed.date);
+      if (endParsed.isAllDay || (endDate.getHours() === 0 && endDate.getMinutes() === 0 && endDate.getSeconds() === 0)) {
+        // DTEND is exclusive for all-day / midnight-ending events
+        endDate.setDate(endDate.getDate() - 1);
+      }
+      endDate.setHours(0, 0, 0, 0);
+      if (endDate > lastDay) lastDay = endDate;
+    }
+
+    const cursor = new Date(startDay);
+    while (cursor <= lastDay) {
+      booked.add(formatDateKey(cursor.getFullYear(), cursor.getMonth(), cursor.getDate()));
+      cursor.setDate(cursor.getDate() + 1);
+    }
   }
   return booked;
 }
@@ -201,8 +240,10 @@ const SchedulePage = () => {
 
     const loadCalendar = async () => {
       const urls = [
-        ICS_URL,
+        `https://corsproxy.io/?${encodeURIComponent(ICS_URL)}`,
         `https://api.allorigins.win/raw?url=${encodeURIComponent(ICS_URL)}`,
+        `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(ICS_URL)}`,
+        ICS_URL,
       ];
       for (const url of urls) {
         try {
