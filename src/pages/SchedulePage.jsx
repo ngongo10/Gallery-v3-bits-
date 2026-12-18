@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { RecaptchaVerifier, signInWithPhoneNumber } from 'firebase/auth';
+import { auth } from '../utils/firebase';
 import './SchedulePage.css';
 
 const WEEKDAYS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
@@ -225,6 +227,10 @@ const SchedulePage = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [otpStep, setOtpStep] = useState('idle'); // 'idle' | 'sent'
+  const [otpCode, setOtpCode] = useState('');
+  const [otpConfirmation, setOtpConfirmation] = useState(null);
+  const recaptchaRef = useRef(null);
   const [formData, setFormData] = useState(() => {
     try {
       const saved = localStorage.getItem('schedule_form_data');
@@ -504,6 +510,9 @@ const SchedulePage = () => {
   const handleOpenBookingForm = () => {
     setFormSubmitted(false);
     setSubmitError('');
+    setOtpStep('idle');
+    setOtpCode('');
+    setOtpConfirmation(null);
     setShowBookingForm(true);
   };
 
@@ -511,13 +520,53 @@ const SchedulePage = () => {
     e.preventDefault();
     setSubmitError('');
 
-    if (!isValidFullName(formData.name)) {
+    if (!isValidFullName(formData.fullName)) {
       setSubmitError('Họ và tên không hợp lệ (chỉ nhập chữ cái, tối thiểu 2 ký tự).');
       return;
     }
 
     if (!isValidVietnamPhone(formData.phone)) {
       setSubmitError('Số điện thoại Việt Nam không hợp lệ (gồm 10 số, bắt đầu bằng 0 hoặc +84).');
+      return;
+    }
+
+    const normalizedPhone = formData.phone.replace(/[\s.-]/g, '').replace(/^\+?84/, '0');
+    const e164Phone = `+84${normalizedPhone.slice(1)}`;
+
+    if (otpStep === 'idle') {
+      setIsSubmitting(true);
+      try {
+        if (!recaptchaRef.current) {
+          recaptchaRef.current = new RecaptchaVerifier(auth, 'recaptcha-container', {
+            size: 'invisible',
+          });
+        }
+        const confirmation = await signInWithPhoneNumber(auth, e164Phone, recaptchaRef.current);
+        setOtpConfirmation(confirmation);
+        setOtpStep('sent');
+      } catch {
+        if (recaptchaRef.current) {
+          recaptchaRef.current.clear();
+          recaptchaRef.current = null;
+        }
+        setSubmitError('Không gửi được mã OTP. Vui lòng kiểm tra lại số điện thoại hoặc thử lại sau.');
+      } finally {
+        setIsSubmitting(false);
+      }
+      return;
+    }
+
+    if (!/^\d{6}$/.test(otpCode.trim())) {
+      setSubmitError('Vui lòng nhập đúng mã OTP 6 chữ số đã gửi về điện thoại.');
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      await otpConfirmation.confirm(otpCode.trim());
+    } catch {
+      setSubmitError('Mã OTP không đúng hoặc đã hết hạn.');
+      setIsSubmitting(false);
       return;
     }
 
@@ -535,8 +584,6 @@ const SchedulePage = () => {
             .join('\n')
         : `• ${selectedDateLabel}`;
 
-    const normalizedPhone = formData.phone.replace(/[\s.-]/g, '').replace(/^\+?84/, '0');
-
     const message = [
       '📸 ĐƠN ĐẶT LỊCH MỚI',
       `👤 Họ tên: ${formData.fullName}`,
@@ -552,7 +599,6 @@ const SchedulePage = () => {
       return;
     }
 
-    setIsSubmitting(true);
     try {
       const res = await fetch(
         `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
@@ -865,6 +911,7 @@ const SchedulePage = () => {
                       type="tel"
                       inputMode="tel"
                       required
+                      disabled={otpStep === 'sent'}
                       className="schedule-input"
                       value={formData.phone}
                       onChange={(e) => {
@@ -873,6 +920,27 @@ const SchedulePage = () => {
                       }}
                     />
                   </label>
+
+                  {otpStep === 'sent' && (
+                    <label className="schedule-field">
+                      <span className="schedule-field-label">Mã OTP (6 chữ số đã gửi qua SMS)</span>
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={6}
+                        required
+                        placeholder="Nhập 6 số OTP"
+                        className="schedule-input"
+                        value={otpCode}
+                        onChange={(e) => {
+                          setOtpCode(e.target.value.replace(/\D/g, ''));
+                          if (submitError) setSubmitError('');
+                        }}
+                      />
+                    </label>
+                  )}
+
+                  <div id="recaptcha-container" />
 
                   <div className="schedule-field">
                     <span className="schedule-field-label">Danh sách lịch &amp; gói đã chọn</span>
