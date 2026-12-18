@@ -544,12 +544,13 @@ const SchedulePage = () => {
         const confirmation = await signInWithPhoneNumber(auth, e164Phone, recaptchaRef.current);
         setOtpConfirmation(confirmation);
         setOtpStep('sent');
-      } catch {
+      } catch (err) {
         if (recaptchaRef.current) {
           recaptchaRef.current.clear();
           recaptchaRef.current = null;
         }
-        setSubmitError('Không gửi được mã OTP. Vui lòng kiểm tra lại số điện thoại hoặc thử lại sau.');
+        const code = err?.code ? ` (${err.code})` : '';
+        setSubmitError(`Không gửi được mã OTP${code}. Vui lòng kiểm tra lại số điện thoại hoặc thử lại sau.`);
       } finally {
         setIsSubmitting(false);
       }
