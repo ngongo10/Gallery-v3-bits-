@@ -11,42 +11,42 @@ const PACKAGES = [
   {
     id: 'pkg-chup',
     name: 'Gói chụp cơ bản',
-    sessionPrice: '399.000 🐟 / buổi',
-    fullDayPrice: '699.000 🐟 / cả ngày',
-    hourlyPrice: '149.000 🐟 / giờ',
-    sessionAmount: 399000,
-    fullDayAmount: 699000,
-    hourlyAmount: 149000,
+    sessionPrice: '672.025 🐟 / buổi',
+    fullDayPrice: '1.144.726 🐟 / cả ngày',
+    hourlyPrice: '187.500 🐟 / giờ',
+    sessionAmount: 672025,
+    fullDayAmount: 1144726,
+    hourlyAmount: 187500,
   },
   {
     id: 'pkg-theo-yeu-cau',
     name: 'Gói chụp theo yêu cầu',
-    sessionPrice: 'Từ 499.000 🐟 / buổi',
-    fullDayPrice: 'Từ 899.000 🐟 / cả ngày',
-    hourlyPrice: 'Từ 209.000 🐟 / giờ',
-    sessionAmount: 499000,
-    fullDayAmount: 899000,
-    hourlyAmount: 209000,
+    sessionPrice: '854.414 🐟 / buổi',
+    fullDayPrice: '1.523.518 🐟 / cả ngày',
+    hourlyPrice: '237.387 🐟 / giờ',
+    sessionAmount: 854414,
+    fullDayAmount: 1523518,
+    hourlyAmount: 237387,
   },
   {
     id: 'pkg-video',
     name: 'Gói quay video',
-    sessionPrice: '299.000 🐟 / buổi',
-    fullDayPrice: '549.000 🐟 / cả ngày',
-    hourlyPrice: '129.000 🐟 / giờ',
-    sessionAmount: 299000,
-    fullDayAmount: 549000,
-    hourlyAmount: 129000,
+    sessionPrice: '857.468 🐟 / buổi',
+    fullDayPrice: '1.650.000 🐟 / cả ngày',
+    hourlyPrice: '245.548 🐟 / giờ',
+    sessionAmount: 857468,
+    fullDayAmount: 1650000,
+    hourlyAmount: 245548,
   },
   {
     id: 'pkg-cinematic',
     name: 'Gói Cinematic',
-    sessionPrice: 'Từ 1.899.000 🐟 / buổi',
-    fullDayPrice: 'Từ 3.299.000 🐟 / cả ngày',
-    hourlyPrice: 'Từ 599.000 🐟 / giờ',
-    sessionAmount: 1899000,
-    fullDayAmount: 3299000,
-    hourlyAmount: 599000,
+    sessionPrice: '~2.300.000 🐟 / buổi',
+    fullDayPrice: '~5.200.000 🐟 / cả ngày',
+    hourlyPrice: null,
+    sessionAmount: 2300000,
+    fullDayAmount: 5200000,
+    hourlyAmount: 0,
   },
 ];
 
@@ -580,11 +580,7 @@ const SchedulePage = () => {
     <div className="schedule-page">
       <div className="schedule-container">
         <header className="schedule-header">
-          <div className="schedule-kicker">Booking &amp; Availability</div>
-          <h1 className="schedule-title">Lịch · Chi phí</h1>
-          <p className="schedule-subtitle">
-            Xem lịch trống theo ngày, chọn khung giờ và gói dịch vụ phù hợp để đặt lịch chụp / quay nhanh qua Zalo.
-          </p>
+          <h1 className="schedule-title">Khi bạn đã sẵn sàng.</h1>
         </header>
 
         <div className="schedule-stack">
@@ -732,7 +728,9 @@ const SchedulePage = () => {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '12px' }}>
                     <span><strong>Theo buổi:</strong> <span className="schedule-pkg-price">{pkg.sessionPrice}</span></span>
                     <span><strong>Cả ngày:</strong> <span className="schedule-pkg-price">{pkg.fullDayPrice}</span></span>
-                    <span><strong>Theo giờ:</strong> <span className="schedule-pkg-price">{pkg.hourlyPrice}</span></span>
+                    {pkg.hourlyPrice && (
+                      <span><strong>Theo giờ:</strong> <span className="schedule-pkg-price">{pkg.hourlyPrice}</span></span>
+                    )}
                   </div>
                 </div>
               ))}

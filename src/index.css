@@ -26,6 +26,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Photograph Signature VN';
+  src: url('/fonts/Photograph-Signature-VN.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg-primary: #ffffff;
   --text-primary: #111111;
@@ -226,4 +234,14 @@ img {
   50% {
     transform: translateZ(15px) rotateY(90deg) skewX(-20deg) rotateX(-20deg);
   }
+}
+
+/* Photograph Signature VN font for Terms of Service only */
+.contact-terms-title {
+  font-family: 'Photograph Signature VN', cursive !important;
+  font-weight: normal;
+  font-size: clamp(2.4rem, 5vw, 3.6rem) !important;
+  letter-spacing: 0.04em;
+  text-transform: none !important;
+  line-height: 1.25;
 }

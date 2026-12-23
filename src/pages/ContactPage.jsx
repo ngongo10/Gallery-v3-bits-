@@ -181,41 +181,112 @@ const serviceTerms = [
   {
     title: 'ĐẶT CỌC VÀ THANH TOÁN',
     items: [
-      'Khách hàng vui lòng đặt cọc 50% tổng chi phí để giữ lịch. Tiền cọc không hoàn lại nếu bên phía khách hàng tự ý huỷ lịch mà không có lý do bất khả kháng.',
-      'Toàn bộ phần còn lại sẽ được hoàn thiện thanh toán sau khi bàn giao ảnh.',
+      'Khách hàng vui lòng đặt cọc 50% tổng giá trị dịch vụ để xác nhận và giữ lịch.',
+      'Lịch chụp/quay chỉ được xác nhận sau khi Photographer nhận được tiền cọc.',
+      'Tiền cọc không được hoàn lại trong trường hợp Khách hàng chủ động hủy lịch, trừ các trường hợp bất khả kháng hoặc thỏa thuận khác giữa hai bên.',
+      'Phần chi phí còn lại được thanh toán sau khi Photographer hoàn thành và bàn giao sản phẩm theo thỏa thuận.',
+      'Mọi chi phí phát sinh ngoài phạm vi gói dịch vụ ban đầu phải được thông báo và thống nhất trước khi thực hiện.',
     ],
   },
   {
-    title: 'DỜI LỊCH VÀ HUỶ LỊCH',
+    title: 'DỜI LỊCH VÀ HỦY LỊCH',
     items: [
-      'Khách hàng có quyền thay đổi lịch miễn phí 1 lần nếu thông báo trước tối thiểu 7 ngày trước buổi chụp. Lịch mới sẽ phụ thuộc vào thời gian trống của photographer.',
-      'Trong trường hợp lý do bất khả kháng (thời tiết xấu, sự cố thiên tai/sức khoẻ...), hai bên hỗ trợ dời lịch miễn phí.',
+      'Khách hàng được hỗ trợ thay đổi lịch miễn phí 01 lần nếu thông báo trước tối thiểu 07 ngày so với lịch đã xác nhận.',
+      'Các lần thay đổi lịch tiếp theo có thể phát sinh phụ phí tùy theo tình hình thực tế và thỏa thuận giữa hai bên.',
+      'Lịch mới phụ thuộc vào thời gian trống của Photographer.',
+      'Trong trường hợp bất khả kháng như thời tiết không thuận lợi, thiên tai, sự cố sức khỏe hoặc các tình huống khách quan khác khiến buổi chụp/quay không thể diễn ra, hai bên sẽ ưu tiên hỗ trợ dời lịch mà không phát sinh phí.',
+      'Trường hợp Photographer không thể thực hiện dịch vụ và không thể bố trí lịch thay thế phù hợp, Photographer có trách nhiệm hoàn lại khoản tiền Khách hàng đã thanh toán cho phần dịch vụ chưa thực hiện.',
+      'Nếu Khách hàng chủ động hủy dịch vụ, việc xử lý tiền cọc và các khoản chi phí đã phát sinh sẽ được thực hiện theo thỏa thuận giữa hai bên và quy định pháp luật hiện hành.',
     ],
   },
   {
-    title: 'TRẢ SẢN PHẨM VÀ CHỈNH SỬA',
+    title: 'SẢN PHẨM BÀN GIAO VÀ CHỈNH SỬA',
     items: [
-      'Ảnh gốc sẽ được trả trong vòng 72h kể từ khi kết thúc buổi chụp.',
-      'Ảnh hoàn thiện sẽ được trả theo lịch hẹn trên gói chụp. Thời gian tính từ lúc khách hàng hoàn thành việc chọn ảnh.',
-      'Photographer hỗ trợ chỉnh sửa tối đa 3 lần theo Concept/Style ban đầu. Mọi yêu cầu chỉnh sửa quá số lần hoặc thay đổi Concept/Style khác sẽ tính thêm phí.',
+      '3.1. Sản phẩm bàn giao',
+      'Ảnh xem và lựa chọn (nếu có) sẽ được gửi trong vòng 72 giờ kể từ khi kết thúc buổi chụp.',
+      'Ảnh hoàn thiện được bàn giao theo thời gian đã thống nhất trong gói dịch vụ, tính từ thời điểm Khách hàng hoàn tất việc lựa chọn ảnh.',
+      'Đối với dịch vụ Videography và Cinematic, thời gian bàn giao video được thỏa thuận riêng tùy theo độ dài và mức độ phức tạp của sản phẩm.',
+      'Sản phẩm mặc định được bàn giao dưới định dạng JPG đối với ảnh và MP4 đối với video, trừ khi có thỏa thuận khác.',
+      'File RAW, footage gốc và file dự án hậu kỳ không nằm trong sản phẩm bàn giao mặc định.',
+      'Số lượng sản phẩm bàn giao được xác định theo phạm vi của từng gói dịch vụ đã thống nhất.',
+      '3.2. Chỉnh sửa',
+      'Photographer hỗ trợ tối đa 03 lần chỉnh sửa đối với sản phẩm đã bàn giao, trong phạm vi Concept/Style ban đầu.',
+      'Chỉnh sửa được hiểu là những thay đổi về màu sắc, ánh sáng, bố cục hoặc các chi tiết phù hợp với định hướng đã thống nhất.',
+      'Các yêu cầu thay đổi Concept/Style, dựng lại video, chỉnh sửa chuyên sâu hoặc phát sinh ngoài phạm vi ban đầu sẽ được báo giá riêng.',
+      'Khách hàng vui lòng tổng hợp yêu cầu chỉnh sửa trong từng lần phản hồi để đảm bảo tiến độ xử lý.',
     ],
   },
   {
-    title: 'BẢN QUYỀN VÀ QUYỀN SỬ DỤNG',
+    title: 'BẢN QUYỀN VÀ QUYỀN SỬ DỤNG HÌNH ẢNH',
     items: [
-      'Toàn bộ bản quyền tác giả hình ảnh thuộc về photographer.',
-      'Khách hàng có quyền tự do sử dụng hình ảnh cho mục đích cá nhân và truyền thông cá nhân.',
-      'Khách hàng không được cung cấp hình ảnh cho bên thứ ba vì mục đích thương mại khi chưa có sự đồng thuận bằng văn bản từ photographer.',
-      'Chính sách quyền hình ảnh quảng bá & Ưu đãi giá chụp theo giờ:',
-      '• Giá tiêu chuẩn (Bảo mật riêng tư): 189.000🐟/h — Áp dụng khi khách hàng muốn giữ bảo mật tuyệt đối, photo không đăng tải hoặc sử dụng hình ảnh buổi chụp lên mạng xã hội.',
-      '• Giá ưu đãi đồng hành (Giảm còn 149.000🐟/h): Áp dụng khi khách hàng đồng ý hỗ trợ cho phép photo toàn quyền sử dụng hình ảnh đã chụp để đăng tải truyền thông, cập nhật portfolio và quảng bá dịch vụ.',
+      'Photographer là tác giả của các tác phẩm hình ảnh do mình trực tiếp sáng tạo và thực hiện, được bảo hộ theo quy định pháp luật về sở hữu trí tuệ.',
+      'Khách hàng được quyền sử dụng sản phẩm đã bàn giao cho các mục đích cá nhân và truyền thông cá nhân.',
+      'Khách hàng không được sử dụng sản phẩm cho mục đích thương mại, chuyển nhượng hoặc cấp quyền sử dụng cho bên thứ ba khi chưa có sự đồng ý của Photographer, trừ trường hợp pháp luật có quy định khác.',
+      'Quyền sử dụng sản phẩm của Khách hàng không đồng nghĩa với việc chuyển giao quyền tác giả hoặc các quyền sở hữu trí tuệ của Photographer.',
+      'Photographer không tự ý sử dụng hình ảnh của Khách hàng cho mục đích quảng bá nếu chưa có sự đồng ý phù hợp từ Khách hàng.',
+      '4.1. Chính sách quyền hình ảnh quảng bá và ưu đãi dịch vụ',
+      'Khách hàng được lựa chọn một trong hai hình thức sử dụng dịch vụ:',
+      'Private Session – Bảo mật hình ảnh',
+      '• Khách hàng không đồng ý cho Photographer sử dụng, đăng tải hoặc khai thác hình ảnh từ buổi chụp/quay vào mục đích quảng bá, truyền thông và xây dựng portfolio.',
+      '• Photographer có trách nhiệm tôn trọng quyền riêng tư và không công khai hình ảnh khi chưa có sự đồng ý của Khách hàng.',
+      'Portfolio Session – Đồng hành quảng bá',
+      '• Khách hàng tự nguyện đồng ý cho phép Photographer sử dụng những hình ảnh đã được hai bên thống nhất để đăng tải trên mạng xã hội, portfolio và các nền tảng quảng bá dịch vụ.',
+      '• Phạm vi và mục đích sử dụng hình ảnh cần được xác nhận trước khi thực hiện dịch vụ.',
+      '• Mức giá ưu đãi tương ứng được quy định tại bảng giá dịch vụ hiện hành.',
+      'Việc đồng ý sử dụng hình ảnh quảng bá là hoàn toàn tự nguyện và không đồng nghĩa với việc Khách hàng chuyển giao quyền sở hữu hoặc các quyền cá nhân đối với hình ảnh của mình.',
+      'Đối với hình ảnh có nhiều người, người đồng ý cần có quyền phù hợp để cho phép sử dụng hình ảnh của những người xuất hiện trong ảnh. Trường hợp người được chụp chưa thành niên, cần có sự đồng ý của người đại diện phù hợp theo quy định pháp luật.',
     ],
   },
   {
-    title: 'TÁC PHONG & LƯU TRỮ',
+    title: 'TÁC PHONG VÀ THỜI GIAN LÀM VIỆC',
     items: [
-      'Thời gian chụp tính từ giờ đã hẹn. Nếu khách hàng đến muộn quá 60 phút kể từ thời gian hẹn, photographer có quyền đơn phương huỷ buổi chụp mà không hoàn lại cọc.',
-      'Toàn bộ file ảnh sẽ được lưu trữ trong 60 ngày kể từ ngày bàn giao sản phẩm hoàn thiện cuối cùng. Sau thời gian này, photographer không chịu trách nhiệm nếu file bị thất lạc.',
+      'Thời gian chụp/quay được tính từ thời điểm bắt đầu đã thống nhất trong lịch hẹn.',
+      'Khách hàng có trách nhiệm có mặt đúng giờ để đảm bảo tiến độ công việc.',
+      'Trường hợp Khách hàng đến muộn, thời gian chụp/quay vẫn được tính theo lịch đã xác nhận, trừ khi hai bên có thỏa thuận khác.',
+      'Nếu Khách hàng đến muộn quá 60 phút mà không có thông báo hoặc không thể liên hệ, Photographer có quyền xem xét hủy buổi chụp. Việc xử lý tiền cọc thực hiện theo thỏa thuận hủy lịch và quy định pháp luật hiện hành.',
+      'Thời gian phát sinh ngoài thời lượng gói dịch vụ sẽ được tính phụ phí theo bảng giá hiện hành và cần có sự đồng thuận của Khách hàng.',
+      'Khách hàng có trách nhiệm chuẩn bị trang phục, phụ kiện, địa điểm và các nội dung liên quan theo thỏa thuận trước buổi chụp/quay.',
+    ],
+  },
+  {
+    title: 'LƯU TRỮ VÀ BẢO QUẢN DỮ LIỆU',
+    items: [
+      'Toàn bộ sản phẩm hoàn thiện được lưu trữ trong vòng 60 ngày kể từ ngày bàn giao cuối cùng.',
+      'Sau thời gian lưu trữ, Photographer không có nghĩa vụ tiếp tục duy trì dữ liệu và không chịu trách nhiệm đối với các trường hợp mất mát phát sinh sau thời hạn này, trừ trường hợp pháp luật có quy định khác.',
+      'Khách hàng có trách nhiệm tải xuống và tự sao lưu sản phẩm sau khi nhận bàn giao.',
+      'Khách hàng nên kiểm tra đầy đủ sản phẩm ngay sau khi nhận để kịp thời thông báo nếu có lỗi kỹ thuật hoặc thiếu sót.',
+      'Đối với những dữ liệu cần bảo mật hoặc có yêu cầu xóa riêng, hai bên sẽ thống nhất phương án xử lý phù hợp.',
+    ],
+  },
+  {
+    title: 'TRÁCH NHIỆM VÀ CÁC TRƯỜNG HỢP PHÁT SINH',
+    items: [
+      '7.1. Trách nhiệm của Photographer',
+      'Thực hiện dịch vụ với sự cẩn thận, chuyên môn và chất lượng phù hợp với phạm vi gói đã thỏa thuận.',
+      'Chủ động chuẩn bị thiết bị và các công cụ cần thiết phục vụ công việc.',
+      'Thông báo cho Khách hàng khi có sự cố ảnh hưởng đến tiến độ hoặc chất lượng sản phẩm.',
+      'Bảo mật thông tin và tôn trọng quyền riêng tư của Khách hàng theo thỏa thuận.',
+      '7.2. Trách nhiệm của Khách hàng',
+      'Cung cấp thông tin, Concept, địa điểm và các yêu cầu cần thiết trước buổi chụp/quay.',
+      'Có mặt đúng thời gian và phối hợp trong quá trình thực hiện dịch vụ.',
+      'Thanh toán đầy đủ các khoản chi phí theo thỏa thuận.',
+      'Đảm bảo có quyền sử dụng hoặc cho phép sử dụng các địa điểm, đạo cụ và tài liệu do mình cung cấp.',
+      '7.3. Chi phí phát sinh',
+      'Các chi phí như vé vào cửa, thuê địa điểm, trang phục, đạo cụ, di chuyển xa và các khoản phát sinh khác không nằm trong giá dịch vụ mặc định.',
+      'Mọi khoản phát sinh cần được thông báo và thống nhất với Khách hàng trước khi thực hiện.',
+      '7.4. Sự cố và trường hợp ngoài ý muốn',
+      'Trong trường hợp xảy ra sự cố kỹ thuật, hư hỏng thiết bị, mất dữ liệu hoặc tình huống khách quan ảnh hưởng đến chất lượng và tiến độ sản phẩm, hai bên sẽ trao đổi để thống nhất phương án khắc phục phù hợp.',
+      'Photographer có trách nhiệm chủ động thực hiện các biện pháp hợp lý nhằm hạn chế thiệt hại và đảm bảo quyền lợi của Khách hàng.',
+      'Việc xử lý các trường hợp không thể hoàn thành dịch vụ sẽ được căn cứ vào mức độ công việc đã thực hiện, chi phí thực tế và thỏa thuận giữa hai bên, phù hợp với quy định pháp luật.',
+    ],
+  },
+  {
+    title: 'XÁC NHẬN ĐIỀU KHOẢN',
+    items: [
+      'Khách hàng có trách nhiệm đọc và tìm hiểu các điều khoản trước khi xác nhận sử dụng dịch vụ.',
+      'Việc đặt cọc và xác nhận lịch được xem là sự đồng thuận đối với các nội dung dịch vụ đã được hai bên thống nhất, trong phạm vi pháp luật cho phép.',
+      'Các thỏa thuận riêng về Concept, thời gian, sản phẩm bàn giao, chi phí và quyền sử dụng hình ảnh (nếu có) cần được xác nhận rõ ràng giữa hai bên.',
+      'Mọi thay đổi hoặc bổ sung điều khoản cần được hai bên thống nhất.',
     ],
   },
 ];
@@ -438,9 +509,6 @@ const ContactPage = ({ theme = 'light', onCategorySelect }) => {
       <div className="contact-shop-content">
         <div className="contact-header-section">
           <h1 className="contact-page-title">CHỤP ẢNH & QUAY PHIM</h1>
-          <p className="contact-page-subtitle">
-            Khám phá 3 tài liệu trong mỗi gói: Album ảnh mẫu, Bảng giá chi tiết và Master text nghệ thuật.
-          </p>
         </div>
 
         {/* Delay mount GlassFolder đến khi GooeyNav animation xong (~650ms) */}
@@ -508,8 +576,14 @@ const ContactPage = ({ theme = 'light', onCategorySelect }) => {
 
         <section className="contact-terms" aria-labelledby="contact-terms-title">
           <h2 className="contact-terms-title" id="contact-terms-title">
-            TERMS OF SERVICE
+            Terms of Service
           </h2>
+          <p style={{ opacity: 0.75, fontSize: '13px', fontWeight: 600, marginBottom: '6px' }}>
+            ĐIỀU KHOẢN DỊCH VỤ PHOTOGRAPHY &amp; VIDEOGRAPHY
+          </p>
+          <p style={{ opacity: 0.7, fontSize: '13px', marginBottom: '20px' }}>
+            Các điều khoản dưới đây được thiết lập nhằm đảm bảo quyền lợi, trách nhiệm và sự thống nhất giữa Photographer và Khách hàng trong quá trình sử dụng dịch vụ.
+          </p>
           <ol className="contact-terms-list">
             {serviceTerms.map((section) => (
               <li className="contact-terms-section" key={section.title}>
@@ -522,6 +596,11 @@ const ContactPage = ({ theme = 'light', onCategorySelect }) => {
               </li>
             ))}
           </ol>
+          <div style={{ marginTop: '28px', paddingTop: '18px', borderTop: '1px solid rgba(128,128,128,0.2)', textAlign: 'center', fontSize: '13px', opacity: 0.75 }}>
+            <p style={{ fontWeight: 600, marginBottom: '4px' }}>THANK YOU FOR CHOOSING OUR SERVICE.</p>
+            <p style={{ fontStyle: 'italic', marginBottom: '2px' }}>Photography · Videography · Cinematic</p>
+            <p style={{ fontStyle: 'italic' }}>Capture moments. Tell stories. Preserve memories.</p>
+          </div>
         </section>
       </div>
     </div>
