@@ -11,14 +11,14 @@ const shopProducts = [
     id: 'pkg-chup',
     title: 'Gói chụp cơ bản',
     subtitle: 'Phù hợp với các nhu cầu chụp ảnh cá nhân, đời sống, kỷ niệm và concept đơn giản.',
-    priceLine: '399.000 🐟 / buổi\nƯu đãi chỉ từ 149.000🐟/h',
-    originalPrice: 'Theo giờ chỉ từ 189.000🐟/h',
+    priceLine: '672.025 🐟 / buổi\nTheo giờ 187.500🐟/h',
+    originalPrice: 'Cả ngày 1.144.726🐟',
     image: 'https://res.cloudinary.com/g55oyjhn/image/upload/v1790935995/DSC00990.avif',
     art: 'glacier',
     defaultAlbumId: 'chan-dung',
     pricingDetail: {
       title: 'Bảng Giá & Chi Tiết Dịch Vụ — Chụp Ảnh Cá Nhân / Lifestyle',
-      tag: 'Gói trọn buổi: 399.000 🐟 / buổi · Giá theo giờ: Gốc 189.000🐟/h → Ưu đãi 149.000🐟/h',
+      tag: 'Gói trọn buổi: 672.025 🐟 / buổi · Cả ngày: 1.144.726 🐟 · Theo giờ: 187.500🐟/h',
       items: [
         'Thời gian chụp: 01 buổi chụp thoải mái (~4 tiếng) hoặc book linh hoạt theo giờ.',
         'Địa điểm: Quán cafe, công viên, đường phố Sài Gòn theo concept yêu thích.',
@@ -54,14 +54,14 @@ const shopProducts = [
     id: 'pkg-theo-yeu-cau',
     title: 'Gói chụp theo yêu cầu',
     subtitle: 'Dành cho các yêu cầu chụp ảnh có concept, kế hoạch hoặc quy mô riêng.',
-    originalPrice: 'Theo giờ chỉ từ 259.000🐟/h',
-    priceLine: 'Ưu đãi chỉ từ 209.000🐟/h',
+    originalPrice: 'Cả ngày 1.523.518🐟',
+    priceLine: '854.414 🐟 / buổi\nTheo giờ 237.387🐟/h',
     image: 'https://res.cloudinary.com/g55oyjhn/image/upload/v1788545041/Still_2026-09-05_010136_1.3.1.jpg',
     art: 'aurora',
     defaultAlbumId: 'ky-yeu',
     pricingDetail: {
       title: 'Bảng Giá & Quy Trình — Concept Theo Yêu Cầu',
-      tag: 'Tùy biến dự án · Từ 499.000🐟/buổi · Theo giờ: Gốc 259.000🐟/h → Ưu đãi 209.000🐟/h',
+      tag: 'Gói trọn buổi: 854.414 🐟 / buổi · Cả ngày: 1.523.518 🐟 · Theo giờ: 237.387🐟/h',
       items: [
         'Xây dựng Concept riêng: Trao đổi phong cách, bảng màu (color palette), trang phục và đạo cụ phù hợp.',
         'Chọn lọc địa điểm & bối cảnh đặc biệt: Studio chuyên nghiệp, ngoại cảnh thiên nhiên, kiến trúc độc đáo.',
@@ -97,13 +97,13 @@ const shopProducts = [
     id: 'pkg-video',
     title: 'Gói quay video',
     subtitle: 'Phù hợp với quay content, review, cá nhân và các nhu cầu quay đơn giản.',
-    priceLine: '299.000 🐟 / buổi',
+    priceLine: '857.468 🐟 / buổi\nTheo giờ 245.548🐟/h',
     image: 'https://res.cloudinary.com/g55oyjhn/image/upload/v1786775685/Tiktok.webp',
     art: 'ember',
     defaultAlbumId: 'tiec-bai-bien-cos',
     pricingDetail: {
       title: 'Bảng Giá & Chi Tiết Dịch Vụ — Quay Video',
-      tag: 'Gói cơ bản · 299.000 🐟 / buổi',
+      tag: 'Gói trọn buổi: 857.468 🐟 / buổi · Cả ngày: 1.650.000 🐟 · Theo giờ: 245.548🐟/h',
       items: [
         'Thời gian làm việc: 01 buổi (2 - 3 tiếng) linh hoạt theo địa điểm chỉ định.',
         'Thiết bị: Camera chất lượng cao 4K / Full HD, mic thu âm không dây chống ồn.',
@@ -138,13 +138,13 @@ const shopProducts = [
     id: 'pkg-cinematic',
     title: 'Gói Cinematic',
     subtitle: 'Dành cho các sản phẩm video cần lên ý tưởng, quay và hậu kỳ theo yêu cầu.',
-    priceLine: 'Từ 1.899.000 🐟',
+    priceLine: '~2.300.000 🐟 / buổi\nCả ngày ~5.200.000 🐟',
     image: 'https://res.cloudinary.com/g55oyjhn/image/upload/v1790936046/DSC01094.avif',
     art: 'dusk',
     defaultAlbumId: 'vincom-mall-cos',
     pricingDetail: {
       title: 'Bảng Giá & Quy Trình — Cinematic Project',
-      tag: 'Dự án sản xuất · Từ 1.899.000 🐟',
+      tag: 'Dự án sản xuất · ~2.300.000 🐟 / buổi · ~5.200.000 🐟 / cả ngày',
       items: [
         'Họp ý tưởng & Moodboard: Thảo luận concept, xây dựng kịch bản phân cảnh (storyboard chi tiết).',
         'Thiết bị điện ảnh: Ống kính prime/cinema, hệ thống gimbal ổn định, đèn studio setup ánh sáng chuyên sâu.',
@@ -316,22 +316,22 @@ const ContactPage = ({ theme = 'light', onCategorySelect }) => {
     if (product.id === 'pkg-chup') {
       return (
         <span style={{ display: 'flex', flexDirection: 'column', gap: '2px', alignItems: 'flex-start' }}>
-          <span>399.000 🐟 / buổi</span>
-          <span style={{ textDecoration: 'line-through', opacity: 0.5, fontSize: '11px', lineHeight: 1.1 }}>
-            Theo giờ chỉ từ 189.000🐟/h
+          <span>672.025 🐟 / buổi</span>
+          <span style={{ opacity: 0.7, fontSize: '11px', lineHeight: 1.1 }}>
+            Cả ngày 1.144.726🐟
           </span>
-          <span>Ưu đãi chỉ từ 149.000🐟/h</span>
+          <span>Theo giờ 187.500🐟/h</span>
         </span>
       );
     }
     if (product.id === 'pkg-theo-yeu-cau') {
       return (
         <span style={{ display: 'flex', flexDirection: 'column', gap: '2px', alignItems: 'flex-start' }}>
-          <span>Từ 499.000🐟/buổi</span>
-          <span style={{ textDecoration: 'line-through', opacity: 0.5, fontSize: '11px', lineHeight: 1.1 }}>
-            Theo giờ chỉ từ 259.000🐟/h
+          <span>854.414 🐟 / buổi</span>
+          <span style={{ opacity: 0.7, fontSize: '11px', lineHeight: 1.1 }}>
+            Cả ngày 1.523.518🐟
           </span>
-          <span>Ưu đãi chỉ từ 209.000🐟/h</span>
+          <span>Theo giờ 237.387🐟/h</span>
         </span>
       );
     }
@@ -343,22 +343,22 @@ const ContactPage = ({ theme = 'light', onCategorySelect }) => {
     if (product.id === 'pkg-chup') {
       return (
         <span className="contact-folder-price-tag" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', lineHeight: 1.35, gap: '2px' }}>
-          <span>399.000 🐟 / buổi</span>
-          <span style={{ textDecoration: 'line-through', opacity: 0.6, fontSize: '11px', lineHeight: 1.1 }}>
-            Theo giờ chỉ từ 189.000🐟/h
+          <span>672.025 🐟 / buổi</span>
+          <span style={{ opacity: 0.7, fontSize: '11px', lineHeight: 1.1 }}>
+            Cả ngày 1.144.726🐟
           </span>
-          <span>Ưu đãi chỉ từ 149.000🐟/h</span>
+          <span>Theo giờ 187.500🐟/h</span>
         </span>
       );
     }
     if (product.id === 'pkg-theo-yeu-cau') {
       return (
         <span className="contact-folder-price-tag" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', lineHeight: 1.35, gap: '2px' }}>
-          <span>Từ 499.000🐟/buổi</span>
-          <span style={{ textDecoration: 'line-through', opacity: 0.6, fontSize: '11px', lineHeight: 1.1 }}>
-            Theo giờ chỉ từ 259.000🐟/h
+          <span>854.414 🐟 / buổi</span>
+          <span style={{ opacity: 0.7, fontSize: '11px', lineHeight: 1.1 }}>
+            Cả ngày 1.523.518🐟
           </span>
-          <span>Ưu đãi chỉ từ 209.000🐟/h</span>
+          <span>Theo giờ 237.387🐟/h</span>
         </span>
       );
     }
@@ -374,22 +374,22 @@ const ContactPage = ({ theme = 'light', onCategorySelect }) => {
     if (product.id === 'pkg-chup') {
       return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-          <span className="contact-modal-price" style={{ fontSize: '15px' }}>399.000 🐟 / buổi</span>
-          <span style={{ textDecoration: 'line-through', opacity: 0.5, fontSize: '13px', lineHeight: 1.2 }}>
-            Theo giờ chỉ từ 189.000🐟/h
+          <span className="contact-modal-price" style={{ fontSize: '15px' }}>672.025 🐟 / buổi</span>
+          <span style={{ opacity: 0.7, fontSize: '13px', lineHeight: 1.2 }}>
+            Cả ngày 1.144.726🐟
           </span>
-          <span className="contact-modal-price" style={{ fontSize: '16px' }}>Ưu đãi chỉ từ 149.000🐟/h</span>
+          <span className="contact-modal-price" style={{ fontSize: '16px' }}>Theo giờ 187.500🐟/h</span>
         </div>
       );
     }
     if (product.id === 'pkg-theo-yeu-cau') {
       return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-          <span className="contact-modal-price" style={{ fontSize: '15px' }}>Từ 499.000🐟/buổi</span>
-          <span style={{ textDecoration: 'line-through', opacity: 0.5, fontSize: '13px', lineHeight: 1.2 }}>
-            Theo giờ chỉ từ 259.000🐟/h
+          <span className="contact-modal-price" style={{ fontSize: '15px' }}>854.414 🐟 / buổi</span>
+          <span style={{ opacity: 0.7, fontSize: '13px', lineHeight: 1.2 }}>
+            Cả ngày 1.523.518🐟
           </span>
-          <span className="contact-modal-price" style={{ fontSize: '16px' }}>Ưu đãi chỉ từ 209.000🐟/h</span>
+          <span className="contact-modal-price" style={{ fontSize: '16px' }}>Theo giờ 237.387🐟/h</span>
         </div>
       );
     }

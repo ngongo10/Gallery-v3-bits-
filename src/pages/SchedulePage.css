@@ -1056,12 +1056,22 @@
 
 @media (max-width: 768px) {
   .schedule-page {
-    padding: 88px 16px 100px;
+    padding: 80px 14px 96px;
   }
 
   .schedule-dual-months {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 14px;
+  }
+
+  .schedule-days {
+    gap: 4px;
+  }
+
+  .schedule-day {
+    font-size: 12px;
+    border-radius: 8px;
+    min-height: 34px;
   }
 
   .schedule-packages-grid {
@@ -1069,6 +1079,6 @@
   }
 
   .schedule-card {
-    padding: 18px;
+    padding: 14px;
   }
 }
