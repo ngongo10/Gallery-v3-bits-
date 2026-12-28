@@ -225,6 +225,7 @@ const SchedulePage = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [formData, setFormData] = useState(() => {
     try {
       const saved = localStorage.getItem('schedule_form_data');
@@ -504,6 +505,7 @@ const SchedulePage = () => {
   const handleOpenBookingForm = () => {
     setFormSubmitted(false);
     setSubmitError('');
+    setAcceptedTerms(false);
     setShowBookingForm(true);
   };
 
@@ -518,6 +520,11 @@ const SchedulePage = () => {
 
     if (!isValidVietnamPhone(formData.phone)) {
       setSubmitError('Số điện thoại Việt Nam không hợp lệ (gồm 10 số, bắt đầu bằng 0 hoặc +84).');
+      return;
+    }
+
+    if (!acceptedTerms) {
+      setSubmitError('Vui lòng đồng ý với điều khoản dịch vụ trước khi gửi.');
       return;
     }
 
@@ -899,6 +906,36 @@ const SchedulePage = () => {
                       )}
                     </div>
                   </div>
+
+                  <label
+                    style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: 10,
+                      fontSize: 13,
+                      lineHeight: 1.5,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={acceptedTerms}
+                      onChange={(e) => {
+                        setAcceptedTerms(e.target.checked);
+                        if (submitError) setSubmitError('');
+                      }}
+                      style={{
+                        marginTop: 3,
+                        width: 16,
+                        height: 16,
+                        accentColor: '#3b82f6',
+                        flexShrink: 0,
+                      }}
+                    />
+                    <span>
+                      Tôi đã đọc và đồng ý với điều khoản dịch vụ đặt lịch của Jubi Sataka.
+                    </span>
+                  </label>
                 </div>
 
                 {submitError && (
