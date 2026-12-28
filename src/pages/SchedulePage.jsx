@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import ReceiptPrinter from '../components/ui/receipt-printer';
 import './SchedulePage.css';
 
 const WEEKDAYS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
@@ -391,6 +392,23 @@ const SchedulePage = ({ onOpenTerms }) => {
     [sortedSelectedKeys, bookedDates]
   );
 
+  const receiptItems = useMemo(
+    () =>
+      sortedSelectedKeys.map((k) => {
+        const [, m, d] = k.split('-');
+        const c = dayConfigs[k];
+        const pkg = PACKAGES.find((x) => x.id === c.pkgId)?.name || 'Gói';
+        const slotShort = c.slot === 'Theo giờ' ? `${c.hours || 2}h` : c.slot;
+        const base = getPackageAmount(c.pkgId, c.slot, c.hours || 2);
+        const amount = bookedDates.has(k) ? Math.round(base * 1.1) : base;
+        return {
+          name: `${d}/${m} · ${slotShort} · ${pkg}`,
+          price: amount,
+        };
+      }),
+    [sortedSelectedKeys, dayConfigs, bookedDates]
+  );
+
   const handleCopyQuote = async () => {
     const lines = sortedSelectedKeys.map((k) => {
       const [y, m, d] = k.split('-');
@@ -591,6 +609,7 @@ const SchedulePage = ({ onOpenTerms }) => {
         </header>
 
         <div className="schedule-stack">
+          <div className="schedule-main-grid">
           <section className="schedule-card">
             <div className="schedule-card-head">
               <h2 className="schedule-card-title">Lịch trống</h2>
@@ -722,6 +741,22 @@ const SchedulePage = ({ onOpenTerms }) => {
               </div>
             )}
           </section>
+
+          <div className="schedule-receipt-col">
+            <ReceiptPrinter
+              store="Jubi Sataka"
+              address="Photography & Videography"
+              date={selectedDateLabel}
+              orderNumber={String(sortedSelectedKeys.length).padStart(4, '0')}
+              table={sortedSelectedKeys.length > 0 ? `${sortedSelectedKeys.length} ngày` : 'Chưa chọn'}
+              items={receiptItems}
+              taxRate={0}
+              tips={[]}
+              formatPrice={formatVndFish}
+              autoPrint={true}
+            />
+          </div>
+          </div>
 
           <section className="schedule-card">
             <div className="schedule-card-head">

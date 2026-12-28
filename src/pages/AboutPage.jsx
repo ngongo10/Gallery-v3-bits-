@@ -1,4 +1,5 @@
 import React from 'react';
+import GlyphMoundVoiceInput from '../components/ui/glyph-mound-voice-input';
 import './AboutPage.css';
 
 const AboutPage = () => {
@@ -21,6 +22,17 @@ const AboutPage = () => {
               Song song với nhiếp ảnh, hướng phát triển video ngắn tập trung vào những góc nhìn về con người và đời sống, khai thác các trạng thái tâm lý, sự thay đổi trong tính cách và những câu chuyện mang tính phản ánh.
             </p>
           </div>
+        </div>
+
+        <div className="about-section" style={{ marginTop: 28 }}>
+          <GlyphMoundVoiceInput
+            variant="glyph"
+            phrase="Ngô Thành Sinh (JUBISATAKA) là nhiếp ảnh gia hoạt động tại Việt Nam, tập trung vào nhiếp ảnh chân dung và kể chuyện bằng hình ảnh."
+            placeholder="Chạm để xem hiệu ứng chữ"
+            listeningLabel="Đang hiện…"
+            autoPlay={true}
+            height="auto"
+          />
         </div>
 
         <div className="about-section">

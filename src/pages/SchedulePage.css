@@ -21,7 +21,7 @@
 .schedule-container {
   position: relative;
   z-index: 1;
-  max-width: 980px;
+  max-width: 1180px;
   margin: 0 auto;
 }
 
@@ -59,12 +59,46 @@
   gap: 20px;
 }
 
+.schedule-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 20px;
+  align-items: start;
+}
+
+.schedule-receipt-col {
+  display: flex;
+  justify-content: center;
+  position: sticky;
+  top: 100px;
+}
+
 .schedule-dual-months {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 32px;
+  gap: 20px;
   user-select: none;
   -webkit-user-select: none;
+}
+
+@media (max-width: 960px) {
+  .schedule-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-receipt-col {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .schedule-dual-months {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-dual-months > :nth-child(2) {
+    display: none;
+  }
 }
 
 .schedule-month-col-title {
@@ -162,18 +196,18 @@
 
 .schedule-day {
   aspect-ratio: 1;
-  border-radius: 12px;
+  border-radius: 10px;
   border: 1px solid transparent;
   background: rgba(15, 23, 42, 0.03);
   color: inherit;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
+  gap: 2px;
   transition: all 0.18s ease;
 }
 
