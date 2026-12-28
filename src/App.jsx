@@ -6,6 +6,7 @@ import AnimatedThemeToggler from './components/AnimatedThemeToggler';
 import FlickeringText from './components/ui/flickering-text';
 import ErrorBoundary from './components/ErrorBoundary';
 import HeroOverlay from './components/HeroOverlay';
+import VirtualPet from './components/VirtualPet';
 
 import './App.css';
 
@@ -417,6 +418,9 @@ function App() {
           )}
         </ErrorBoundary>
       )}
+
+      {/* Thú cưng ảo bơi tự do dưới UI */}
+      {!isLoading && <VirtualPet theme={theme} />}
 
       {/* Hero shared-element transition overlay (Peel -> Fly -> Glow Land) */}
       <HeroOverlay

@@ -253,27 +253,56 @@ export function ReceiptPrinter({
   const line = "flex justify-between gap-4";
 
   return (
-    <div ref={root} className={cn("relative w-full max-w-[340px] select-none pb-10", className)}>
+    <div ref={root} className={cn("relative w-full max-w-[340px] select-none", className)} style={{ paddingBottom: 40, width: "100%", maxWidth: 340 }}>
       {/* ------------------------------ Printer ------------------------------ */}
       <motion.div
-        className="relative rounded-[30px] bg-[linear-gradient(180deg,#2f6b52,#1d4a38_46%,#143427)] p-4 pb-9 text-[#eaf5ee] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.38),inset_0_-3px_6px_rgba(0,0,0,0.4),0_30px_44px_-24px_rgba(12,44,32,0.85)] dark:shadow-[inset_0_1.5px_0_rgba(255,255,255,0.3),inset_0_-3px_6px_rgba(0,0,0,0.5),0_30px_50px_-20px_#000]"
+        className="relative rounded-[30px] text-[#eaf5ee]"
+        style={{
+          position: "relative",
+          borderRadius: 30,
+          background: "linear-gradient(180deg, #2f6b52, #1d4a38 46%, #143427)",
+          padding: "16px 16px 36px",
+          color: "#eaf5ee",
+          boxShadow:
+            "inset 0 1.5px 0 rgba(255,255,255,0.38), inset 0 -3px 6px rgba(0,0,0,0.4), 0 30px 44px -24px rgba(12,44,32,0.85)",
+        }}
         animate={{ y: phase === "printing" && !reduce ? [0, 0.7, 0, 0.5, 0] : 0 }}
         transition={phase === "printing" ? { duration: 0.22, repeat: Infinity, ease: "linear" } : { duration: 0.1 }}
       >
-        <div className="flex h-[74px] items-center justify-between rounded-[18px] bg-[#0c1712] px-4 shadow-[inset_0_2px_7px_rgba(0,0,0,0.9),0_1px_0_rgba(255,255,255,0.16)]">
+        <div
+          style={{
+            display: "flex",
+            height: 74,
+            alignItems: "center",
+            justifyContent: "space-between",
+            borderRadius: 18,
+            background: "#0c1712",
+            padding: "0 16px",
+            boxShadow: "inset 0 2px 7px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.16)",
+          }}
+        >
           <div>
-            <p className="text-[12px] text-[#a9cdb8]">Tổng dự kiến</p>
-            <motion.p className="text-[22px] font-semibold leading-8 tracking-[-0.03em] tabular-nums text-[#d6fbe4]">{amountText}</motion.p>
+            <p style={{ margin: 0, fontSize: 12.5, color: "#a9cdb8" }}>Tổng dự kiến</p>
+            <motion.p style={{ margin: 0, fontSize: 22, fontWeight: 600, lineHeight: "32px", letterSpacing: "-0.03em", fontVariantNumeric: "tabular-nums", color: "#d6fbe4" }}>{amountText}</motion.p>
           </div>
-          <p role="status" className="flex items-center gap-2 text-[12px] text-[#a9cdb8]">
+          <p role="status" style={{ margin: 0, display: "flex", alignItems: "center", gap: 8, fontSize: 12.5, color: "#a9cdb8" }}>
             {status}
-            <span aria-hidden className={cn("size-2 rounded-full transition-[background-color,box-shadow] duration-200", phase === "printing" ? "animate-pulse bg-[#ffc14d] shadow-[0_0_8px_#ffc14d]" : "bg-[#53e08d] shadow-[0_0_8px_#53e08d]")} />
+            <span
+              aria-hidden
+              style={{
+                width: 8,
+                height: 8,
+                borderRadius: "9999px",
+                backgroundColor: phase === "printing" ? "#ffc14d" : "#53e08d",
+                boxShadow: phase === "printing" ? "0 0 8px #ffc14d" : "0 0 8px #53e08d",
+              }}
+            />
           </p>
         </div>
 
         {tips.length > 0 && (
-          <div className="mt-3 flex items-center gap-2">
-            <div role="radiogroup" aria-label="Tip" className="flex flex-1 gap-1.5">
+          <div style={{ marginTop: 12, display: "flex", alignItems: "center", gap: 8 }}>
+            <div role="radiogroup" aria-label="Tip" style={{ display: "flex", flex: 1, gap: 6 }}>
               {tips.map((t) => (
                 <button
                   key={t}
@@ -283,15 +312,23 @@ export function ReceiptPrinter({
                   aria-label={t ? `${Math.round(t * 100)}% tip` : "No tip"}
                   disabled={phase !== "idle"}
                   onClick={() => setTip(t)}
-                  className={cn(
-                    "h-10 flex-1 rounded-[12px] text-[13px] font-semibold tabular-nums outline-none transition-[background-color,color,transform,box-shadow,opacity] duration-100 focus-visible:ring-2 focus-visible:ring-white enabled:active:translate-y-[2px]",
-                    tip === t
-                      ? "translate-y-[1.5px] bg-[#0f2a1f] text-[#d6fbe4] shadow-[inset_0_2px_4px_rgba(0,0,0,0.6),0_1px_0_rgba(255,255,255,0.14)] [text-shadow:0_0_10px_rgba(110,240,165,0.55)]"
-                      : "bg-[#3b7a60] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_2.5px_0_#0e271c] enabled:active:shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_0.5px_0_#0e271c]",
-                    phase !== "idle" && tip !== t && "opacity-55",
-                  )}
+                  style={{
+                    height: 44,
+                    flex: 1,
+                    borderRadius: 12,
+                    fontSize: 13.5,
+                    fontWeight: 600,
+                    fontVariantNumeric: "tabular-nums",
+                    color: tip === t ? "#d6fbe4" : "#ffffff",
+                    background: tip === t ? "#0f2a1f" : "#3b7a60",
+                    boxShadow:
+                      tip === t
+                        ? "inset 0 2px 4px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.14)"
+                        : "inset 0 1px 0 rgba(255,255,255,0.3), 0 2.5px 0 #0e271c",
+                    opacity: phase !== "idle" && tip !== t ? 0.55 : 1,
+                  }}
                 >
-                  {t ? `${Math.round(t * 100)}%` : "0%"}
+                  {t ? `${Math.round(t * 100)}%` : "None"}
                 </button>
               ))}
             </div>
@@ -302,15 +339,27 @@ export function ReceiptPrinter({
           type="button"
           onClick={press}
           aria-disabled={phase === "printing" || phase === "leaving"}
-          className={cn(
-            "relative mt-3 h-[48px] w-full overflow-hidden rounded-[15px] bg-[linear-gradient(180deg,#fff8e8,#efe2c4)] text-[14.5px] font-semibold tracking-[-0.015em] text-[#1d3a2d] shadow-[inset_0_1px_0_#fff,0_3px_0_#0e271c,0_10px_16px_-6px_rgba(0,0,0,0.5)] outline-none transition-[transform,box-shadow] duration-100 active:translate-y-[2px] active:shadow-[inset_0_1px_0_#fff,0_1px_0_#0e271c,0_4px_8px_-4px_rgba(0,0,0,0.5)] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1d4a38]",
-            phase === "printing" && "cursor-default",
-          )}
+          style={{
+            position: "relative",
+            marginTop: 12,
+            height: 50,
+            width: "100%",
+            overflow: "hidden",
+            borderRadius: 15,
+            border: "none",
+            cursor: phase === "printing" ? "default" : "pointer",
+            background: "linear-gradient(180deg, #fff8e8, #efe2c4)",
+            fontSize: 15.5,
+            fontWeight: 600,
+            letterSpacing: "-0.015em",
+            color: "#1d3a2d",
+            boxShadow: "inset 0 1px 0 #fff, 0 3px 0 #0e271c, 0 10px 16px -6px rgba(0,0,0,0.5)",
+          }}
         >
           <AnimatePresence initial={false}>
             <motion.span
               key={action}
-              className={cn("absolute inset-0 grid place-items-center", phase === "printing" && "text-[#1d3a2d]/65")}
+              style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", opacity: phase === "printing" ? 0.65 : 1 }}
               initial={{ opacity: 0, y: reduce ? 0 : 10, filter: "blur(3px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               exit={{ opacity: 0, y: reduce ? 0 : -10, filter: "blur(3px)" }}
@@ -322,13 +371,25 @@ export function ReceiptPrinter({
         </button>
 
         {/* Slot, with the stub that stays behind after tearing */}
-        <div aria-hidden className="absolute inset-x-6 bottom-[13px] h-[11px] rounded-full bg-[#050b08] shadow-[inset_0_2px_4px_#000,0_1px_0_rgba(255,255,255,0.22)]">
-          {cut && <span className="absolute inset-x-[15px] top-[5px] h-[8px] bg-[#e9e3d4]" style={{ mask: `${TEETH_DOWN} 50%/9px 100%`, WebkitMask: `${TEETH_DOWN} 50%/9px 100%` }} />}
+        <div
+          aria-hidden
+          style={{
+            position: "absolute",
+            left: 24,
+            right: 24,
+            bottom: 13,
+            height: 11,
+            borderRadius: 9999,
+            background: "#050b08",
+            boxShadow: "inset 0 2px 4px #000, 0 1px 0 rgba(255,255,255,0.22)",
+          }}
+        >
+          {cut && <span style={{ position: "absolute", left: 15, right: 15, top: 5, height: 8, background: "#e9e3d4", mask: `${TEETH_DOWN} 50%/9px 100%`, WebkitMask: `${TEETH_DOWN} 50%/9px 100%` }} />}
         </div>
       </motion.div>
 
       {/* ------------------------------- Paper ------------------------------- */}
-      <div className="relative -mt-[19px] px-[26px]" style={{ clipPath: "inset(0 -80px -260px -80px)" }}>
+      <div style={{ position: "relative", marginTop: -19, paddingLeft: 39, paddingRight: 39, clipPath: "inset(0 -80px -260px -80px)" }}>
         <motion.div
           role="group"
           aria-label={`Báo giá từ ${store}`}
@@ -340,68 +401,87 @@ export function ReceiptPrinter({
           style={{ transform: paper, opacity: fade, transformOrigin: "50% 0%" }}
           className={cn("will-change-transform", out && "cursor-grab active:cursor-grabbing", phase === "printed" ? "touch-none" : "touch-pan-y")}
         >
-          <div className="[filter:drop-shadow(0_1px_1px_rgba(40,30,10,0.2))_drop-shadow(0_16px_16px_rgba(40,30,10,0.2))]">
-            {!cut && <span aria-hidden className="absolute inset-x-0 -top-12 h-[49px] bg-[#f3eee2]" />}
+          <div style={{ filter: "drop-shadow(0 1px 1px rgba(40,30,10,0.2)) drop-shadow(0 16px 16px rgba(40,30,10,0.2))" }}>
+            {!cut && <span aria-hidden style={{ position: "absolute", left: 0, right: 0, top: -48, height: 49, background: "#f3eee2" }} />}
             <div
-              className="relative bg-[linear-gradient(180deg,#f3eee2,#fffdf8_40%,#f7f3e8)] px-4 pb-8 pt-7 font-mono text-[11.5px] leading-[18px] text-[#2a2926]"
-              style={
-                cut
+              style={{
+                position: "relative",
+                background: "linear-gradient(180deg, #f3eee2, #fffdf8 40%, #f7f3e8)",
+                padding: "28px 20px 32px",
+                fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+                fontSize: 12,
+                lineHeight: "19px",
+                color: "#2a2926",
+                ...(cut
                   ? { mask: `${TEETH_UP} top/9px 51% repeat-x,${TEETH_DOWN} bottom/9px 51% repeat-x`, WebkitMask: `${TEETH_UP} top/9px 51% repeat-x,${TEETH_DOWN} bottom/9px 51% repeat-x` }
-                  : { mask: `${TEETH_DOWN} 50%/9px 100%`, WebkitMask: `${TEETH_DOWN} 50%/9px 100%` }
-              }
+                  : { mask: `${TEETH_DOWN} 50%/9px 100%`, WebkitMask: `${TEETH_DOWN} 50%/9px 100%` }),
+              }}
             >
-              <p className="text-center font-sans text-[18px] font-bold leading-6 tracking-[-0.03em]">{store}</p>
-              <p className="mt-0.5 text-center">{address}</p>
-              <div className={rule} />
-              <p className={line}>
-                <span>#{orderNumber}</span>
+              <p style={{ margin: 0, textAlign: "center", fontFamily: "Inter, sans-serif", fontSize: 19, fontWeight: 700, lineHeight: "24px", letterSpacing: "-0.03em" }}>{store}</p>
+              <p style={{ margin: "2px 0 0", textAlign: "center" }}>{address}</p>
+              <div style={{ margin: "12px 0", borderTop: "1px dashed rgba(42,41,38,0.35)" }} />
+              <p style={{ margin: 0, display: "flex", justifyContent: "space-between", gap: 16 }}>
+                <span>Order {orderNumber}</span>
                 <span>{table}</span>
               </p>
-              {date && <p>{date}</p>}
-              <div className={rule} />
+              {date && <p style={{ margin: 0 }}>{date}</p>}
+              <div style={{ margin: "12px 0", borderTop: "1px dashed rgba(42,41,38,0.35)" }} />
               {items.length === 0 ? (
-                <p className="text-center opacity-60">Chưa chọn ngày nào</p>
+                <p style={{ margin: 0, textAlign: "center", opacity: 0.6 }}>Chưa chọn ngày nào</p>
               ) : (
                 items.map((i, idx) => (
-                  <p key={`${i.name}-${idx}`} className={line}>
-                    <span className="truncate">{i.name}</span>
-                    <span className="tabular-nums shrink-0">{plain(i.price * (i.quantity ?? 1))}</span>
+                  <p key={`${i.name}-${idx}`} style={{ margin: 0, display: "flex", justifyContent: "space-between", gap: 16 }}>
+                    <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{i.name}</span>
+                    <span style={{ fontVariantNumeric: "tabular-nums", flexShrink: 0 }}>{plain(i.price * (i.quantity ?? 1))}</span>
                   </p>
                 ))
               )}
-              <div className={rule} />
+              <div style={{ margin: "12px 0", borderTop: "1px dashed rgba(42,41,38,0.35)" }} />
               {taxRate > 0 && (
                 <>
-                  <p className={line}>
+                  <p style={{ margin: 0, display: "flex", justifyContent: "space-between", gap: 16 }}>
                     <span>Tạm tính</span>
-                    <span className="tabular-nums">{plain(subtotal)}</span>
+                    <span style={{ fontVariantNumeric: "tabular-nums" }}>{plain(subtotal)}</span>
                   </p>
-                  <p className={line}>
+                  <p style={{ margin: 0, display: "flex", justifyContent: "space-between", gap: 16 }}>
                     <span>Thuế {+(taxRate * 100).toFixed(2)}%</span>
-                    <span className="tabular-nums">{plain(tax)}</span>
+                    <span style={{ fontVariantNumeric: "tabular-nums" }}>{plain(tax)}</span>
                   </p>
                 </>
               )}
               {tip > 0 && (
-                <p className={line}>
+                <p style={{ margin: 0, display: "flex", justifyContent: "space-between", gap: 16 }}>
                   <span>Tip {Math.round(tip * 100)}%</span>
-                  <span className="tabular-nums">{plain(tipValue)}</span>
+                  <span style={{ fontVariantNumeric: "tabular-nums" }}>{plain(tipValue)}</span>
                 </p>
               )}
-              <p className={cn(line, "mt-1.5 text-[15px] font-bold leading-6")}>
-                <span>Tổng</span>
-                <span className="tabular-nums tracking-[-0.02em]">{money(total)}</span>
+              <p style={{ margin: "6px 0 0", display: "flex", justifyContent: "space-between", gap: 16, fontSize: 16, fontWeight: 700, lineHeight: "24px" }}>
+                <span>Total</span>
+                <span style={{ fontVariantNumeric: "tabular-nums", letterSpacing: "-0.03em" }}>{money(total)}</span>
               </p>
-              <svg viewBox="0 0 220 34" preserveAspectRatio="none" className="mt-4 h-[30px] w-full" aria-hidden>
+              <svg viewBox="0 0 220 34" preserveAspectRatio="none" style={{ marginTop: 16, height: 34, width: "100%", display: "block" }} aria-hidden>
                 {Array.from({ length: 55 }, (_, i) => (
                   <rect key={i} x={i * 4} width={[1.3, 2.6, 1.3, 3.2, 0, 2][(i * 13 + seed + ((i * i) % 7)) % 6]} height={34} fill="#2a2926" />
                 ))}
               </svg>
-              <p className="mt-2 text-center">{message}</p>
+              <p style={{ margin: "8px 0 0", textAlign: "center" }}>{message}</p>
             </div>
           </div>
         </motion.div>
-        <span aria-hidden className={cn("pointer-events-none absolute inset-x-[26px] top-0 h-[18px] bg-[linear-gradient(180deg,rgba(40,32,16,0.42),rgba(40,32,16,0))] transition-opacity duration-150", (phase === "idle" || cut) && "opacity-0")} />
+        <span
+          aria-hidden
+          style={{
+            pointerEvents: "none",
+            position: "absolute",
+            left: 39,
+            right: 39,
+            top: 0,
+            height: 18,
+            background: "linear-gradient(180deg, rgba(40,32,16,0.42), rgba(40,32,16,0))",
+            opacity: phase === "idle" || cut ? 0 : 1,
+            transition: "opacity 0.15s ease",
+          }}
+        />
       </div>
     </div>
   );

@@ -257,25 +257,20 @@ const SchedulePage = ({ onOpenTerms }) => {
   }, [formData]);
   const [showCursorDemo, setShowCursorDemo] = useState(() => {
     if (typeof window === 'undefined') return false;
-    return !localStorage.getItem('schedule_cursor_demo_seen');
+    return !localStorage.getItem('schedule_cursor_demo_seen_v2');
   });
+  const [tourStep, setTourStep] = useState('date');
+  const [tourPos, setTourPos] = useState(null);
 
   const dismissCursorDemo = () => {
     setShowCursorDemo(false);
+    setTourStep('done');
     try {
-      localStorage.setItem('schedule_cursor_demo_seen', '1');
+      localStorage.setItem('schedule_cursor_demo_seen_v2', '1');
     } catch {
       // Ignore storage errors
     }
   };
-
-  useEffect(() => {
-    if (!showCursorDemo) return;
-    const timer = setTimeout(() => {
-      dismissCursorDemo();
-    }, 3800);
-    return () => clearTimeout(timer);
-  }, [showCursorDemo]);
 
   useEffect(() => {
     if (!ICS_URL) return;
@@ -355,6 +350,51 @@ const SchedulePage = ({ onOpenTerms }) => {
     () => Object.keys(dayConfigs).sort(),
     [dayConfigs]
   );
+
+  useEffect(() => {
+    if (!showCursorDemo) return;
+    if (tourStep === 'date' && sortedSelectedKeys.length > 0) {
+      setTourStep('slot');
+    }
+  }, [showCursorDemo, tourStep, sortedSelectedKeys.length]);
+
+  useEffect(() => {
+    if (!showCursorDemo) return;
+    const selectorMap = {
+      date: '.schedule-days .schedule-day:not(.is-past):not(.is-empty)',
+      slot: '[data-tour="slot"]',
+      hours: '[data-tour="hours"]',
+      pkg: '[data-tour="pkg"]',
+      submit: '[data-tour="submit"]',
+    };
+    const updatePos = () => {
+      const sel = selectorMap[tourStep];
+      if (!sel) {
+        setTourPos(null);
+        return;
+      }
+      const el = document.querySelector(sel);
+      if (!el) {
+        setTourPos(null);
+        return;
+      }
+      const rect = el.getBoundingClientRect();
+      setTourPos({
+        x: Math.min(window.innerWidth - 40, Math.max(16, rect.left + rect.width / 2)),
+        y: Math.min(window.innerHeight - 40, Math.max(16, rect.top + rect.height / 2)),
+      });
+    };
+    const raf = requestAnimationFrame(updatePos);
+    const timer = setTimeout(updatePos, 80);
+    window.addEventListener('resize', updatePos);
+    window.addEventListener('scroll', updatePos, true);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      window.removeEventListener('resize', updatePos);
+      window.removeEventListener('scroll', updatePos, true);
+    };
+  }, [showCursorDemo, tourStep, sortedSelectedKeys, dayConfigs]);
 
   const updateDayConfig = (dateKey, patch) => {
     setDayConfigs((prev) => {
@@ -486,7 +526,9 @@ const SchedulePage = ({ onOpenTerms }) => {
                     startKey: dateKey,
                     action: dayConfigs[dateKey] ? 'remove' : 'add',
                   };
-                  if (showCursorDemo) dismissCursorDemo();
+                  if (showCursorDemo && tourStep === 'date') {
+                    setTourStep('slot');
+                  }
                 }}
                 onPointerEnter={() => {
                   const drag = dragRef.current;
@@ -533,16 +575,19 @@ const SchedulePage = ({ onOpenTerms }) => {
 
     if (!isValidFullName(formData.fullName)) {
       setSubmitError('Họ và tên không hợp lệ (chỉ nhập chữ cái, tối thiểu 2 ký tự).');
+      try { localStorage.setItem('schedule_booking_error', '1'); } catch {}
       return;
     }
 
     if (!isValidVietnamPhone(formData.phone)) {
       setSubmitError('Số điện thoại Việt Nam không hợp lệ (gồm 10 số, bắt đầu bằng 0 hoặc +84).');
+      try { localStorage.setItem('schedule_booking_error', '1'); } catch {}
       return;
     }
 
     if (!acceptedTerms) {
       setSubmitError('Vui lòng đồng ý với điều khoản dịch vụ trước khi gửi.');
+      try { localStorage.setItem('schedule_booking_error', '1'); } catch {}
       return;
     }
 
@@ -594,6 +639,13 @@ const SchedulePage = ({ onOpenTerms }) => {
         throw new Error('Gửi Telegram thất bại');
       }
       setFormSubmitted(true);
+      try {
+        localStorage.setItem('schedule_booking_confirmed', '1');
+        localStorage.removeItem('schedule_booking_error');
+        localStorage.removeItem('schedule_booking_cleared');
+      } catch {
+        // Ignore storage errors
+      }
     } catch {
       setSubmitError('Không gửi được thông báo Telegram. Vui lòng thử lại sau.');
     } finally {
@@ -602,6 +654,7 @@ const SchedulePage = ({ onOpenTerms }) => {
   };
 
   return (
+    <>
     <div className="schedule-page">
       <div className="schedule-container">
         <header className="schedule-header">
@@ -612,7 +665,20 @@ const SchedulePage = ({ onOpenTerms }) => {
           <div className="schedule-main-grid">
           <section className="schedule-card">
             <div className="schedule-card-head">
-              <h2 className="schedule-card-title">Lịch trống</h2>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <h2 className="schedule-card-title">Lịch trống</h2>
+                <button
+                  type="button"
+                  className="schedule-guide-trigger"
+                  style={{ padding: '4px 10px', fontSize: 12 }}
+                  onClick={() => {
+                    setTourStep(sortedSelectedKeys.length > 0 ? 'slot' : 'date');
+                    setShowCursorDemo(true);
+                  }}
+                >
+                  ? Hướng dẫn
+                </button>
+              </div>
               <div className="schedule-month-nav">
                 <button
                   type="button"
@@ -671,16 +737,32 @@ const SchedulePage = ({ onOpenTerms }) => {
                           <span key={slot} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                             <button
                               type="button"
-                              onClick={() => updateDayConfig(dateKey, { slot })}
+                              data-tour={slot === 'Buổi sáng' ? 'slot' : undefined}
+                              onClick={() => {
+                                updateDayConfig(dateKey, { slot });
+                                if (showCursorDemo) {
+                                  if (slot === 'Theo giờ') {
+                                    setTourStep('hours');
+                                  } else if (tourStep === 'slot' || tourStep === 'hours') {
+                                    setTourStep('pkg');
+                                  }
+                                }
+                              }}
                               className={`schedule-slot-mini${cfg.slot === slot ? ' is-active' : ''}`}
                             >
                               {slot}
                             </button>
                             {slot === 'Theo giờ' && cfg.slot === 'Theo giờ' && (
                               <select
+                                data-tour="hours"
                                 className="schedule-pkg-select"
                                 value={hours}
-                                onChange={(e) => updateDayConfig(dateKey, { hours: Number(e.target.value) })}
+                                onChange={(e) => {
+                                  updateDayConfig(dateKey, { hours: Number(e.target.value) });
+                                  if (showCursorDemo && tourStep === 'hours') {
+                                    setTourStep('pkg');
+                                  }
+                                }}
                                 aria-label={`Chọn số giờ cho ngày ${d}/${m}/${y}`}
                               >
                                 {[1, 2, 3, 4, 5, 6].map((h) => (
@@ -693,9 +775,15 @@ const SchedulePage = ({ onOpenTerms }) => {
                           </span>
                         ))}
                         <select
+                          data-tour="pkg"
                           className="schedule-pkg-select"
                           value={cfg.pkgId}
-                          onChange={(e) => updateDayConfig(dateKey, { pkgId: e.target.value })}
+                          onChange={(e) => {
+                            updateDayConfig(dateKey, { pkgId: e.target.value });
+                            if (showCursorDemo && tourStep === 'pkg') {
+                              setTourStep('submit');
+                            }
+                          }}
                           aria-label={`Chọn gói cho ngày ${d}/${m}/${y}`}
                         >
                           {PACKAGES.map((pkg) => (
@@ -720,71 +808,7 @@ const SchedulePage = ({ onOpenTerms }) => {
               </div>
             )}
 
-            {showCursorDemo && (
-              <div className="schedule-demo-cursor" aria-hidden="true">
-                <span className="schedule-demo-ripple" />
-                <svg
-                  className="schedule-demo-pointer"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M5 3L19 12L12 13.5L9 20L5 3Z"
-                    fill="#ffffff"
-                    stroke="#0a0a0c"
-                    strokeWidth="1.8"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                <span className="schedule-demo-hint">Bấm 1 ngày, hoặc giữ kéo để chọn nhiều</span>
-              </div>
-            )}
-          </section>
-
-          <div className="schedule-receipt-col">
-            <ReceiptPrinter
-              store="Jubi Sataka"
-              address="Photography & Videography"
-              date={selectedDateLabel}
-              orderNumber={String(sortedSelectedKeys.length).padStart(4, '0')}
-              table={sortedSelectedKeys.length > 0 ? `${sortedSelectedKeys.length} ngày` : 'Chưa chọn'}
-              items={receiptItems}
-              taxRate={0}
-              tips={[]}
-              formatPrice={formatVndFish}
-              autoPrint={true}
-            />
-          </div>
-          </div>
-
-          <section className="schedule-card">
-            <div className="schedule-card-head">
-              <h2 className="schedule-card-title">Bảng giá tham khảo (Theo buổi vs Cả ngày)</h2>
-            </div>
-
-            <div className="schedule-packages-grid">
-              {PACKAGES.map((pkg) => (
-                <div key={pkg.id} className="schedule-pkg-card">
-                  <span className="schedule-pkg-name">{pkg.name}</span>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '12px' }}>
-                    <span><strong>Theo buổi:</strong> <span className="schedule-pkg-price">{pkg.sessionPrice}</span></span>
-                    <span><strong>Cả ngày:</strong> <span className="schedule-pkg-price">{pkg.fullDayPrice}</span></span>
-                    {pkg.hourlyPrice && (
-                      <span><strong>Theo giờ:</strong> <span className="schedule-pkg-price">{pkg.hourlyPrice}</span></span>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {hasBookedSelected && (
-              <div className="schedule-rush-note">
-                <span>Ngày bạn chọn có lịch bận · giá trên đã gồm +10% (chọn ngày xanh để giữ giá thường)</span>
-              </div>
-            )}
-
-            <div className="schedule-bottom-bar">
+            <div className="schedule-bottom-bar" style={{ marginTop: 16 }}>
               <div className="schedule-summary" style={{ marginBottom: 0, flex: '1 1 280px' }}>
                 <div>
                   <strong>Lịch đã chọn:</strong> {selectedDateLabel}
@@ -817,18 +841,59 @@ const SchedulePage = ({ onOpenTerms }) => {
                     <button
                       type="button"
                       className="schedule-guide-trigger"
-                      onClick={() => setDayConfigs({})}
+                      onClick={() => {
+                        setDayConfigs({});
+                        try { localStorage.setItem('schedule_booking_cleared', '1'); } catch {}
+                      }}
                     >
                       Bỏ chọn
                     </button>
                   </>
                 )}
-                <button type="button" className="schedule-cta" onClick={handleOpenBookingForm}>
+                <button
+                  type="button"
+                  data-tour="submit"
+                  className="schedule-cta"
+                  onClick={() => {
+                    if (showCursorDemo) dismissCursorDemo();
+                    handleOpenBookingForm();
+                  }}
+                >
                   Gửi yêu cầu đặt lịch
                 </button>
               </div>
             </div>
+
+            {showCursorDemo && tourPos && tourStep !== 'done' && null}
           </section>
+
+          <section className="schedule-card schedule-pricing-side">
+            <div className="schedule-card-head">
+              <h2 className="schedule-card-title">Bảng giá tham khảo (Theo buổi vs Cả ngày)</h2>
+            </div>
+
+            <div className="schedule-packages-grid">
+              {PACKAGES.map((pkg) => (
+                <div key={pkg.id} className="schedule-pkg-card">
+                  <span className="schedule-pkg-name">{pkg.name}</span>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '12px' }}>
+                    <span><strong>Theo buổi:</strong> <span className="schedule-pkg-price">{pkg.sessionPrice}</span></span>
+                    <span><strong>Cả ngày:</strong> <span className="schedule-pkg-price">{pkg.fullDayPrice}</span></span>
+                    {pkg.hourlyPrice && (
+                      <span><strong>Theo giờ:</strong> <span className="schedule-pkg-price">{pkg.hourlyPrice}</span></span>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {hasBookedSelected && (
+              <div className="schedule-rush-note">
+                <span>Ngày bạn chọn có lịch bận · giá trên đã gồm +10% (chọn ngày xanh để giữ giá thường)</span>
+              </div>
+            )}
+          </section>
+          </div>
 
           <section className="schedule-thanks">
             <h2 className="schedule-thanks-title">Cảm ơn bạn vì đã ghé thăm</h2>
@@ -853,34 +918,62 @@ const SchedulePage = ({ onOpenTerms }) => {
       </div>
       {showBookingForm && (
         <div className="schedule-guide-backdrop" onClick={() => setShowBookingForm(false)}>
-          <div className="schedule-form-modal" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="schedule-form-modal"
+            style={{ maxWidth: formSubmitted ? 820 : 520, width: '95%', maxHeight: '90dvh', overflowY: 'auto' }}
+            onClick={(e) => e.stopPropagation()}
+          >
             {formSubmitted ? (
-              <div className="schedule-success-box">
-                <div className="schedule-success-circle">
-                  <svg
-                    className="schedule-success-svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                  gap: 28,
+                  alignItems: 'center',
+                }}
+              >
+                <div className="schedule-success-box" style={{ textAlign: 'left', alignItems: 'flex-start' }}>
+                  <div className="schedule-success-circle">
+                    <svg
+                      className="schedule-success-svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        className="schedule-success-path"
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                  </div>
+                  <h2 className="schedule-success-title">Cảm ơn bạn</h2>
+                  <p className="schedule-success-desc" style={{ marginBottom: 20 }}>
+                    Jubi Sataka đã nhận thông tin và sẽ liên hệ lại trong 24 giờ.
+                  </p>
+                  <button
+                    type="button"
+                    className="schedule-btn-secondary"
+                    style={{ width: '100%' }}
+                    onClick={() => setShowBookingForm(false)}
                   >
-                    <path
-                      className="schedule-success-path"
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
+                    Xong
+                  </button>
                 </div>
-                <h2 className="schedule-success-title">Cảm ơn bạn</h2>
-                <p className="schedule-success-desc">
-                  Jubi Sataka đã nhận thông tin và sẽ liên hệ lại trong 24 giờ.
-                </p>
-                <button
-                  type="button"
-                  className="schedule-btn-secondary"
-                  style={{ width: '100%' }}
-                  onClick={() => setShowBookingForm(false)}
-                >
-                  Xong
-                </button>
+
+                <div style={{ display: 'flex', justifyContent: 'center' }}>
+                  <ReceiptPrinter
+                    store="Jubi Sataka"
+                    address="Photography & Videography"
+                    date={selectedDateLabel}
+                    orderNumber={String(sortedSelectedKeys.length).padStart(4, '0')}
+                    table={sortedSelectedKeys.length > 0 ? `${sortedSelectedKeys.length} ngày` : 'Chưa chọn'}
+                    items={receiptItems}
+                    taxRate={0}
+                    tips={[]}
+                    formatPrice={formatVndFish}
+                    autoPrint={true}
+                  />
+                </div>
               </div>
             ) : (
               <>
@@ -950,6 +1043,10 @@ const SchedulePage = ({ onOpenTerms }) => {
                       fontSize: 13,
                       lineHeight: 1.5,
                       cursor: 'pointer',
+                      padding: '10px 12px',
+                      borderRadius: 12,
+                      border: '1px solid rgba(128,128,128,0.22)',
+                      background: 'rgba(128,128,128,0.06)',
                     }}
                   >
                     <input
@@ -1019,6 +1116,86 @@ const SchedulePage = ({ onOpenTerms }) => {
         </div>
       )}
     </div>
+      {showCursorDemo && tourPos && tourStep !== 'done' && (
+        <div
+          aria-hidden="false"
+          style={{
+            position: 'fixed',
+            left: tourPos.x,
+            top: tourPos.y,
+            zIndex: 9999,
+            pointerEvents: 'none',
+            transition: 'left 0.35s cubic-bezier(0.22, 1, 0.36, 1), top 0.35s cubic-bezier(0.22, 1, 0.36, 1)',
+          }}
+        >
+          <span className="schedule-demo-ripple" />
+          <svg
+            className="schedule-demo-pointer"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            style={{ display: 'block', width: 26, height: 26 }}
+          >
+            <path
+              d="M5 3L19 12L12 13.5L9 20L5 3Z"
+              fill="#ffffff"
+              stroke="#0a0a0c"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <div
+            style={{
+              pointerEvents: 'auto',
+              marginTop: 6,
+              marginLeft: 10,
+              padding: '6px 10px',
+              borderRadius: 999,
+              background: 'rgba(10,10,12,0.92)',
+              color: '#ffffff',
+              fontSize: 12,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+              whiteSpace: 'nowrap',
+              boxShadow: '0 8px 24px rgba(0,0,0,0.35)',
+              border: '1px solid rgba(255,255,255,0.16)',
+            }}
+          >
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <span aria-hidden="true" style={{ fontSize: 15, lineHeight: 1 }}>
+                {tourStep === 'date' && '🐱'}
+                {tourStep === 'slot' && '😸'}
+                {tourStep === 'hours' && '⏰'}
+                {tourStep === 'pkg' && '😺'}
+                {tourStep === 'submit' && '😻'}
+              </span>
+              <span>
+                {tourStep === 'date' && 'Bấm chọn ngày (hoặc giữ kéo)'}
+                {tourStep === 'slot' && 'Chọn Theo giờ, Buổi hoặc Cả ngày'}
+                {tourStep === 'hours' && 'Chọn số giờ bạn muốn'}
+                {tourStep === 'pkg' && 'Chọn gói chụp / quay'}
+                {tourStep === 'submit' && 'Bấm gửi yêu cầu đặt lịch'}
+              </span>
+            </span>
+            <button
+              type="button"
+              onClick={dismissCursorDemo}
+              style={{
+                color: 'rgba(255,255,255,0.65)',
+                fontSize: 13,
+                lineHeight: 1,
+                padding: 0,
+                cursor: 'pointer',
+              }}
+              aria-label="Đóng hướng dẫn"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      )}
+    </>
   );
 };
 

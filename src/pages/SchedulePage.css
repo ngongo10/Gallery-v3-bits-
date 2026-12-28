@@ -25,6 +25,17 @@
   margin: 0 auto;
 }
 
+.schedule-form-modal,
+.schedule-summary {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.schedule-form-modal::-webkit-scrollbar,
+.schedule-summary::-webkit-scrollbar {
+  display: none;
+}
+
 .schedule-header {
   margin-bottom: 36px;
 }
@@ -61,22 +72,30 @@
 
 .schedule-main-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 330px;
+  grid-template-columns: minmax(0, 1fr) 360px;
   gap: 20px;
   align-items: start;
 }
 
-.schedule-receipt-col {
-  display: flex;
-  justify-content: center;
+.schedule-main-grid > .schedule-card {
+  margin: 0;
+  align-self: start;
+}
+
+.schedule-pricing-side {
   position: sticky;
-  top: 100px;
+  top: 0;
+  margin-top: 0;
+}
+
+.schedule-pricing-side .schedule-packages-grid {
+  grid-template-columns: 1fr;
 }
 
 .schedule-dual-months {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: 24px;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -86,7 +105,7 @@
     grid-template-columns: 1fr;
   }
 
-  .schedule-receipt-col {
+  .schedule-pricing-side {
     position: static;
   }
 }
