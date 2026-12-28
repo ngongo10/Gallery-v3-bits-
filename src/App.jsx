@@ -388,7 +388,18 @@ function App() {
           )}
           {currentPage === 'schedule' && (
             <Suspense fallback={null}>
-              <SchedulePage />
+              <SchedulePage
+                onOpenTerms={() => {
+                  setNavActiveIndex(2);
+                  setCurrentPage('contact');
+                  setTimeout(() => {
+                    const el = document.getElementById('contact-terms-title');
+                    if (el) {
+                      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                  }, 150);
+                }}
+              />
             </Suspense>
           )}
           {currentPage === 'gallery' && selectedCategory && (

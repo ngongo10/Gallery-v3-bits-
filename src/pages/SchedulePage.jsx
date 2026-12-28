@@ -186,7 +186,7 @@ function parseIcsBookedDates(icsText) {
   return booked;
 }
 
-const SchedulePage = () => {
+const SchedulePage = ({ onOpenTerms }) => {
   const today = useMemo(() => {
     const d = new Date();
     d.setHours(0, 0, 0, 0);
@@ -933,7 +933,24 @@ const SchedulePage = () => {
                       }}
                     />
                     <span>
-                      Tôi đã đọc và đồng ý với điều khoản dịch vụ đặt lịch của Jubi Sataka.
+                      Tôi đã đọc và đồng ý với{' '}
+                      <a
+                        href="#contact-terms-title"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setShowBookingForm(false);
+                          onOpenTerms?.();
+                        }}
+                        style={{
+                          color: '#3b82f6',
+                          textDecoration: 'underline',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        điều khoản dịch vụ
+                      </a>{' '}
+                      đặt lịch của Jubi Sataka.
                     </span>
                   </label>
                 </div>
