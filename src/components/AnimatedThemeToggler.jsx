@@ -14,7 +14,6 @@ export default function AnimatedThemeToggler({ theme = 'light', onToggle }) {
   const handleClick = (e) => {
     const nextTheme = isDark ? 'light' : 'dark';
 
-    // Fallback if browser doesn't support View Transitions API
     if (!document.startViewTransition) {
       onToggle?.(nextTheme);
       return;
@@ -35,7 +34,6 @@ export default function AnimatedThemeToggler({ theme = 'light', onToggle }) {
     });
 
     transition.ready.then(() => {
-      // Circular ripple / bung tỏa hiệu ứng sóng nước
       document.documentElement.animate(
         {
           clipPath: [
@@ -44,12 +42,12 @@ export default function AnimatedThemeToggler({ theme = 'light', onToggle }) {
           ]
         },
         {
-          duration: 500,
-          easing: 'ease-in-out',
+          duration: 380,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
           pseudoElement: '::view-transition-new(root)'
         }
       );
-    });
+    }).catch(() => {});
   };
 
   return (

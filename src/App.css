@@ -36,29 +36,35 @@ html, body, #root {
 }
 
 .app-brand-logo::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 68px;
-  pointer-events: none;
-  z-index: -1;
-  background: linear-gradient(
-    to bottom,
-    #ffffff 0%,
-    rgba(255, 255, 255, 0.72) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
+  content: none;
 }
 
-[data-theme="dark"] .app-brand-logo::before {
-  background: linear-gradient(
-    to bottom,
-    #050507 0%,
-    rgba(5, 5, 7, 0.72) 50%,
-    rgba(5, 5, 7, 0) 100%
-  );
+@media (max-width: 768px) {
+  .app-brand-logo::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 68px;
+    pointer-events: none;
+    z-index: -1;
+    background: linear-gradient(
+      to bottom,
+      #ffffff 0%,
+      rgba(255, 255, 255, 0.72) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+
+  [data-theme="dark"] .app-brand-logo::before {
+    background: linear-gradient(
+      to bottom,
+      #050507 0%,
+      rgba(5, 5, 7, 0.72) 50%,
+      rgba(5, 5, 7, 0) 100%
+    );
+  }
 }
 
 .app-brand-logo:hover {
