@@ -260,6 +260,28 @@ const SchedulePage = ({ onOpenTerms }) => {
     return () => window.clearInterval(timer);
   }, [showBookingForm, formSubmitted, depositPaid]);
 
+  const paymentGridRef = useRef(null);
+  const [lockedPaymentHeight, setLockedPaymentHeight] = useState(null);
+
+  useEffect(() => {
+    if (!showBookingForm || !formSubmitted) {
+      setLockedPaymentHeight(null);
+      return;
+    }
+    if (depositPaid) return;
+    const el = paymentGridRef.current;
+    if (!el) return;
+    const update = () => {
+      const h = el.getBoundingClientRect().height;
+      if (h > 0) setLockedPaymentHeight(Math.ceil(h));
+    };
+    update();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [showBookingForm, formSubmitted, depositPaid]);
+
   useEffect(() => {
     if (!showBookingForm || !formSubmitted || depositPaid || !orderCode || depositSecondsLeft <= 0) {
       return;
@@ -1029,11 +1051,13 @@ const SchedulePage = ({ onOpenTerms }) => {
           >
             {formSubmitted ? (
               <div
+                ref={paymentGridRef}
                 style={{
                   display: 'grid',
                   gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
                   gap: 28,
-                  alignItems: 'center',
+                  alignItems: 'flex-start',
+                  minHeight: lockedPaymentHeight ? `${lockedPaymentHeight}px` : 'min(560px, 78vh)',
                 }}
               >
                 <div className="schedule-success-box" style={{ textAlign: 'left', alignItems: 'flex-start' }}>
@@ -1112,9 +1136,19 @@ const SchedulePage = ({ onOpenTerms }) => {
                               type="button"
                               className="schedule-btn-secondary"
                               style={{ marginTop: 10 }}
-                              onClick={() => setShowBookingForm(false)}
+                              onClick={() => closeModalSmooth()}
                             >
                               Đóng
+                            </button>
+                          )}
+                          {import.meta.env.DEV && (
+                            <button
+                              type="button"
+                              className="schedule-btn-primary"
+                              style={{ marginTop: 12, width: '100%' }}
+                              onClick={() => setDepositPaid(true)}
+                            >
+                              [TEST LOCAL] Giả lập đã chuyển khoản
                             </button>
                           )}
                         </div>
@@ -1123,7 +1157,7 @@ const SchedulePage = ({ onOpenTerms }) => {
                   )}
                 </div>
 
-                <div style={{ display: 'flex', justifyContent: 'center' }}>
+                <div style={{ display: 'flex', justifyContent: 'center', position: 'relative', height: 220, overflow: 'visible' }}>
                   <ReceiptPrinter
                     store="Jubi Sataka"
                     address="Photography & Videography"
@@ -1135,11 +1169,13 @@ const SchedulePage = ({ onOpenTerms }) => {
                     tips={[]}
                     formatPrice={(v) => `${v.toLocaleString('vi-VN')} VNĐ`}
                     qrText={[
-                      'DON DAT LICH - JUBI SATAKA',
-                      `Ma don: #${String(sortedSelectedKeys.length).padStart(4, '0')}`,
+                      'DA COC 50% - JUBI SATAKA',
+                      `Ma: ${orderCode || String(sortedSelectedKeys.length).padStart(4, '0')}`,
                       formData.fullName ? `Khach: ${formData.fullName}` : '',
-                      ...receiptItems.map((i) => `- ${i.name}: ${i.price.toLocaleString('vi-VN')} VND`),
-                      `Tong du kien: ${totalAmount.toLocaleString('vi-VN')} VND`,
+                      `Ngay: ${selectedDateLabel}`,
+                      `Goi: ${totalAmount.toLocaleString('vi-VN')}d`,
+                      `Da coc 50%: ${Math.round(totalAmount * 0.5).toLocaleString('vi-VN')}d`,
+                      `Con lai: ${(totalAmount - Math.round(totalAmount * 0.5)).toLocaleString('vi-VN')}d`,
                     ]
                       .filter(Boolean)
                       .join('\n')}

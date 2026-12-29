@@ -204,8 +204,8 @@
 
   .schedule-day {
     font-size: 10.5px;
-    border-radius: 6px;
-    aspect-ratio: 1 / 0.58;
+    border-radius: 7px;
+    aspect-ratio: 1 / 0.92;
     gap: 2px;
   }
 }
@@ -307,8 +307,8 @@
 }
 
 .schedule-day {
-  aspect-ratio: 1 / 0.82;
-  border-radius: 10px;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
   border: 1px solid transparent;
   background: transparent;
   color: inherit;

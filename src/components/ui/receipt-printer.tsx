@@ -264,6 +264,7 @@ export function ReceiptPrinter({
 
   const amount = useMotionValue(total);
   const amountText = useTransform(amount, (v) => money(v));
+  const depositText = useTransform(amount, (v) => money(Math.round(v * 0.5)));
   useEffect(() => {
     if (reduce) return amount.set(total);
     const a = animate(amount, total, { duration: 0.35, ease: [0.23, 1, 0.32, 1] });
@@ -307,8 +308,44 @@ export function ReceiptPrinter({
   useEffect(() => {
     if (!showQr || qrPrintedRef.current) return;
     qrPrintedRef.current = true;
-    if (now.current === "idle") {
-      qrFed.set(1);
+    if (now.current === "idle" || now.current === "torn" || now.current === "leaving") {
+      const startNewPrint = () => {
+        [x, y, r, fade, fed, qrFed].forEach((m) => m.stop());
+        x.set(0);
+        y.set(0);
+        r.set(0);
+        fade.set(1);
+        fed.set(0);
+        qrFed.set(1);
+        if (reduce) {
+          fed.set(1);
+          go("printed");
+          return;
+        }
+        playPrintSound();
+        go("printing");
+        animate(fed, feed.at, {
+          duration: 2.0,
+          times: feed.times,
+          ease: "linear",
+          onComplete: () => {
+            playStatusChime();
+            go("printed");
+          },
+        });
+      };
+
+      if (now.current === "torn" && !reduce) {
+        go("leaving");
+        const out = { duration: 0.24, ease: [0.4, 0, 0.8, 0.6] as [number, number, number, number] };
+        animate(y, REST.y + 90, out);
+        animate(fade, 0, {
+          ...out,
+          onComplete: startNewPrint,
+        });
+      } else {
+        startNewPrint();
+      }
       return;
     }
     if (reduce) {
@@ -328,7 +365,7 @@ export function ReceiptPrinter({
         go("printed");
       },
     });
-  }, [showQr, qrFed, reduce]);
+  }, [showQr, qrFed, fed, x, y, r, fade, reduce]);
 
   const started = useRef(false);
   useEffect(() => {
@@ -450,8 +487,8 @@ export function ReceiptPrinter({
           boxShadow:
             "inset 0 1.5px 0 rgba(255,255,255,0.42), inset 0 -3px 6px rgba(0,0,0,0.4), 0 30px 44px -24px rgba(15,23,42,0.85)",
         }}
-        animate={{ y: phase === "printing" && !reduce ? [0, 0.7, 0, 0.5, 0] : 0 }}
-        transition={phase === "printing" ? { duration: 0.22, repeat: Infinity, ease: "linear" } : { duration: 0.1 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.1 }}
       >
         <div
           style={{
@@ -465,9 +502,12 @@ export function ReceiptPrinter({
             boxShadow: "inset 0 2px 7px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.16)",
           }}
         >
-          <div>
-            <p style={{ margin: 0, fontSize: 12.5, color: "#cbd5e1" }}>Giá trị gói</p>
-            <motion.p style={{ margin: 0, fontSize: 22, fontWeight: 600, lineHeight: "32px", letterSpacing: "-0.03em", fontVariantNumeric: "tabular-nums", color: "#f8fafc" }}>{amountText}</motion.p>
+          <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: 1 }}>
+            <p style={{ margin: 0, fontSize: 11, lineHeight: "14px", color: "#94a3b8", fontVariantNumeric: "tabular-nums" }}>
+              Giá trị gói: <motion.span style={{ fontWeight: 500, color: "#cbd5e1" }}>{amountText}</motion.span>
+            </p>
+            <p style={{ margin: 0, fontSize: 10.5, lineHeight: "13px", color: "#94a3b8", marginTop: 2 }}>Cọc 50%</p>
+            <motion.p style={{ margin: 0, fontSize: 22, fontWeight: 600, lineHeight: "26px", letterSpacing: "-0.03em", fontVariantNumeric: "tabular-nums", color: "#f8fafc" }}>{depositText}</motion.p>
           </div>
           <p role="status" style={{ margin: 0, display: "flex", alignItems: "center", gap: 8, fontSize: 12.5, color: "#cbd5e1" }}>
             {status}
@@ -606,11 +646,12 @@ export function ReceiptPrinter({
                   height: qrWrapHeight,
                   opacity: qrOpacity,
                   overflow: "hidden",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "flex-end",
                 }}
               >
-                <p style={{ margin: 0, textAlign: "center", fontSize: 11, fontWeight: 700, letterSpacing: "0.06em" }}>
-                  ĐÃ NHẬN CỌC 50%
-                </p>
+                <p style={{ margin: 0, textAlign: "center" }}>{message}</p>
                 {qrDataUrl && (
                   <div style={{ marginTop: 8, display: "flex", justifyContent: "center" }}>
                     <img
@@ -629,7 +670,9 @@ export function ReceiptPrinter({
                     />
                   </div>
                 )}
-                <p style={{ margin: "8px 0 0", textAlign: "center" }}>{message}</p>
+                <p style={{ margin: "8px 0 0", textAlign: "center", fontSize: 11, fontWeight: 700, letterSpacing: "0.06em" }}>
+                  ĐÃ NHẬN CỌC 50%
+                </p>
                 <div style={{ margin: "12px 0 10px", borderTop: "1px dashed rgba(42,41,38,0.35)" }} />
               </motion.div>
               <p style={{ margin: 0, textAlign: "center", fontFamily: "Inter, sans-serif", fontSize: 19, fontWeight: 700, lineHeight: "24px", letterSpacing: "-0.03em" }}>{store}</p>
