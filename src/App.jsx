@@ -2,6 +2,7 @@ import { lazy, Suspense, useState, useCallback, useRef, useEffect, useMemo } fro
 import HomePage from './pages/HomePage';
 import LoaderScreen from './components/LoaderScreen';
 import SimpleMobileNav from './components/SimpleMobileNav';
+import { LiquidNavbar, NimbusIcons } from './components/ui/liquid-glass-navbar';
 import AnimatedThemeToggler from './components/AnimatedThemeToggler';
 import FlickeringText from './components/ui/flickering-text';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -308,13 +309,29 @@ function App() {
                   <AnimatedThemeToggler theme={theme} onToggle={toggleTheme} />
                 )}
                 {mobile ? (
-                  <SimpleMobileNav
-                    items={navItems}
-                    activeIndex={navActiveIndex}
-                    onChange={(index) => {
-                      navItems[index]?.onClick?.();
-                    }}
-                  />
+                  <div style={{ display: 'flex', justifyContent: 'center', width: '100%', padding: '0 16px', transform: 'translateY(-8px)' }}>
+                    <LiquidNavbar
+                      tone={theme === 'dark' ? 'dark' : 'light'}
+                      active={navActiveIndex}
+                      compact={false}
+                      sound={false}
+                      items={navItems.map((item, idx) => ({
+                        label: item.label,
+                        icon:
+                          idx === 0
+                            ? NimbusIcons.home
+                            : idx === 1
+                              ? NimbusIcons.user
+                              : idx === 2
+                                ? NimbusIcons.camera
+                                : NimbusIcons.calendar,
+                        fx: idx === 0 ? 'glow' : idx === 1 ? 'wave' : idx === 2 ? 'pop' : 'drop',
+                      }))}
+                      onChange={(index) => {
+                        navItems[index]?.onClick?.();
+                      }}
+                    />
+                  </div>
                 ) : (
                   <Suspense fallback={null}>
                     <GooeyNav

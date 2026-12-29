@@ -3,7 +3,7 @@ import ParticleAgent from '../components/ui/particle-agent';
 import './AboutPage.css';
 
 const LEFT_TEXT =
-  'Ngô Thành Sinh (JUBISATAKA) là nhiếp ảnh gia hoạt động tại Việt Nam, tập trung vào nhiếp ảnh chân dung và kể chuyện bằng hình ảnh.';
+  'JUBISATAKA là nhiếp ảnh gia hoạt động tại Việt Nam, tập trung vào nhiếp ảnh chân dung và kể chuyện bằng hình ảnh.';
 const RIGHT_TEXT_1 =
   'Phong cách hướng đến việc khai thác cảm xúc, tính cách và câu chuyện của nhân vật, với sự chú trọng vào góc nhìn cá nhân, bố cục và tính tự nhiên trong từng khung hình.';
 const RIGHT_TEXT_2 =

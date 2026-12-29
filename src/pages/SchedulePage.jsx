@@ -229,6 +229,16 @@ const SchedulePage = ({ onOpenTerms }) => {
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [depositPaid, setDepositPaid] = useState(false);
   const [depositSecondsLeft, setDepositSecondsLeft] = useState(600);
+  const [catReaction, setCatReaction] = useState(null);
+  const catTimerRef = useRef(null);
+
+  const triggerCat = (key, mood) => {
+    setCatReaction({ key, mood, id: Date.now() + Math.random() });
+    if (catTimerRef.current) window.clearTimeout(catTimerRef.current);
+    catTimerRef.current = window.setTimeout(() => {
+      setCatReaction(null);
+    }, 1500);
+  };
 
   useEffect(() => {
     if (!showBookingForm || !formSubmitted || depositPaid) return;
@@ -342,10 +352,13 @@ const SchedulePage = ({ onOpenTerms }) => {
       if (!drag.dragged && drag.startKey) {
         setDayConfigs((prev) => {
           const next = { ...prev };
-          if (next[drag.startKey]) {
+          const isRemoving = Boolean(next[drag.startKey]);
+          if (isRemoving) {
             delete next[drag.startKey];
+            triggerCat(drag.startKey, 'sad');
           } else {
             next[drag.startKey] = { slot: DEFAULT_SLOT, pkgId: DEFAULT_PKG_ID };
+            triggerCat(drag.startKey, 'happy');
           }
           return next;
         });
@@ -426,6 +439,7 @@ const SchedulePage = ({ onOpenTerms }) => {
   };
 
   const removeDayConfig = (dateKey) => {
+    triggerCat(dateKey, 'sad');
     setDayConfigs((prev) => {
       const next = { ...prev };
       delete next[dateKey];
@@ -553,6 +567,7 @@ const SchedulePage = ({ onOpenTerms }) => {
                   const drag = dragRef.current;
                   if (!drag?.active || isPast) return;
                   drag.dragged = true;
+                  triggerCat(dateKey, drag.action === 'add' ? 'happy' : 'sad');
                   setDayConfigs((prev) => {
                     const next = { ...prev };
                     if (drag.action === 'add') {
@@ -570,7 +585,17 @@ const SchedulePage = ({ onOpenTerms }) => {
                   });
                 }}
                 className={`schedule-day${isPast ? ' is-past' : ''}${isBooked ? ' is-booked' : ''}${isSelected ? ' is-selected' : ''}`}
+                style={{ position: 'relative', overflow: 'visible' }}
               >
+                {catReaction?.key === dateKey && (
+                  <span
+                    key={catReaction.id}
+                    aria-hidden="true"
+                    className={`schedule-cat-pop schedule-cat-pop--${catReaction.mood}`}
+                  >
+                    {catReaction.mood === 'happy' ? '😸' : '😿'}
+                  </span>
+                )}
                 <span>{day}</span>
                 {!isPast && <span className="schedule-dot" />}
               </button>
