@@ -229,6 +229,7 @@ const SchedulePage = ({ onOpenTerms }) => {
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [depositPaid, setDepositPaid] = useState(false);
   const [depositSecondsLeft, setDepositSecondsLeft] = useState(600);
+  const [orderCode, setOrderCode] = useState('');
   const [catReaction, setCatReaction] = useState(null);
   const catTimerRef = useRef(null);
 
@@ -248,6 +249,33 @@ const SchedulePage = ({ onOpenTerms }) => {
     }, 1000);
     return () => window.clearInterval(timer);
   }, [showBookingForm, formSubmitted, depositPaid]);
+
+  useEffect(() => {
+    if (!showBookingForm || !formSubmitted || depositPaid || !orderCode || depositSecondsLeft <= 0) {
+      return;
+    }
+    let cancelled = false;
+    const checkPayment = async () => {
+      try {
+        const res = await fetch(`/api/check-payment?code=${encodeURIComponent(orderCode)}`, {
+          cache: 'no-store',
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!cancelled && data?.paid) {
+          setDepositPaid(true);
+        }
+      } catch {
+        // Ignore transient network errors
+      }
+    };
+    checkPayment();
+    const poll = window.setInterval(checkPayment, 3000);
+    return () => {
+      cancelled = true;
+      window.clearInterval(poll);
+    };
+  }, [showBookingForm, formSubmitted, depositPaid, orderCode, depositSecondsLeft]);
   const [formData, setFormData] = useState(() => {
     try {
       const saved = localStorage.getItem('schedule_form_data');
@@ -611,6 +639,7 @@ const SchedulePage = ({ onOpenTerms }) => {
     setSubmitError('');
     setAcceptedTerms(false);
     setDepositPaid(false);
+    setOrderCode(`JUBI${Math.random().toString(36).slice(2, 8).toUpperCase()}`);
     setShowBookingForm(true);
   };
 
@@ -1021,7 +1050,7 @@ const SchedulePage = ({ onOpenTerms }) => {
                   ) : (
                     totalAmount > 0 && (() => {
                       const depositAmount = Math.round(totalAmount * 0.5);
-                      const note = `COC JUBI ${formData.fullName ? formData.fullName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().slice(0, 18) : ''}`.trim();
+                      const note = `COC ${orderCode || 'JUBI'}`.trim();
                       const vietQrUrl = `https://img.vietqr.io/image/TPB-35898318888-compact2.png?amount=${depositAmount}&addInfo=${encodeURIComponent(note)}&accountName=NGO%20THANH%20SINH`;
                       return (
                         <div
