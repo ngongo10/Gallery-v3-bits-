@@ -230,8 +230,18 @@ const SchedulePage = ({ onOpenTerms }) => {
   const [depositPaid, setDepositPaid] = useState(false);
   const [depositSecondsLeft, setDepositSecondsLeft] = useState(600);
   const [orderCode, setOrderCode] = useState('');
+  const [isClosingModal, setIsClosingModal] = useState(false);
   const [catReaction, setCatReaction] = useState(null);
   const catTimerRef = useRef(null);
+
+  const closeModalSmooth = () => {
+    if (isClosingModal) return;
+    setIsClosingModal(true);
+    window.setTimeout(() => {
+      setShowBookingForm(false);
+      setIsClosingModal(false);
+    }, 420);
+  };
 
   const triggerCat = (key, mood) => {
     setCatReaction({ key, mood, id: Date.now() + Math.random() });
@@ -993,8 +1003,14 @@ const SchedulePage = ({ onOpenTerms }) => {
       {showBookingForm && (
         <div
           className="schedule-guide-backdrop"
+          style={{
+            opacity: isClosingModal ? 0 : 1,
+            backdropFilter: isClosingModal ? 'blur(0px)' : undefined,
+            transition: 'opacity 0.42s ease, backdrop-filter 0.42s ease',
+            pointerEvents: isClosingModal ? 'none' : 'auto',
+          }}
           onClick={() => {
-            if (!formSubmitted || depositPaid || depositSecondsLeft === 0) setShowBookingForm(false);
+            if (!formSubmitted || depositPaid || depositSecondsLeft === 0) closeModalSmooth();
           }}
         >
           <div
@@ -1004,6 +1020,10 @@ const SchedulePage = ({ onOpenTerms }) => {
               width: '100%',
               overflow: 'visible',
               maxHeight: 'none',
+              opacity: isClosingModal ? 0 : 1,
+              transform: isClosingModal ? 'translateY(12px) scale(0.98)' : 'translateY(0) scale(1)',
+              filter: isClosingModal ? 'blur(4px)' : 'blur(0px)',
+              transition: 'opacity 0.38s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.38s ease',
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -1018,7 +1038,7 @@ const SchedulePage = ({ onOpenTerms }) => {
               >
                 <div className="schedule-success-box" style={{ textAlign: 'left', alignItems: 'flex-start' }}>
                   {depositPaid ? (
-                    <>
+                    <div className="schedule-thankyou-fade">
                       <div className="schedule-success-circle">
                         <svg
                           className="schedule-success-svg"
@@ -1046,7 +1066,7 @@ const SchedulePage = ({ onOpenTerms }) => {
                       >
                         Xé hóa đơn để trở lại
                       </p>
-                    </>
+                    </div>
                   ) : (
                     totalAmount > 0 && (() => {
                       const depositAmount = Math.round(totalAmount * 0.5);
@@ -1126,7 +1146,7 @@ const SchedulePage = ({ onOpenTerms }) => {
                     showQr={depositPaid}
                     onTear={() => {
                       if (depositPaid) {
-                        window.setTimeout(() => setShowBookingForm(false), 650);
+                        window.setTimeout(() => closeModalSmooth(), 500);
                       }
                     }}
                     autoPrint={true}

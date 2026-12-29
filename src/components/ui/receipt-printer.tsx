@@ -272,18 +272,22 @@ export function ReceiptPrinter({
 
   /* ---- Paper ---- */
   const fed = useMotionValue(0);
+  const qrFed = useMotionValue(showQr ? 1 : 0);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const r = useMotionValue(0);
   const fade = useMotionValue(1);
   const grip = useMotionValue(0);
   const paper = useTransform([fed, x, y, r], ([f, dx, dy, deg]: number[]) => `translate(${dx.toFixed(2)}px, calc(${((f - 1) * 100).toFixed(2)}% + ${dy.toFixed(2)}px)) rotate(${deg.toFixed(2)}deg)`);
+  const qrWrapHeight = useTransform(qrFed, [0, 1], [0, 198]);
+  const qrOpacity = useTransform(qrFed, [0, 0.25, 1], [0, 0.85, 1]);
 
   const print = useCallback(() => {
     if (now.current !== "idle") return;
     onPrint?.(total);
     if (reduce) {
       fed.set(1);
+      if (showQr) qrFed.set(1);
       return go("printed");
     }
     playPrintSound();
@@ -297,7 +301,34 @@ export function ReceiptPrinter({
         go("printed");
       },
     });
-  }, [fed, onPrint, reduce, total]);
+  }, [fed, qrFed, showQr, onPrint, reduce, total]);
+
+  const qrPrintedRef = useRef(showQr);
+  useEffect(() => {
+    if (!showQr || qrPrintedRef.current) return;
+    qrPrintedRef.current = true;
+    if (now.current === "idle") {
+      qrFed.set(1);
+      return;
+    }
+    if (reduce) {
+      qrFed.set(1);
+      return;
+    }
+    playPrintSound();
+    go("printing");
+    const steps = [0, 0.14, 0.14, 0.34, 0.34, 0.56, 0.56, 0.78, 0.78, 1];
+    const times = [0, 0.12, 0.2, 0.34, 0.42, 0.56, 0.64, 0.78, 0.86, 1];
+    animate(qrFed, steps, {
+      duration: 1.25,
+      times,
+      ease: "linear",
+      onComplete: () => {
+        playStatusChime();
+        go("printed");
+      },
+    });
+  }, [showQr, qrFed, reduce]);
 
   const started = useRef(false);
   useEffect(() => {
@@ -612,24 +643,36 @@ export function ReceiptPrinter({
                 <span>Total</span>
                 <span style={{ fontVariantNumeric: "tabular-nums", letterSpacing: "-0.03em" }}>{money(total)}</span>
               </p>
-              {showQr && qrDataUrl ? (
-                <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
-                  <img
-                    src={qrDataUrl}
-                    alt="QR Code báo giá"
-                    draggable={false}
-                    style={{
-                      width: 140,
-                      height: 140,
-                      borderRadius: 6,
-                      background: "#ffffff",
-                      imageRendering: "pixelated",
-                      pointerEvents: "none",
-                      userSelect: "none",
-                    }}
-                  />
-                </div>
-              ) : null}
+              <motion.div
+                style={{
+                  height: qrWrapHeight,
+                  opacity: qrOpacity,
+                  overflow: "hidden",
+                }}
+              >
+                <div style={{ margin: "12px 0 8px", borderTop: "1px dashed rgba(42,41,38,0.35)" }} />
+                <p style={{ margin: 0, textAlign: "center", fontSize: 11, fontWeight: 700, letterSpacing: "0.06em" }}>
+                  ĐÃ NHẬN CỌC 50%
+                </p>
+                {qrDataUrl && (
+                  <div style={{ marginTop: 10, display: "flex", justifyContent: "center" }}>
+                    <img
+                      src={qrDataUrl}
+                      alt="QR Code báo giá"
+                      draggable={false}
+                      style={{
+                        width: 140,
+                        height: 140,
+                        borderRadius: 6,
+                        background: "#ffffff",
+                        imageRendering: "pixelated",
+                        pointerEvents: "none",
+                        userSelect: "none",
+                      }}
+                    />
+                  </div>
+                )}
+              </motion.div>
               <p style={{ margin: "8px 0 0", textAlign: "center" }}>{message}</p>
             </div>
           </div>

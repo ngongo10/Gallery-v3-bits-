@@ -429,6 +429,23 @@
   animation: schedule-cat-droop 1.45s ease-in-out forwards;
 }
 
+.schedule-thankyou-fade {
+  animation: schedule-thankyou-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes schedule-thankyou-in {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+}
+
 @keyframes schedule-cat-bounce {
   0% {
     opacity: 0;
