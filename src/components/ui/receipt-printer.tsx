@@ -279,7 +279,7 @@ export function ReceiptPrinter({
   const fade = useMotionValue(1);
   const grip = useMotionValue(0);
   const paper = useTransform([fed, x, y, r], ([f, dx, dy, deg]: number[]) => `translate(${dx.toFixed(2)}px, calc(${((f - 1) * 100).toFixed(2)}% + ${dy.toFixed(2)}px)) rotate(${deg.toFixed(2)}deg)`);
-  const qrWrapHeight = useTransform(qrFed, [0, 1], [0, 198]);
+  const qrWrapHeight = useTransform(qrFed, [0, 1], [0, 232]);
   const qrOpacity = useTransform(qrFed, [0, 0.25, 1], [0, 0.85, 1]);
 
   const print = useCallback(() => {
@@ -601,6 +601,37 @@ export function ReceiptPrinter({
                   : { mask: `${TEETH_DOWN} 50%/9px 100%`, WebkitMask: `${TEETH_DOWN} 50%/9px 100%` }),
               }}
             >
+              <motion.div
+                style={{
+                  height: qrWrapHeight,
+                  opacity: qrOpacity,
+                  overflow: "hidden",
+                }}
+              >
+                <p style={{ margin: 0, textAlign: "center", fontSize: 11, fontWeight: 700, letterSpacing: "0.06em" }}>
+                  ĐÃ NHẬN CỌC 50%
+                </p>
+                {qrDataUrl && (
+                  <div style={{ marginTop: 8, display: "flex", justifyContent: "center" }}>
+                    <img
+                      src={qrDataUrl}
+                      alt="QR Code báo giá"
+                      draggable={false}
+                      style={{
+                        width: 140,
+                        height: 140,
+                        borderRadius: 6,
+                        background: "#ffffff",
+                        imageRendering: "pixelated",
+                        pointerEvents: "none",
+                        userSelect: "none",
+                      }}
+                    />
+                  </div>
+                )}
+                <p style={{ margin: "8px 0 0", textAlign: "center" }}>{message}</p>
+                <div style={{ margin: "12px 0 10px", borderTop: "1px dashed rgba(42,41,38,0.35)" }} />
+              </motion.div>
               <p style={{ margin: 0, textAlign: "center", fontFamily: "Inter, sans-serif", fontSize: 19, fontWeight: 700, lineHeight: "24px", letterSpacing: "-0.03em" }}>{store}</p>
               <p style={{ margin: "2px 0 0", textAlign: "center" }}>{address}</p>
               <div style={{ margin: "12px 0", borderTop: "1px dashed rgba(42,41,38,0.35)" }} />
@@ -643,37 +674,6 @@ export function ReceiptPrinter({
                 <span>Total</span>
                 <span style={{ fontVariantNumeric: "tabular-nums", letterSpacing: "-0.03em" }}>{money(total)}</span>
               </p>
-              <motion.div
-                style={{
-                  height: qrWrapHeight,
-                  opacity: qrOpacity,
-                  overflow: "hidden",
-                }}
-              >
-                <div style={{ margin: "12px 0 8px", borderTop: "1px dashed rgba(42,41,38,0.35)" }} />
-                <p style={{ margin: 0, textAlign: "center", fontSize: 11, fontWeight: 700, letterSpacing: "0.06em" }}>
-                  ĐÃ NHẬN CỌC 50%
-                </p>
-                {qrDataUrl && (
-                  <div style={{ marginTop: 10, display: "flex", justifyContent: "center" }}>
-                    <img
-                      src={qrDataUrl}
-                      alt="QR Code báo giá"
-                      draggable={false}
-                      style={{
-                        width: 140,
-                        height: 140,
-                        borderRadius: 6,
-                        background: "#ffffff",
-                        imageRendering: "pixelated",
-                        pointerEvents: "none",
-                        userSelect: "none",
-                      }}
-                    />
-                  </div>
-                )}
-              </motion.div>
-              <p style={{ margin: "8px 0 0", textAlign: "center" }}>{message}</p>
             </div>
           </div>
         </motion.div>
