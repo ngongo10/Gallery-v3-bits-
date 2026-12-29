@@ -44,10 +44,12 @@ export default async function handler(req, res) {
     const refCode = body.referenceCode || body.id || '';
     const transactionDate = body.transactionDate || new Date().toISOString();
 
-    // Match order code format: JUBI followed by 6 alphanumeric chars (e.g. JUBI8K2P9Q)
-    const match = content.toUpperCase().match(/JUBI[A-Z0-9]{4,10}/);
-    if (match && amount > 0) {
-      await markPaid(match[0], {
+    // Match order code after SATAKA (e.g. "THANHTOANCOC50 SATAKA 8K2P9Q") or legacy JUBI code
+    const upper = content.toUpperCase();
+    const match = upper.match(/SATAKA\s*([A-Z0-9]{4,10})/) || upper.match(/(JUBI[A-Z0-9]{4,10})/);
+    const matchedCode = match ? match[1] : null;
+    if (matchedCode && amount > 0) {
+      await markPaid(matchedCode, {
         paid: true,
         amount,
         content,
@@ -61,7 +63,7 @@ export default async function handler(req, res) {
         '✅ ĐÃ NHẬN TIỀN CỌC (SEPAY)',
         `🏦 Ngân hàng: ${gateway}`,
         `💰 Số tiền: ${amount.toLocaleString('vi-VN')} VNĐ`,
-        match ? `🆔 Mã đơn: ${match[0]}` : '',
+        matchedCode ? `🆔 Mã đơn: ${matchedCode}` : '',
         content ? `📝 Nội dung: ${content}` : '',
         refCode ? `🔖 Mã GD: ${refCode}` : '',
         `🕒 Thời gian: ${transactionDate}`,
@@ -79,7 +81,7 @@ export default async function handler(req, res) {
       });
     }
 
-    res.status(200).json({ success: true, matchedCode: match ? match[0] : null });
+    res.status(200).json({ success: true, matchedCode });
   } catch (err) {
     res.status(500).json({ error: 'Webhook error', detail: String(err?.message || err) });
   }

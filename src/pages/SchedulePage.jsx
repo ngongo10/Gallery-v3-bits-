@@ -639,7 +639,7 @@ const SchedulePage = ({ onOpenTerms }) => {
     setSubmitError('');
     setAcceptedTerms(false);
     setDepositPaid(false);
-    setOrderCode(`JUBI${Math.random().toString(36).slice(2, 8).toUpperCase()}`);
+    setOrderCode(Math.random().toString(36).slice(2, 8).toUpperCase());
     setShowBookingForm(true);
   };
 
@@ -1050,7 +1050,7 @@ const SchedulePage = ({ onOpenTerms }) => {
                   ) : (
                     totalAmount > 0 && (() => {
                       const depositAmount = Math.round(totalAmount * 0.5);
-                      const note = `COC ${orderCode || 'JUBI'}`.trim();
+                      const note = `THANHTOANCOC50 SATAKA ${orderCode}`.trim();
                       const vietQrUrl = `https://img.vietqr.io/image/TPB-35898318888-compact2.png?amount=${depositAmount}&addInfo=${encodeURIComponent(note)}&accountName=NGO%20THANH%20SINH`;
                       return (
                         <div
@@ -1078,6 +1078,9 @@ const SchedulePage = ({ onOpenTerms }) => {
                           />
                           <div style={{ fontSize: 12.5, opacity: 0.85 }}>
                             TPBank · <strong>35898318888</strong> · NGO THANH SINH
+                          </div>
+                          <div style={{ marginTop: 6, fontSize: 11.5, opacity: 0.72, lineHeight: 1.45 }}>
+                            Vui lòng không thay đổi nội dung chuyển khoản và chuyển đúng số tiền để hệ thống tự động xác nhận.
                           </div>
                           <div style={{ marginTop: 8, fontSize: 12.5, fontWeight: 600, color: depositSecondsLeft <= 60 ? '#ef4444' : '#60a5fa' }}>
                             {depositSecondsLeft > 0
