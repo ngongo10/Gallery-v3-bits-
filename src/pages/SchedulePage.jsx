@@ -227,6 +227,7 @@ const SchedulePage = ({ onOpenTerms }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [acceptedTerms, setAcceptedTerms] = useState(false);
+  const [depositPaid, setDepositPaid] = useState(false);
   const [formData, setFormData] = useState(() => {
     try {
       const saved = localStorage.getItem('schedule_form_data');
@@ -566,6 +567,7 @@ const SchedulePage = ({ onOpenTerms }) => {
     setFormSubmitted(false);
     setSubmitError('');
     setAcceptedTerms(false);
+    setDepositPaid(false);
     setShowBookingForm(true);
   };
 
@@ -933,31 +935,82 @@ const SchedulePage = ({ onOpenTerms }) => {
                 }}
               >
                 <div className="schedule-success-box" style={{ textAlign: 'left', alignItems: 'flex-start' }}>
-                  <div className="schedule-success-circle">
-                    <svg
-                      className="schedule-success-svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        className="schedule-success-path"
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
-                  </div>
-                  <h2 className="schedule-success-title">Cảm ơn bạn</h2>
-                  <p className="schedule-success-desc" style={{ marginBottom: 20 }}>
-                    Jubi Sataka đã nhận thông tin và sẽ liên hệ lại trong 24 giờ.
-                  </p>
-                  <button
-                    type="button"
-                    className="schedule-btn-secondary"
-                    style={{ width: '100%' }}
-                    onClick={() => setShowBookingForm(false)}
-                  >
-                    Xong
-                  </button>
+                  {depositPaid ? (
+                    <>
+                      <div className="schedule-success-circle">
+                        <svg
+                          className="schedule-success-svg"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            className="schedule-success-path"
+                            d="M5 13l4 4L19 7"
+                          />
+                        </svg>
+                      </div>
+                      <h2 className="schedule-success-title">Cảm ơn bạn</h2>
+                      <p className="schedule-success-desc" style={{ marginBottom: 14 }}>
+                        Jubi Sataka đã nhận thông tin và sẽ liên hệ lại trong 24 giờ.
+                      </p>
+                      <p
+                        style={{
+                          margin: 0,
+                          fontSize: 13,
+                          opacity: 0.7,
+                          lineHeight: 1.5,
+                        }}
+                      >
+                        Xé hóa đơn để trở lại
+                      </p>
+                    </>
+                  ) : (
+                    totalAmount > 0 && (() => {
+                      const depositAmount = Math.round(totalAmount * 0.5);
+                      const note = `COC JUBI ${formData.fullName ? formData.fullName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().slice(0, 18) : ''}`.trim();
+                      const vietQrUrl = `https://img.vietqr.io/image/TPB-35898318888-compact2.png?amount=${depositAmount}&addInfo=${encodeURIComponent(note)}&accountName=NGO%20THANH%20SINH`;
+                      return (
+                        <div
+                          style={{
+                            width: '100%',
+                            padding: 14,
+                            borderRadius: 14,
+                            border: '1px solid rgba(128,128,128,0.22)',
+                            background: 'rgba(128,128,128,0.06)',
+                            textAlign: 'center',
+                          }}
+                        >
+                          <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 8 }}>
+                            Quét VietQR đặt cọc 50% ({depositAmount.toLocaleString('vi-VN')} VNĐ)
+                          </div>
+                          <img
+                            src={vietQrUrl}
+                            alt="VietQR TPBank đặt cọc 50%"
+                            style={{
+                              width: 190,
+                              height: 'auto',
+                              margin: '0 auto 8px',
+                              borderRadius: 8,
+                              background: '#ffffff',
+                              display: 'block',
+                            }}
+                          />
+                          <div style={{ fontSize: 12, opacity: 0.8, marginBottom: 12 }}>
+                            TPBank · <strong>35898318888</strong> · NGO THANH SINH
+                          </div>
+                          <button
+                            type="button"
+                            className="schedule-btn-primary"
+                            style={{ width: '100%' }}
+                            onClick={() => setDepositPaid(true)}
+                          >
+                            Tôi đã thanh toán
+                          </button>
+                        </div>
+                      );
+                    })()
+                  )}
                 </div>
 
                 <div style={{ display: 'flex', justifyContent: 'center' }}>
@@ -970,7 +1023,19 @@ const SchedulePage = ({ onOpenTerms }) => {
                     items={receiptItems}
                     taxRate={0}
                     tips={[]}
-                    formatPrice={formatVndFish}
+                    formatPrice={(v) => `${v.toLocaleString('vi-VN')} VNĐ`}
+                    qrText={[
+                      'DON DAT LICH - JUBI SATAKA',
+                      `Ma don: #${String(sortedSelectedKeys.length).padStart(4, '0')}`,
+                      formData.fullName ? `Khach: ${formData.fullName}` : '',
+                      ...receiptItems.map((i) => `- ${i.name}: ${i.price.toLocaleString('vi-VN')} VND`),
+                      `Tong du kien: ${totalAmount.toLocaleString('vi-VN')} VND`,
+                    ]
+                      .filter(Boolean)
+                      .join('\n')}
+                    onTear={() => {
+                      window.setTimeout(() => setShowBookingForm(false), 650);
+                    }}
                     autoPrint={true}
                   />
                 </div>

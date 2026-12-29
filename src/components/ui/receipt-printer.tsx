@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import { AnimatePresence, animate, motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform } from "framer-motion";
+import QRCode from "qrcode";
 import { cn } from "../../lib/utils";
 
 /* -------------------------------------------------------------------------- */
@@ -36,6 +37,8 @@ export interface ReceiptPrinterProps {
   autoPrint?: boolean;
   /** Custom formatter for prices (e.g. VND + 🐟) */
   formatPrice?: (value: number) => string;
+  /** Optional text encoded into a scannable QR code on the receipt */
+  qrText?: string;
   onPrint?: (total: number) => void;
   onTear?: () => void;
   className?: string;
@@ -92,6 +95,7 @@ export function ReceiptPrinter({
   currency = "VND",
   autoPrint = true,
   formatPrice,
+  qrText,
   onPrint,
   onTear,
   className,
@@ -102,6 +106,7 @@ export function ReceiptPrinter({
   const [phase, setPhase] = useState<Phase>("idle");
   const now = useRef<Phase>("idle");
   const [tip, setTip] = useState(defaultTip);
+  const [qrDataUrl, setQrDataUrl] = useState<string>("");
   const go = (p: Phase) => {
     now.current = p;
     setPhase(p);
@@ -118,6 +123,37 @@ export function ReceiptPrinter({
   const tax = Math.round(subtotal * taxRate * 100) / 100;
   const tipValue = Math.round(subtotal * tip * 100) / 100;
   const total = subtotal + tax + tipValue;
+
+  useEffect(() => {
+    const payload =
+      qrText ||
+      [
+        store,
+        `Order #${orderNumber}`,
+        date,
+        ...items.map((i) => `${i.name}: ${money(i.price * (i.quantity ?? 1))}`),
+        `Total: ${money(total)}`,
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+    let cancelled = false;
+    QRCode.toDataURL(payload, {
+      errorCorrectionLevel: "M",
+      margin: 3,
+      width: 280,
+      color: { dark: "#000000", light: "#ffffff" },
+    })
+      .then((url) => {
+        if (!cancelled) setQrDataUrl(url);
+      })
+      .catch(() => {
+        if (!cancelled) setQrDataUrl("");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [qrText, store, orderNumber, date, items, total]);
 
   const amount = useMotionValue(total);
   const amountText = useTransform(amount, (v) => money(v));
@@ -459,11 +495,30 @@ export function ReceiptPrinter({
                 <span>Total</span>
                 <span style={{ fontVariantNumeric: "tabular-nums", letterSpacing: "-0.03em" }}>{money(total)}</span>
               </p>
-              <svg viewBox="0 0 220 34" preserveAspectRatio="none" style={{ marginTop: 16, height: 34, width: "100%", display: "block" }} aria-hidden>
-                {Array.from({ length: 55 }, (_, i) => (
-                  <rect key={i} x={i * 4} width={[1.3, 2.6, 1.3, 3.2, 0, 2][(i * 13 + seed + ((i * i) % 7)) % 6]} height={34} fill="#2a2926" />
-                ))}
-              </svg>
+              {qrDataUrl ? (
+                <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+                  <img
+                    src={qrDataUrl}
+                    alt="QR Code báo giá"
+                    draggable={false}
+                    style={{
+                      width: 140,
+                      height: 140,
+                      borderRadius: 6,
+                      background: "#ffffff",
+                      imageRendering: "pixelated",
+                      pointerEvents: "none",
+                      userSelect: "none",
+                    }}
+                  />
+                </div>
+              ) : (
+                <svg viewBox="0 0 220 34" preserveAspectRatio="none" style={{ marginTop: 16, height: 34, width: "100%", display: "block" }} aria-hidden>
+                  {Array.from({ length: 55 }, (_, i) => (
+                    <rect key={i} x={i * 4} width={[1.3, 2.6, 1.3, 3.2, 0, 2][(i * 13 + seed + ((i * i) % 7)) % 6]} height={34} fill="#2a2926" />
+                  ))}
+                </svg>
+              )}
               <p style={{ margin: "8px 0 0", textAlign: "center" }}>{message}</p>
             </div>
           </div>
