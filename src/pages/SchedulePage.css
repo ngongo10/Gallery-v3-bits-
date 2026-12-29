@@ -36,6 +36,18 @@
   display: none;
 }
 
+@media (max-width: 768px) {
+  .schedule-form-modal {
+    max-height: 90dvh !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+.schedule-guide-backdrop {
+  z-index: 10000 !important;
+}
+
 .schedule-header {
   margin-bottom: 36px;
 }

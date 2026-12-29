@@ -61,6 +61,110 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 const TEETH_DOWN = "conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg)";
 const TEETH_UP = "conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg)";
 
+/* ---- Subtle Web Audio sounds (no external mp3 needed) ---- */
+let sharedAudioCtx: AudioContext | null = null;
+function getAudioCtx(): AudioContext | null {
+  try {
+    if (typeof window === "undefined") return null;
+    const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!Ctx) return null;
+    if (!sharedAudioCtx) sharedAudioCtx = new Ctx();
+    if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume().catch(() => {});
+    return sharedAudioCtx;
+  } catch {
+    return null;
+  }
+}
+
+function playPrintSound() {
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  try {
+    const duration = 1.85;
+    const now = ctx.currentTime;
+    const bufSize = Math.floor(ctx.sampleRate * duration);
+    const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    // Rhythmic thermal printer stepper ticks
+    for (let i = 0; i < bufSize; i++) {
+      const t = i / ctx.sampleRate;
+      const linePulse = (Math.sin(t * 2 * Math.PI * 10.5) > 0.35 ? 1 : 0.12);
+      data[i] = (Math.random() * 2 - 1) * 0.22 * linePulse;
+    }
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.value = 1850;
+    filter.Q.value = 1.2;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.09, now + 0.05);
+    gain.gain.setValueAtTime(0.08, now + duration - 0.15);
+    gain.gain.linearRampToValueAtTime(0.001, now + duration);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    src.start(now);
+  } catch {
+    // Ignore audio errors
+  }
+}
+
+function playTearSound() {
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  try {
+    const duration = 0.26;
+    const now = ctx.currentTime;
+    const bufSize = Math.floor(ctx.sampleRate * duration);
+    const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) {
+      const p = i / bufSize;
+      const env = Math.sin(p * Math.PI) * (0.7 + 0.3 * Math.sin(p * 80));
+      data[i] = (Math.random() * 2 - 1) * env;
+    }
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = "highpass";
+    filter.frequency.setValueAtTime(1400, now);
+    filter.frequency.exponentialRampToValueAtTime(3600, now + duration);
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.22, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    src.start(now);
+  } catch {
+    // Ignore audio errors
+  }
+}
+
+function playStatusChime() {
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  try {
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(880, now);
+    osc.frequency.exponentialRampToValueAtTime(1320, now + 0.09);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.06, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.24);
+  } catch {
+    // Ignore audio errors
+  }
+}
+
 /** The motor: one line, a breath, the next line. Longer breaths where the layout changes. */
 const LINES = 21;
 const feed = (() => {
@@ -179,8 +283,17 @@ export function ReceiptPrinter({
       fed.set(1);
       return go("printed");
     }
+    playPrintSound();
     go("printing");
-    animate(fed, feed.at, { duration: 2.0, times: feed.times, ease: "linear", onComplete: () => go("printed") });
+    animate(fed, feed.at, {
+      duration: 2.0,
+      times: feed.times,
+      ease: "linear",
+      onComplete: () => {
+        playStatusChime();
+        go("printed");
+      },
+    });
   }, [fed, onPrint, reduce, total]);
 
   const started = useRef(false);
@@ -201,6 +314,7 @@ export function ReceiptPrinter({
   };
   const tear = () => {
     go("torn");
+    playTearSound();
     if (typeof navigator !== "undefined" && "vibrate" in navigator) navigator.vibrate?.([8, 14, 12]);
     onTear?.();
   };

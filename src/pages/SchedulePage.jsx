@@ -228,6 +228,16 @@ const SchedulePage = ({ onOpenTerms }) => {
   const [submitError, setSubmitError] = useState('');
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [depositPaid, setDepositPaid] = useState(false);
+  const [depositSecondsLeft, setDepositSecondsLeft] = useState(600);
+
+  useEffect(() => {
+    if (!showBookingForm || !formSubmitted || depositPaid) return;
+    setDepositSecondsLeft(600);
+    const timer = window.setInterval(() => {
+      setDepositSecondsLeft((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [showBookingForm, formSubmitted, depositPaid]);
   const [formData, setFormData] = useState(() => {
     try {
       const saved = localStorage.getItem('schedule_form_data');
@@ -927,10 +937,20 @@ const SchedulePage = ({ onOpenTerms }) => {
         </div>
       </div>
       {showBookingForm && (
-        <div className="schedule-guide-backdrop" onClick={() => setShowBookingForm(false)}>
+        <div
+          className="schedule-guide-backdrop"
+          onClick={() => {
+            if (!formSubmitted || depositPaid || depositSecondsLeft === 0) setShowBookingForm(false);
+          }}
+        >
           <div
             className="schedule-form-modal"
-            style={{ maxWidth: formSubmitted ? 820 : 520, width: '95%', maxHeight: '90dvh', overflowY: 'auto' }}
+            style={{
+              maxWidth: formSubmitted ? 'min(92vw, 880px)' : 'min(92vw, 520px)',
+              width: '100%',
+              overflow: 'visible',
+              maxHeight: 'none',
+            }}
             onClick={(e) => e.stopPropagation()}
           >
             {formSubmitted ? (
@@ -982,10 +1002,7 @@ const SchedulePage = ({ onOpenTerms }) => {
                         <div
                           style={{
                             width: '100%',
-                            padding: 14,
-                            borderRadius: 14,
-                            border: '1px solid rgba(128,128,128,0.22)',
-                            background: 'rgba(128,128,128,0.06)',
+                            padding: 4,
                             textAlign: 'center',
                           }}
                         >
@@ -996,25 +1013,33 @@ const SchedulePage = ({ onOpenTerms }) => {
                             src={vietQrUrl}
                             alt="VietQR TPBank đặt cọc 50%"
                             style={{
-                              width: 190,
+                              width: '100%',
+                              maxWidth: 340,
                               height: 'auto',
-                              margin: '0 auto 8px',
-                              borderRadius: 8,
+                              margin: '0 auto 10px',
+                              borderRadius: 12,
                               background: '#ffffff',
                               display: 'block',
                             }}
                           />
-                          <div style={{ fontSize: 12, opacity: 0.8, marginBottom: 12 }}>
+                          <div style={{ fontSize: 12.5, opacity: 0.85 }}>
                             TPBank · <strong>35898318888</strong> · NGO THANH SINH
                           </div>
-                          <button
-                            type="button"
-                            className="schedule-btn-primary"
-                            style={{ width: '100%' }}
-                            onClick={() => setDepositPaid(true)}
-                          >
-                            Tôi đã thanh toán
-                          </button>
+                          <div style={{ marginTop: 8, fontSize: 12.5, fontWeight: 600, color: depositSecondsLeft <= 60 ? '#ef4444' : '#60a5fa' }}>
+                            {depositSecondsLeft > 0
+                              ? `Thời gian giữ lịch: ${String(Math.floor(depositSecondsLeft / 60)).padStart(2, '0')}:${String(depositSecondsLeft % 60).padStart(2, '0')}`
+                              : 'Đã hết thời gian giữ lịch'}
+                          </div>
+                          {depositSecondsLeft === 0 && (
+                            <button
+                              type="button"
+                              className="schedule-btn-secondary"
+                              style={{ marginTop: 10 }}
+                              onClick={() => setShowBookingForm(false)}
+                            >
+                              Đóng
+                            </button>
+                          )}
                         </div>
                       );
                     })()
@@ -1042,7 +1067,9 @@ const SchedulePage = ({ onOpenTerms }) => {
                       .filter(Boolean)
                       .join('\n')}
                     onTear={() => {
-                      window.setTimeout(() => setShowBookingForm(false), 650);
+                      if (depositPaid) {
+                        window.setTimeout(() => setShowBookingForm(false), 650);
+                      }
                     }}
                     autoPrint={true}
                   />
