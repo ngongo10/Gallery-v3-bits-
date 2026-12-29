@@ -811,12 +811,25 @@ const SchedulePage = ({ onOpenTerms }) => {
               {renderMonthGrid(secondMonthDate)}
             </div>
 
-            <div className="schedule-legend">
-              <span className="schedule-legend-item">
-                <span className="schedule-dot" /> Còn lịch trống
-              </span>
-              <span className="schedule-legend-item">
-                <span className="schedule-dot" style={{ background: '#ef4444' }} /> Đã kín lịch (+10%)
+            <div className="schedule-legend" style={{ alignItems: 'center', flexWrap: 'nowrap', gap: 10 }}>
+              <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 8, flexShrink: 0 }}>
+                <span className="schedule-legend-item" style={{ whiteSpace: 'nowrap' }}>
+                  <span className="schedule-dot" /> Còn lịch trống
+                </span>
+                <span className="schedule-legend-item" style={{ whiteSpace: 'nowrap' }}>
+                  <span className="schedule-dot" style={{ background: '#ef4444' }} /> Đã kín lịch (+10%)
+                </span>
+              </div>
+              <span
+                style={{
+                  fontSize: 11,
+                  lineHeight: 1.35,
+                  opacity: 0.62,
+                  textAlign: 'center',
+                  marginLeft: 'auto',
+                }}
+              >
+                Nhấn giữ để chọn nhiều ngày liên tiếp
               </span>
             </div>
 
