@@ -99,6 +99,8 @@ const AboutPage = ({ theme = 'dark' }) => {
   const booking = useMemo(() => getBookingStatus(), []);
   const canvasRef = useRef(null);
   const wordRefs = useRef([]);
+  const themeRef = useRef(theme);
+  themeRef.current = theme;
 
   const leftWords = useMemo(() => LEFT_TEXT.split(' '), []);
   const rightWords1 = useMemo(() => RIGHT_TEXT_1.split(' '), []);
@@ -160,7 +162,7 @@ const AboutPage = ({ theme = 'dark' }) => {
     const tick = (now) => {
       const t = (now - start) / 1000;
       const isDark =
-        document.documentElement.getAttribute('data-theme') === 'dark' || theme === 'dark';
+        document.documentElement.getAttribute('data-theme') === 'dark' || themeRef.current === 'dark';
       const col = isDark ? '244,244,244' : '18,18,22';
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -370,7 +372,7 @@ const AboutPage = ({ theme = 'dark' }) => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
     };
-  }, [allWords, leftWords.length, rightWords1.length, rightWords2.length, theme]);
+  }, [allWords, leftWords.length, rightWords1.length, rightWords2.length]);
 
   let idx = 0;
   const renderWords = (list) =>

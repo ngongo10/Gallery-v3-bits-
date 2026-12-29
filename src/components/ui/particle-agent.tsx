@@ -344,6 +344,8 @@ export function ParticleAgent({ className = "", theme = "dark", state = "asleep"
   const reduced = useReducedMotion();
   const stateRef = useRef(state);
   stateRef.current = state;
+  const themeRef = useRef(theme);
+  themeRef.current = theme;
 
   useEffect(() => {
     const slot = slotRef.current;
@@ -460,7 +462,7 @@ export function ParticleAgent({ className = "", theme = "dark", state = "asleep"
 
       const st = stateRef.current;
       const isDark =
-        document.documentElement.getAttribute("data-theme") === "dark" || theme === "dark";
+        document.documentElement.getAttribute("data-theme") === "dark" || themeRef.current === "dark";
       if (isDark) gl.uniform3f(uColor, 0.96, 0.96, 0.98);
       else gl.uniform3f(uColor, 0.08, 0.08, 0.1);
 
@@ -507,7 +509,7 @@ export function ParticleAgent({ className = "", theme = "dark", state = "asleep"
       ro.disconnect();
       io.disconnect();
     };
-  }, [reduced, theme]);
+  }, [reduced]);
 
   return (
     <div ref={slotRef} className={className} style={{ width: "100%", height: "100%", pointerEvents: "none" }}>
