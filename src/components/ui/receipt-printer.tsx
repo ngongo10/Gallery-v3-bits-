@@ -410,11 +410,11 @@ export function ReceiptPrinter({
         style={{
           position: "relative",
           borderRadius: 30,
-          background: "linear-gradient(180deg, #2f6b52, #1d4a38 46%, #143427)",
+          background: "linear-gradient(180deg, #64748b, #475569 46%, #334155)",
           padding: "16px 16px 36px",
-          color: "#eaf5ee",
+          color: "#f1f5f9",
           boxShadow:
-            "inset 0 1.5px 0 rgba(255,255,255,0.38), inset 0 -3px 6px rgba(0,0,0,0.4), 0 30px 44px -24px rgba(12,44,32,0.85)",
+            "inset 0 1.5px 0 rgba(255,255,255,0.42), inset 0 -3px 6px rgba(0,0,0,0.4), 0 30px 44px -24px rgba(15,23,42,0.85)",
         }}
         animate={{ y: phase === "printing" && !reduce ? [0, 0.7, 0, 0.5, 0] : 0 }}
         transition={phase === "printing" ? { duration: 0.22, repeat: Infinity, ease: "linear" } : { duration: 0.1 }}
@@ -432,10 +432,10 @@ export function ReceiptPrinter({
           }}
         >
           <div>
-            <p style={{ margin: 0, fontSize: 12.5, color: "#a9cdb8" }}>Tổng dự kiến</p>
-            <motion.p style={{ margin: 0, fontSize: 22, fontWeight: 600, lineHeight: "32px", letterSpacing: "-0.03em", fontVariantNumeric: "tabular-nums", color: "#d6fbe4" }}>{amountText}</motion.p>
+            <p style={{ margin: 0, fontSize: 12.5, color: "#cbd5e1" }}>Giá trị gói</p>
+            <motion.p style={{ margin: 0, fontSize: 22, fontWeight: 600, lineHeight: "32px", letterSpacing: "-0.03em", fontVariantNumeric: "tabular-nums", color: "#f8fafc" }}>{amountText}</motion.p>
           </div>
-          <p role="status" style={{ margin: 0, display: "flex", alignItems: "center", gap: 8, fontSize: 12.5, color: "#a9cdb8" }}>
+          <p role="status" style={{ margin: 0, display: "flex", alignItems: "center", gap: 8, fontSize: 12.5, color: "#cbd5e1" }}>
             {status}
             <span
               aria-hidden
