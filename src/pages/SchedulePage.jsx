@@ -1123,6 +1123,7 @@ const SchedulePage = ({ onOpenTerms }) => {
                     ]
                       .filter(Boolean)
                       .join('\n')}
+                    showQr={depositPaid}
                     onTear={() => {
                       if (depositPaid) {
                         window.setTimeout(() => setShowBookingForm(false), 650);

@@ -39,6 +39,8 @@ export interface ReceiptPrinterProps {
   formatPrice?: (value: number) => string;
   /** Optional text encoded into a scannable QR code on the receipt */
   qrText?: string;
+  /** Whether to show the QR code on the receipt */
+  showQr?: boolean;
   onPrint?: (total: number) => void;
   onTear?: () => void;
   className?: string;
@@ -200,6 +202,7 @@ export function ReceiptPrinter({
   autoPrint = true,
   formatPrice,
   qrText,
+  showQr = true,
   onPrint,
   onTear,
   className,
@@ -609,7 +612,7 @@ export function ReceiptPrinter({
                 <span>Total</span>
                 <span style={{ fontVariantNumeric: "tabular-nums", letterSpacing: "-0.03em" }}>{money(total)}</span>
               </p>
-              {qrDataUrl ? (
+              {showQr && qrDataUrl ? (
                 <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
                   <img
                     src={qrDataUrl}
@@ -626,13 +629,7 @@ export function ReceiptPrinter({
                     }}
                   />
                 </div>
-              ) : (
-                <svg viewBox="0 0 220 34" preserveAspectRatio="none" style={{ marginTop: 16, height: 34, width: "100%", display: "block" }} aria-hidden>
-                  {Array.from({ length: 55 }, (_, i) => (
-                    <rect key={i} x={i * 4} width={[1.3, 2.6, 1.3, 3.2, 0, 2][(i * 13 + seed + ((i * i) % 7)) % 6]} height={34} fill="#2a2926" />
-                  ))}
-                </svg>
-              )}
+              ) : null}
               <p style={{ margin: "8px 0 0", textAlign: "center" }}>{message}</p>
             </div>
           </div>
