@@ -360,6 +360,14 @@ const SchedulePage = ({ onOpenTerms }) => {
   }, [showCursorDemo, tourStep, sortedSelectedKeys.length]);
 
   useEffect(() => {
+    if (!showCursorDemo || tourStep !== 'pkg') return;
+    const timer = window.setTimeout(() => {
+      setTourStep('submit');
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [showCursorDemo, tourStep]);
+
+  useEffect(() => {
     if (!showCursorDemo) return;
     const selectorMap = {
       date: '.schedule-days .schedule-day:not(.is-past):not(.is-empty)',
