@@ -1,5 +1,5 @@
 // Portfolio data generated from Cloudinary folders
-// Generated: 2026-12-06T20:16:07.880305Z
+// Generated: 2026-12-30T00:34:04.241142Z
 
 const CLOUDINARY_BASE_URL = 'https://res.cloudinary.com/g55oyjhn/image/upload/f_auto,q_auto,c_limit';
 const cloudinaryUrl = (path) => {
@@ -17,47 +17,47 @@ export const categories = [
     "items": [
       {
         "id": "chan-dung-0",
-        "image": cloudinaryUrl("/20210505-DSC00820") ,
+        "image": cloudinaryUrl("/DSC01125") ,
         "caption": "Chân Dung #1",
       },
       {
         "id": "chan-dung-1",
-        "image": cloudinaryUrl("/a") ,
+        "image": cloudinaryUrl("/DSC00821-Enhanced-NR") ,
         "caption": "Chân Dung #2",
       },
       {
         "id": "chan-dung-2",
-        "image": cloudinaryUrl("/b4291fbbdefbf7db30be01084d23c73e") ,
+        "image": cloudinaryUrl("/DSC00886") ,
         "caption": "Chân Dung #3",
       },
       {
         "id": "chan-dung-3",
-        "image": cloudinaryUrl("/d") ,
+        "image": cloudinaryUrl("/Still_2026-09-05_010136_1.6.1") ,
         "caption": "Chân Dung #4",
       },
       {
         "id": "chan-dung-4",
-        "image": cloudinaryUrl("/DSC00821-Enhanced-NR") ,
+        "image": cloudinaryUrl("/Still_2026-09-05_010136_1.4.1") ,
         "caption": "Chân Dung #5",
       },
       {
         "id": "chan-dung-5",
-        "image": cloudinaryUrl("/DSC00886") ,
+        "image": cloudinaryUrl("/d") ,
         "caption": "Chân Dung #6",
       },
       {
         "id": "chan-dung-6",
-        "image": cloudinaryUrl("/DSC01125") ,
+        "image": cloudinaryUrl("/20210505-DSC00820") ,
         "caption": "Chân Dung #7",
       },
       {
         "id": "chan-dung-7",
-        "image": cloudinaryUrl("/Still_2026-09-05_010136_1.4.1") ,
+        "image": cloudinaryUrl("/b4291fbbdefbf7db30be01084d23c73e") ,
         "caption": "Chân Dung #8",
       },
       {
         "id": "chan-dung-8",
-        "image": cloudinaryUrl("/Still_2026-09-05_010136_1.6.1") ,
+        "image": cloudinaryUrl("/a") ,
         "caption": "Chân Dung #9",
       },
     ]
@@ -83,47 +83,47 @@ export const categories = [
     "items": [
       {
         "id": "ky-yeu-0",
-        "image": cloudinaryUrl("/20210525-DSC01694") ,
+        "image": cloudinaryUrl("/DSC05401") ,
         "caption": "Kỷ Yếu #1",
       },
       {
         "id": "ky-yeu-1",
-        "image": cloudinaryUrl("/20210525-DSC01701") ,
+        "image": cloudinaryUrl("/DSC05200") ,
         "caption": "Kỷ Yếu #2",
       },
       {
         "id": "ky-yeu-2",
-        "image": cloudinaryUrl("/20210525-DSC01707") ,
+        "image": cloudinaryUrl("/DSC05089_3") ,
         "caption": "Kỷ Yếu #3",
       },
       {
         "id": "ky-yeu-3",
-        "image": cloudinaryUrl("/20210525-DSC01711") ,
+        "image": cloudinaryUrl("/DSC04853") ,
         "caption": "Kỷ Yếu #4",
       },
       {
         "id": "ky-yeu-4",
-        "image": cloudinaryUrl("/20210525-DSC01713") ,
+        "image": cloudinaryUrl("/DSC05089") ,
         "caption": "Kỷ Yếu #5",
       },
       {
         "id": "ky-yeu-5",
-        "image": cloudinaryUrl("/20210525-DSC01747") ,
+        "image": cloudinaryUrl("/DSC03286") ,
         "caption": "Kỷ Yếu #6",
       },
       {
         "id": "ky-yeu-6",
-        "image": cloudinaryUrl("/20210525-DSC01765") ,
+        "image": cloudinaryUrl("/DSC03322") ,
         "caption": "Kỷ Yếu #7",
       },
       {
         "id": "ky-yeu-7",
-        "image": cloudinaryUrl("/DSC01816") ,
+        "image": cloudinaryUrl("/DSC03310") ,
         "caption": "Kỷ Yếu #8",
       },
       {
         "id": "ky-yeu-8",
-        "image": cloudinaryUrl("/DSC01826") ,
+        "image": cloudinaryUrl("/DSC01851") ,
         "caption": "Kỷ Yếu #9",
       },
       {
@@ -138,62 +138,62 @@ export const categories = [
       },
       {
         "id": "ky-yeu-11",
-        "image": cloudinaryUrl("/DSC01851") ,
+        "image": cloudinaryUrl("/DSC01984") ,
         "caption": "Kỷ Yếu #12",
       },
       {
         "id": "ky-yeu-12",
-        "image": cloudinaryUrl("/DSC01876") ,
+        "image": cloudinaryUrl("/DSC01826") ,
         "caption": "Kỷ Yếu #13",
       },
       {
         "id": "ky-yeu-13",
-        "image": cloudinaryUrl("/DSC01878") ,
+        "image": cloudinaryUrl("/DSC02028") ,
         "caption": "Kỷ Yếu #14",
       },
       {
         "id": "ky-yeu-14",
-        "image": cloudinaryUrl("/DSC01882") ,
+        "image": cloudinaryUrl("/DSC01947") ,
         "caption": "Kỷ Yếu #15",
       },
       {
         "id": "ky-yeu-15",
-        "image": cloudinaryUrl("/DSC01886") ,
+        "image": cloudinaryUrl("/DSC01963") ,
         "caption": "Kỷ Yếu #16",
       },
       {
         "id": "ky-yeu-16",
-        "image": cloudinaryUrl("/DSC01888") ,
+        "image": cloudinaryUrl("/DSC02039") ,
         "caption": "Kỷ Yếu #17",
       },
       {
         "id": "ky-yeu-17",
-        "image": cloudinaryUrl("/DSC01890") ,
+        "image": cloudinaryUrl("/DSC01968") ,
         "caption": "Kỷ Yếu #18",
       },
       {
         "id": "ky-yeu-18",
-        "image": cloudinaryUrl("/DSC01902") ,
+        "image": cloudinaryUrl("/DSC01949") ,
         "caption": "Kỷ Yếu #19",
       },
       {
         "id": "ky-yeu-19",
-        "image": cloudinaryUrl("/DSC01908") ,
+        "image": cloudinaryUrl("/DSC01943") ,
         "caption": "Kỷ Yếu #20",
       },
       {
         "id": "ky-yeu-20",
-        "image": cloudinaryUrl("/DSC01910") ,
+        "image": cloudinaryUrl("/DSC01942") ,
         "caption": "Kỷ Yếu #21",
       },
       {
         "id": "ky-yeu-21",
-        "image": cloudinaryUrl("/DSC01917") ,
+        "image": cloudinaryUrl("/DSC01888") ,
         "caption": "Kỷ Yếu #22",
       },
       {
         "id": "ky-yeu-22",
-        "image": cloudinaryUrl("/DSC01929") ,
+        "image": cloudinaryUrl("/DSC01937") ,
         "caption": "Kỷ Yếu #23",
       },
       {
@@ -203,68 +203,93 @@ export const categories = [
       },
       {
         "id": "ky-yeu-24",
-        "image": cloudinaryUrl("/DSC01937") ,
+        "image": cloudinaryUrl("/DSC01876") ,
         "caption": "Kỷ Yếu #25",
       },
       {
         "id": "ky-yeu-25",
-        "image": cloudinaryUrl("/DSC01942") ,
+        "image": cloudinaryUrl("/DSC01929") ,
         "caption": "Kỷ Yếu #26",
       },
       {
         "id": "ky-yeu-26",
-        "image": cloudinaryUrl("/DSC01943") ,
+        "image": cloudinaryUrl("/DSC01917") ,
         "caption": "Kỷ Yếu #27",
       },
       {
         "id": "ky-yeu-27",
-        "image": cloudinaryUrl("/DSC01947") ,
+        "image": cloudinaryUrl("/DSC01910") ,
         "caption": "Kỷ Yếu #28",
       },
       {
         "id": "ky-yeu-28",
-        "image": cloudinaryUrl("/DSC01949") ,
+        "image": cloudinaryUrl("/DSC01908") ,
         "caption": "Kỷ Yếu #29",
       },
       {
         "id": "ky-yeu-29",
-        "image": cloudinaryUrl("/DSC01963") ,
+        "image": cloudinaryUrl("/DSC01902") ,
         "caption": "Kỷ Yếu #30",
       },
       {
         "id": "ky-yeu-30",
-        "image": cloudinaryUrl("/DSC01968") ,
+        "image": cloudinaryUrl("/DSC01890") ,
         "caption": "Kỷ Yếu #31",
       },
       {
         "id": "ky-yeu-31",
-        "image": cloudinaryUrl("/DSC01984") ,
+        "image": cloudinaryUrl("/DSC01882") ,
         "caption": "Kỷ Yếu #32",
       },
       {
         "id": "ky-yeu-32",
-        "image": cloudinaryUrl("/DSC02028") ,
+        "image": cloudinaryUrl("/DSC01886") ,
         "caption": "Kỷ Yếu #33",
       },
       {
         "id": "ky-yeu-33",
-        "image": cloudinaryUrl("/DSC02039") ,
+        "image": cloudinaryUrl("/DSC01878") ,
         "caption": "Kỷ Yếu #34",
       },
       {
         "id": "ky-yeu-34",
-        "image": cloudinaryUrl("/DSC03286") ,
+        "image": cloudinaryUrl("/DSC01816") ,
         "caption": "Kỷ Yếu #35",
       },
       {
         "id": "ky-yeu-35",
-        "image": cloudinaryUrl("/DSC03310") ,
+        "image": cloudinaryUrl("/20210525-DSC01711") ,
         "caption": "Kỷ Yếu #36",
       },
       {
         "id": "ky-yeu-36",
-        "image": cloudinaryUrl("/DSC03322") ,
+        "image": cloudinaryUrl("/20210525-DSC01707") ,
         "caption": "Kỷ Yếu #37",
+      },
+      {
+        "id": "ky-yeu-37",
+        "image": cloudinaryUrl("/20210525-DSC01701") ,
+        "caption": "Kỷ Yếu #38",
+      },
+      {
+        "id": "ky-yeu-38",
+        "image": cloudinaryUrl("/20210525-DSC01765") ,
+        "caption": "Kỷ Yếu #39",
+      },
+      {
+        "id": "ky-yeu-39",
+        "image": cloudinaryUrl("/20210525-DSC01694") ,
+        "caption": "Kỷ Yếu #40",
+      },
+      {
+        "id": "ky-yeu-40",
+        "image": cloudinaryUrl("/20210525-DSC01747") ,
+        "caption": "Kỷ Yếu #41",
+      },
+      {
+        "id": "ky-yeu-41",
+        "image": cloudinaryUrl("/20210525-DSC01713") ,
+        "caption": "Kỷ Yếu #42",
       },
     ]
   },
@@ -282,17 +307,17 @@ export const categories = [
       },
       {
         "id": "run-away-1",
-        "image": cloudinaryUrl("/IMG20240627095847") ,
+        "image": cloudinaryUrl("/IMG20240628084759") ,
         "caption": "Run away #2",
       },
       {
         "id": "run-away-2",
-        "image": cloudinaryUrl("/IMG20240627153005") ,
+        "image": cloudinaryUrl("/IMG20240627095847") ,
         "caption": "Run away #3",
       },
       {
         "id": "run-away-3",
-        "image": cloudinaryUrl("/IMG20240628084759") ,
+        "image": cloudinaryUrl("/IMG20240627153005") ,
         "caption": "Run away #4",
       },
       {
@@ -311,187 +336,187 @@ export const categories = [
     "items": [
       {
         "id": "tiec-bai-bien-cos-0",
-        "image": cloudinaryUrl("/20210504-DSC00542") ,
+        "image": cloudinaryUrl("/20210505-DSC00886") ,
         "caption": "Tiệc Bãi Biển (cos) #1",
       },
       {
         "id": "tiec-bai-bien-cos-1",
-        "image": cloudinaryUrl("/20210504-DSC00553") ,
+        "image": cloudinaryUrl("/20210505-DSC00883") ,
         "caption": "Tiệc Bãi Biển (cos) #2",
       },
       {
         "id": "tiec-bai-bien-cos-2",
-        "image": cloudinaryUrl("/20210504-DSC00569") ,
+        "image": cloudinaryUrl("/20210505-DSC00838") ,
         "caption": "Tiệc Bãi Biển (cos) #3",
       },
       {
         "id": "tiec-bai-bien-cos-3",
-        "image": cloudinaryUrl("/20210505-DSC00671") ,
+        "image": cloudinaryUrl("/20210505-DSC00711") ,
         "caption": "Tiệc Bãi Biển (cos) #4",
       },
       {
         "id": "tiec-bai-bien-cos-4",
-        "image": cloudinaryUrl("/20210505-DSC00676") ,
+        "image": cloudinaryUrl("/20210505-DSC00876") ,
         "caption": "Tiệc Bãi Biển (cos) #5",
       },
       {
         "id": "tiec-bai-bien-cos-5",
-        "image": cloudinaryUrl("/20210505-DSC00681") ,
+        "image": cloudinaryUrl("/20210505-DSC00843") ,
         "caption": "Tiệc Bãi Biển (cos) #6",
       },
       {
         "id": "tiec-bai-bien-cos-6",
-        "image": cloudinaryUrl("/20210505-DSC00693") ,
+        "image": cloudinaryUrl("/20210505-DSC00794") ,
         "caption": "Tiệc Bãi Biển (cos) #7",
       },
       {
         "id": "tiec-bai-bien-cos-7",
-        "image": cloudinaryUrl("/20210505-DSC00694") ,
+        "image": cloudinaryUrl("/20210505-DSC00864") ,
         "caption": "Tiệc Bãi Biển (cos) #8",
       },
       {
         "id": "tiec-bai-bien-cos-8",
-        "image": cloudinaryUrl("/20210505-DSC00709") ,
+        "image": cloudinaryUrl("/20210505-DSC00841") ,
         "caption": "Tiệc Bãi Biển (cos) #9",
       },
       {
         "id": "tiec-bai-bien-cos-9",
-        "image": cloudinaryUrl("/20210505-DSC00711") ,
+        "image": cloudinaryUrl("/20210505-DSC00957") ,
         "caption": "Tiệc Bãi Biển (cos) #10",
       },
       {
         "id": "tiec-bai-bien-cos-10",
-        "image": cloudinaryUrl("/20210505-DSC00713") ,
+        "image": cloudinaryUrl("/20210505-DSC00790") ,
         "caption": "Tiệc Bãi Biển (cos) #11",
       },
       {
         "id": "tiec-bai-bien-cos-11",
-        "image": cloudinaryUrl("/20210505-DSC00719") ,
+        "image": cloudinaryUrl("/20210505-DSC00693") ,
         "caption": "Tiệc Bãi Biển (cos) #12",
       },
       {
         "id": "tiec-bai-bien-cos-12",
-        "image": cloudinaryUrl("/20210505-DSC00731") ,
+        "image": cloudinaryUrl("/20210505-DSC00785") ,
         "caption": "Tiệc Bãi Biển (cos) #13",
       },
       {
         "id": "tiec-bai-bien-cos-13",
-        "image": cloudinaryUrl("/20210505-DSC00739") ,
+        "image": cloudinaryUrl("/20210505-DSC00767") ,
         "caption": "Tiệc Bãi Biển (cos) #14",
       },
       {
         "id": "tiec-bai-bien-cos-14",
-        "image": cloudinaryUrl("/20210505-DSC00767") ,
+        "image": cloudinaryUrl("/20210505-DSC00709") ,
         "caption": "Tiệc Bãi Biển (cos) #15",
       },
       {
         "id": "tiec-bai-bien-cos-15",
-        "image": cloudinaryUrl("/20210505-DSC00769") ,
+        "image": cloudinaryUrl("/20210505-DSC00694") ,
         "caption": "Tiệc Bãi Biển (cos) #16",
       },
       {
         "id": "tiec-bai-bien-cos-16",
-        "image": cloudinaryUrl("/20210505-DSC00772") ,
+        "image": cloudinaryUrl("/20210505-DSC00959") ,
         "caption": "Tiệc Bãi Biển (cos) #17",
       },
       {
         "id": "tiec-bai-bien-cos-17",
-        "image": cloudinaryUrl("/20210505-DSC00785") ,
+        "image": cloudinaryUrl("/20210505-DSC00958") ,
         "caption": "Tiệc Bãi Biển (cos) #18",
       },
       {
         "id": "tiec-bai-bien-cos-18",
-        "image": cloudinaryUrl("/20210505-DSC00790") ,
+        "image": cloudinaryUrl("/20210505-DSC00870") ,
         "caption": "Tiệc Bãi Biển (cos) #19",
       },
       {
         "id": "tiec-bai-bien-cos-19",
-        "image": cloudinaryUrl("/20210505-DSC00794") ,
+        "image": cloudinaryUrl("/20210505-DSC00719") ,
         "caption": "Tiệc Bãi Biển (cos) #20",
       },
       {
         "id": "tiec-bai-bien-cos-20",
-        "image": cloudinaryUrl("/20210505-DSC00806") ,
+        "image": cloudinaryUrl("/20210505-DSC00953") ,
         "caption": "Tiệc Bãi Biển (cos) #21",
       },
       {
         "id": "tiec-bai-bien-cos-21",
-        "image": cloudinaryUrl("/20210505-DSC00838") ,
+        "image": cloudinaryUrl("/20210505-DSC00731") ,
         "caption": "Tiệc Bãi Biển (cos) #22",
       },
       {
         "id": "tiec-bai-bien-cos-22",
-        "image": cloudinaryUrl("/20210505-DSC00841") ,
+        "image": cloudinaryUrl("/20210505-DSC00850") ,
         "caption": "Tiệc Bãi Biển (cos) #23",
       },
       {
         "id": "tiec-bai-bien-cos-23",
-        "image": cloudinaryUrl("/20210505-DSC00843") ,
+        "image": cloudinaryUrl("/20210505-DSC00769") ,
         "caption": "Tiệc Bãi Biển (cos) #24",
       },
       {
         "id": "tiec-bai-bien-cos-24",
-        "image": cloudinaryUrl("/20210505-DSC00849") ,
+        "image": cloudinaryUrl("/20210505-DSC00938") ,
         "caption": "Tiệc Bãi Biển (cos) #25",
       },
       {
         "id": "tiec-bai-bien-cos-25",
-        "image": cloudinaryUrl("/20210505-DSC00850") ,
+        "image": cloudinaryUrl("/20210505-DSC00681") ,
         "caption": "Tiệc Bãi Biển (cos) #26",
       },
       {
         "id": "tiec-bai-bien-cos-26",
-        "image": cloudinaryUrl("/20210505-DSC00864") ,
+        "image": cloudinaryUrl("/20210505-DSC00713") ,
         "caption": "Tiệc Bãi Biển (cos) #27",
       },
       {
         "id": "tiec-bai-bien-cos-27",
-        "image": cloudinaryUrl("/20210505-DSC00870") ,
+        "image": cloudinaryUrl("/20210505-DSC00849") ,
         "caption": "Tiệc Bãi Biển (cos) #28",
       },
       {
         "id": "tiec-bai-bien-cos-28",
-        "image": cloudinaryUrl("/20210505-DSC00876") ,
+        "image": cloudinaryUrl("/20210505-DSC00806") ,
         "caption": "Tiệc Bãi Biển (cos) #29",
       },
       {
         "id": "tiec-bai-bien-cos-29",
-        "image": cloudinaryUrl("/20210505-DSC00883") ,
+        "image": cloudinaryUrl("/20210505-DSC00676") ,
         "caption": "Tiệc Bãi Biển (cos) #30",
       },
       {
         "id": "tiec-bai-bien-cos-30",
-        "image": cloudinaryUrl("/20210505-DSC00886") ,
+        "image": cloudinaryUrl("/20210504-DSC00569") ,
         "caption": "Tiệc Bãi Biển (cos) #31",
       },
       {
         "id": "tiec-bai-bien-cos-31",
-        "image": cloudinaryUrl("/20210505-DSC00938") ,
+        "image": cloudinaryUrl("/20210505-DSC00739") ,
         "caption": "Tiệc Bãi Biển (cos) #32",
       },
       {
         "id": "tiec-bai-bien-cos-32",
-        "image": cloudinaryUrl("/20210505-DSC00939") ,
+        "image": cloudinaryUrl("/20210504-DSC00542") ,
         "caption": "Tiệc Bãi Biển (cos) #33",
       },
       {
         "id": "tiec-bai-bien-cos-33",
-        "image": cloudinaryUrl("/20210505-DSC00953") ,
+        "image": cloudinaryUrl("/20210505-DSC00939") ,
         "caption": "Tiệc Bãi Biển (cos) #34",
       },
       {
         "id": "tiec-bai-bien-cos-34",
-        "image": cloudinaryUrl("/20210505-DSC00957") ,
+        "image": cloudinaryUrl("/20210505-DSC00772") ,
         "caption": "Tiệc Bãi Biển (cos) #35",
       },
       {
         "id": "tiec-bai-bien-cos-35",
-        "image": cloudinaryUrl("/20210505-DSC00958") ,
+        "image": cloudinaryUrl("/20210505-DSC00671") ,
         "caption": "Tiệc Bãi Biển (cos) #36",
       },
       {
         "id": "tiec-bai-bien-cos-36",
-        "image": cloudinaryUrl("/20210505-DSC00959") ,
+        "image": cloudinaryUrl("/20210504-DSC00553") ,
         "caption": "Tiệc Bãi Biển (cos) #37",
       },
     ]
@@ -504,72 +529,72 @@ export const categories = [
     "items": [
       {
         "id": "tomoyo-cos-0",
-        "image": cloudinaryUrl("/DSC01244") ,
+        "image": cloudinaryUrl("/DSC01295") ,
         "caption": "Tomoyo (cos) #1",
       },
       {
         "id": "tomoyo-cos-1",
-        "image": cloudinaryUrl("/DSC01254") ,
+        "image": cloudinaryUrl("/DSC01289") ,
         "caption": "Tomoyo (cos) #2",
       },
       {
         "id": "tomoyo-cos-2",
-        "image": cloudinaryUrl("/DSC01259") ,
+        "image": cloudinaryUrl("/DSC01472") ,
         "caption": "Tomoyo (cos) #3",
       },
       {
         "id": "tomoyo-cos-3",
-        "image": cloudinaryUrl("/DSC01260") ,
+        "image": cloudinaryUrl("/DSC01480") ,
         "caption": "Tomoyo (cos) #4",
       },
       {
         "id": "tomoyo-cos-4",
-        "image": cloudinaryUrl("/DSC01262") ,
+        "image": cloudinaryUrl("/DSC01604") ,
         "caption": "Tomoyo (cos) #5",
       },
       {
         "id": "tomoyo-cos-5",
-        "image": cloudinaryUrl("/DSC01289") ,
+        "image": cloudinaryUrl("/DSC01423") ,
         "caption": "Tomoyo (cos) #6",
       },
       {
         "id": "tomoyo-cos-6",
-        "image": cloudinaryUrl("/DSC01295") ,
+        "image": cloudinaryUrl("/DSC01307") ,
         "caption": "Tomoyo (cos) #7",
       },
       {
         "id": "tomoyo-cos-7",
-        "image": cloudinaryUrl("/DSC01303-Enhanced-NR") ,
+        "image": cloudinaryUrl("/DSC01262") ,
         "caption": "Tomoyo (cos) #8",
       },
       {
         "id": "tomoyo-cos-8",
-        "image": cloudinaryUrl("/DSC01307") ,
+        "image": cloudinaryUrl("/DSC01370") ,
         "caption": "Tomoyo (cos) #9",
       },
       {
         "id": "tomoyo-cos-9",
-        "image": cloudinaryUrl("/DSC01370") ,
+        "image": cloudinaryUrl("/DSC01303-Enhanced-NR") ,
         "caption": "Tomoyo (cos) #10",
       },
       {
         "id": "tomoyo-cos-10",
-        "image": cloudinaryUrl("/DSC01423") ,
+        "image": cloudinaryUrl("/DSC01254") ,
         "caption": "Tomoyo (cos) #11",
       },
       {
         "id": "tomoyo-cos-11",
-        "image": cloudinaryUrl("/DSC01472") ,
+        "image": cloudinaryUrl("/DSC01260") ,
         "caption": "Tomoyo (cos) #12",
       },
       {
         "id": "tomoyo-cos-12",
-        "image": cloudinaryUrl("/DSC01480") ,
+        "image": cloudinaryUrl("/DSC01259") ,
         "caption": "Tomoyo (cos) #13",
       },
       {
         "id": "tomoyo-cos-13",
-        "image": cloudinaryUrl("/DSC01604") ,
+        "image": cloudinaryUrl("/DSC01244") ,
         "caption": "Tomoyo (cos) #14",
       },
     ]
@@ -582,92 +607,92 @@ export const categories = [
     "items": [
       {
         "id": "vincom-mall-cos-0",
-        "image": cloudinaryUrl("/DSC00215") ,
+        "image": cloudinaryUrl("/DSC00656") ,
         "caption": "Vincom Mall (cos) #1",
       },
       {
         "id": "vincom-mall-cos-1",
-        "image": cloudinaryUrl("/DSC00226") ,
+        "image": cloudinaryUrl("/DSC00697") ,
         "caption": "Vincom Mall (cos) #2",
       },
       {
         "id": "vincom-mall-cos-2",
-        "image": cloudinaryUrl("/DSC00233") ,
+        "image": cloudinaryUrl("/DSC00758") ,
         "caption": "Vincom Mall (cos) #3",
       },
       {
         "id": "vincom-mall-cos-3",
-        "image": cloudinaryUrl("/DSC00245") ,
+        "image": cloudinaryUrl("/DSC00668") ,
         "caption": "Vincom Mall (cos) #4",
       },
       {
         "id": "vincom-mall-cos-4",
-        "image": cloudinaryUrl("/DSC00323") ,
+        "image": cloudinaryUrl("/DSC00657") ,
         "caption": "Vincom Mall (cos) #5",
       },
       {
         "id": "vincom-mall-cos-5",
-        "image": cloudinaryUrl("/DSC00389") ,
+        "image": cloudinaryUrl("/DSC00660") ,
         "caption": "Vincom Mall (cos) #6",
       },
       {
         "id": "vincom-mall-cos-6",
-        "image": cloudinaryUrl("/DSC00396") ,
+        "image": cloudinaryUrl("/DSC00708") ,
         "caption": "Vincom Mall (cos) #7",
       },
       {
         "id": "vincom-mall-cos-7",
-        "image": cloudinaryUrl("/DSC00509") ,
+        "image": cloudinaryUrl("/DSC00686") ,
         "caption": "Vincom Mall (cos) #8",
       },
       {
         "id": "vincom-mall-cos-8",
-        "image": cloudinaryUrl("/DSC00656") ,
+        "image": cloudinaryUrl("/DSC00673") ,
         "caption": "Vincom Mall (cos) #9",
       },
       {
         "id": "vincom-mall-cos-9",
-        "image": cloudinaryUrl("/DSC00657") ,
+        "image": cloudinaryUrl("/DSC00691-Enhanced-NR") ,
         "caption": "Vincom Mall (cos) #10",
       },
       {
         "id": "vincom-mall-cos-10",
-        "image": cloudinaryUrl("/DSC00660") ,
+        "image": cloudinaryUrl("/DSC00509") ,
         "caption": "Vincom Mall (cos) #11",
       },
       {
         "id": "vincom-mall-cos-11",
-        "image": cloudinaryUrl("/DSC00668") ,
+        "image": cloudinaryUrl("/DSC00323") ,
         "caption": "Vincom Mall (cos) #12",
       },
       {
         "id": "vincom-mall-cos-12",
-        "image": cloudinaryUrl("/DSC00673") ,
+        "image": cloudinaryUrl("/DSC00389") ,
         "caption": "Vincom Mall (cos) #13",
       },
       {
         "id": "vincom-mall-cos-13",
-        "image": cloudinaryUrl("/DSC00686") ,
+        "image": cloudinaryUrl("/DSC00396") ,
         "caption": "Vincom Mall (cos) #14",
       },
       {
         "id": "vincom-mall-cos-14",
-        "image": cloudinaryUrl("/DSC00691-Enhanced-NR") ,
+        "image": cloudinaryUrl("/DSC00245") ,
         "caption": "Vincom Mall (cos) #15",
       },
       {
         "id": "vincom-mall-cos-15",
-        "image": cloudinaryUrl("/DSC00697") ,
+        "image": cloudinaryUrl("/DSC00233") ,
         "caption": "Vincom Mall (cos) #16",
       },
       {
         "id": "vincom-mall-cos-16",
-        "image": cloudinaryUrl("/DSC00708") ,
+        "image": cloudinaryUrl("/DSC00226") ,
         "caption": "Vincom Mall (cos) #17",
       },
       {
         "id": "vincom-mall-cos-17",
-        "image": cloudinaryUrl("/DSC00758") ,
+        "image": cloudinaryUrl("/DSC00215") ,
         "caption": "Vincom Mall (cos) #18",
       },
     ]
@@ -677,7 +702,7 @@ export const categories = [
 export const allItems = [
   {
     "id": "chan-dung-0",
-    "image": cloudinaryUrl("/20210505-DSC00820") ,
+    "image": cloudinaryUrl("/DSC01125") ,
     "title": "Chân Dung #1",
     "category": "chan-dung",
     "categoryLabel": "Chân Dung",
@@ -685,7 +710,7 @@ export const allItems = [
   },
   {
     "id": "chan-dung-1",
-    "image": cloudinaryUrl("/a") ,
+    "image": cloudinaryUrl("/DSC00821-Enhanced-NR") ,
     "title": "Chân Dung #2",
     "category": "chan-dung",
     "categoryLabel": "Chân Dung",
@@ -693,7 +718,7 @@ export const allItems = [
   },
   {
     "id": "chan-dung-2",
-    "image": cloudinaryUrl("/b4291fbbdefbf7db30be01084d23c73e") ,
+    "image": cloudinaryUrl("/DSC00886") ,
     "title": "Chân Dung #3",
     "category": "chan-dung",
     "categoryLabel": "Chân Dung",
@@ -701,7 +726,7 @@ export const allItems = [
   },
   {
     "id": "chan-dung-3",
-    "image": cloudinaryUrl("/d") ,
+    "image": cloudinaryUrl("/Still_2026-09-05_010136_1.6.1") ,
     "title": "Chân Dung #4",
     "category": "chan-dung",
     "categoryLabel": "Chân Dung",
@@ -709,7 +734,7 @@ export const allItems = [
   },
   {
     "id": "chan-dung-4",
-    "image": cloudinaryUrl("/DSC00821-Enhanced-NR") ,
+    "image": cloudinaryUrl("/Still_2026-09-05_010136_1.4.1") ,
     "title": "Chân Dung #5",
     "category": "chan-dung",
     "categoryLabel": "Chân Dung",
@@ -717,7 +742,7 @@ export const allItems = [
   },
   {
     "id": "chan-dung-5",
-    "image": cloudinaryUrl("/DSC00886") ,
+    "image": cloudinaryUrl("/d") ,
     "title": "Chân Dung #6",
     "category": "chan-dung",
     "categoryLabel": "Chân Dung",
@@ -725,7 +750,7 @@ export const allItems = [
   },
   {
     "id": "chan-dung-6",
-    "image": cloudinaryUrl("/DSC01125") ,
+    "image": cloudinaryUrl("/20210505-DSC00820") ,
     "title": "Chân Dung #7",
     "category": "chan-dung",
     "categoryLabel": "Chân Dung",
@@ -733,7 +758,7 @@ export const allItems = [
   },
   {
     "id": "chan-dung-7",
-    "image": cloudinaryUrl("/Still_2026-09-05_010136_1.4.1") ,
+    "image": cloudinaryUrl("/b4291fbbdefbf7db30be01084d23c73e") ,
     "title": "Chân Dung #8",
     "category": "chan-dung",
     "categoryLabel": "Chân Dung",
@@ -741,7 +766,7 @@ export const allItems = [
   },
   {
     "id": "chan-dung-8",
-    "image": cloudinaryUrl("/Still_2026-09-05_010136_1.6.1") ,
+    "image": cloudinaryUrl("/a") ,
     "title": "Chân Dung #9",
     "category": "chan-dung",
     "categoryLabel": "Chân Dung",
@@ -757,7 +782,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-0",
-    "image": cloudinaryUrl("/20210525-DSC01694") ,
+    "image": cloudinaryUrl("/DSC05401") ,
     "title": "Kỷ Yếu #1",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -765,7 +790,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-1",
-    "image": cloudinaryUrl("/20210525-DSC01701") ,
+    "image": cloudinaryUrl("/DSC05200") ,
     "title": "Kỷ Yếu #2",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -773,7 +798,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-2",
-    "image": cloudinaryUrl("/20210525-DSC01707") ,
+    "image": cloudinaryUrl("/DSC05089_3") ,
     "title": "Kỷ Yếu #3",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -781,7 +806,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-3",
-    "image": cloudinaryUrl("/20210525-DSC01711") ,
+    "image": cloudinaryUrl("/DSC04853") ,
     "title": "Kỷ Yếu #4",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -789,7 +814,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-4",
-    "image": cloudinaryUrl("/20210525-DSC01713") ,
+    "image": cloudinaryUrl("/DSC05089") ,
     "title": "Kỷ Yếu #5",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -797,7 +822,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-5",
-    "image": cloudinaryUrl("/20210525-DSC01747") ,
+    "image": cloudinaryUrl("/DSC03286") ,
     "title": "Kỷ Yếu #6",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -805,7 +830,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-6",
-    "image": cloudinaryUrl("/20210525-DSC01765") ,
+    "image": cloudinaryUrl("/DSC03322") ,
     "title": "Kỷ Yếu #7",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -813,7 +838,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-7",
-    "image": cloudinaryUrl("/DSC01816") ,
+    "image": cloudinaryUrl("/DSC03310") ,
     "title": "Kỷ Yếu #8",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -821,7 +846,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-8",
-    "image": cloudinaryUrl("/DSC01826") ,
+    "image": cloudinaryUrl("/DSC01851") ,
     "title": "Kỷ Yếu #9",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -845,7 +870,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-11",
-    "image": cloudinaryUrl("/DSC01851") ,
+    "image": cloudinaryUrl("/DSC01984") ,
     "title": "Kỷ Yếu #12",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -853,7 +878,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-12",
-    "image": cloudinaryUrl("/DSC01876") ,
+    "image": cloudinaryUrl("/DSC01826") ,
     "title": "Kỷ Yếu #13",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -861,7 +886,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-13",
-    "image": cloudinaryUrl("/DSC01878") ,
+    "image": cloudinaryUrl("/DSC02028") ,
     "title": "Kỷ Yếu #14",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -869,7 +894,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-14",
-    "image": cloudinaryUrl("/DSC01882") ,
+    "image": cloudinaryUrl("/DSC01947") ,
     "title": "Kỷ Yếu #15",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -877,7 +902,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-15",
-    "image": cloudinaryUrl("/DSC01886") ,
+    "image": cloudinaryUrl("/DSC01963") ,
     "title": "Kỷ Yếu #16",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -885,7 +910,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-16",
-    "image": cloudinaryUrl("/DSC01888") ,
+    "image": cloudinaryUrl("/DSC02039") ,
     "title": "Kỷ Yếu #17",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -893,7 +918,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-17",
-    "image": cloudinaryUrl("/DSC01890") ,
+    "image": cloudinaryUrl("/DSC01968") ,
     "title": "Kỷ Yếu #18",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -901,7 +926,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-18",
-    "image": cloudinaryUrl("/DSC01902") ,
+    "image": cloudinaryUrl("/DSC01949") ,
     "title": "Kỷ Yếu #19",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -909,7 +934,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-19",
-    "image": cloudinaryUrl("/DSC01908") ,
+    "image": cloudinaryUrl("/DSC01943") ,
     "title": "Kỷ Yếu #20",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -917,7 +942,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-20",
-    "image": cloudinaryUrl("/DSC01910") ,
+    "image": cloudinaryUrl("/DSC01942") ,
     "title": "Kỷ Yếu #21",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -925,7 +950,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-21",
-    "image": cloudinaryUrl("/DSC01917") ,
+    "image": cloudinaryUrl("/DSC01888") ,
     "title": "Kỷ Yếu #22",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -933,7 +958,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-22",
-    "image": cloudinaryUrl("/DSC01929") ,
+    "image": cloudinaryUrl("/DSC01937") ,
     "title": "Kỷ Yếu #23",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -949,7 +974,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-24",
-    "image": cloudinaryUrl("/DSC01937") ,
+    "image": cloudinaryUrl("/DSC01876") ,
     "title": "Kỷ Yếu #25",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -957,7 +982,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-25",
-    "image": cloudinaryUrl("/DSC01942") ,
+    "image": cloudinaryUrl("/DSC01929") ,
     "title": "Kỷ Yếu #26",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -965,7 +990,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-26",
-    "image": cloudinaryUrl("/DSC01943") ,
+    "image": cloudinaryUrl("/DSC01917") ,
     "title": "Kỷ Yếu #27",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -973,7 +998,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-27",
-    "image": cloudinaryUrl("/DSC01947") ,
+    "image": cloudinaryUrl("/DSC01910") ,
     "title": "Kỷ Yếu #28",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -981,7 +1006,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-28",
-    "image": cloudinaryUrl("/DSC01949") ,
+    "image": cloudinaryUrl("/DSC01908") ,
     "title": "Kỷ Yếu #29",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -989,7 +1014,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-29",
-    "image": cloudinaryUrl("/DSC01963") ,
+    "image": cloudinaryUrl("/DSC01902") ,
     "title": "Kỷ Yếu #30",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -997,7 +1022,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-30",
-    "image": cloudinaryUrl("/DSC01968") ,
+    "image": cloudinaryUrl("/DSC01890") ,
     "title": "Kỷ Yếu #31",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -1005,7 +1030,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-31",
-    "image": cloudinaryUrl("/DSC01984") ,
+    "image": cloudinaryUrl("/DSC01882") ,
     "title": "Kỷ Yếu #32",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -1013,7 +1038,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-32",
-    "image": cloudinaryUrl("/DSC02028") ,
+    "image": cloudinaryUrl("/DSC01886") ,
     "title": "Kỷ Yếu #33",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -1021,7 +1046,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-33",
-    "image": cloudinaryUrl("/DSC02039") ,
+    "image": cloudinaryUrl("/DSC01878") ,
     "title": "Kỷ Yếu #34",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -1029,7 +1054,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-34",
-    "image": cloudinaryUrl("/DSC03286") ,
+    "image": cloudinaryUrl("/DSC01816") ,
     "title": "Kỷ Yếu #35",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -1037,7 +1062,7 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-35",
-    "image": cloudinaryUrl("/DSC03310") ,
+    "image": cloudinaryUrl("/20210525-DSC01711") ,
     "title": "Kỷ Yếu #36",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
@@ -1045,8 +1070,48 @@ export const allItems = [
   },
   {
     "id": "ky-yeu-36",
-    "image": cloudinaryUrl("/DSC03322") ,
+    "image": cloudinaryUrl("/20210525-DSC01707") ,
     "title": "Kỷ Yếu #37",
+    "category": "ky-yeu",
+    "categoryLabel": "Kỷ Yếu",
+    "mode": "art",
+  },
+  {
+    "id": "ky-yeu-37",
+    "image": cloudinaryUrl("/20210525-DSC01701") ,
+    "title": "Kỷ Yếu #38",
+    "category": "ky-yeu",
+    "categoryLabel": "Kỷ Yếu",
+    "mode": "art",
+  },
+  {
+    "id": "ky-yeu-38",
+    "image": cloudinaryUrl("/20210525-DSC01765") ,
+    "title": "Kỷ Yếu #39",
+    "category": "ky-yeu",
+    "categoryLabel": "Kỷ Yếu",
+    "mode": "art",
+  },
+  {
+    "id": "ky-yeu-39",
+    "image": cloudinaryUrl("/20210525-DSC01694") ,
+    "title": "Kỷ Yếu #40",
+    "category": "ky-yeu",
+    "categoryLabel": "Kỷ Yếu",
+    "mode": "art",
+  },
+  {
+    "id": "ky-yeu-40",
+    "image": cloudinaryUrl("/20210525-DSC01747") ,
+    "title": "Kỷ Yếu #41",
+    "category": "ky-yeu",
+    "categoryLabel": "Kỷ Yếu",
+    "mode": "art",
+  },
+  {
+    "id": "ky-yeu-41",
+    "image": cloudinaryUrl("/20210525-DSC01713") ,
+    "title": "Kỷ Yếu #42",
     "category": "ky-yeu",
     "categoryLabel": "Kỷ Yếu",
     "mode": "art",
@@ -1061,7 +1126,7 @@ export const allItems = [
   },
   {
     "id": "run-away-1",
-    "image": cloudinaryUrl("/IMG20240627095847") ,
+    "image": cloudinaryUrl("/IMG20240628084759") ,
     "title": "Run away #2",
     "category": "run-away",
     "categoryLabel": "Run away",
@@ -1069,7 +1134,7 @@ export const allItems = [
   },
   {
     "id": "run-away-2",
-    "image": cloudinaryUrl("/IMG20240627153005") ,
+    "image": cloudinaryUrl("/IMG20240627095847") ,
     "title": "Run away #3",
     "category": "run-away",
     "categoryLabel": "Run away",
@@ -1077,7 +1142,7 @@ export const allItems = [
   },
   {
     "id": "run-away-3",
-    "image": cloudinaryUrl("/IMG20240628084759") ,
+    "image": cloudinaryUrl("/IMG20240627153005") ,
     "title": "Run away #4",
     "category": "run-away",
     "categoryLabel": "Run away",
@@ -1093,7 +1158,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-0",
-    "image": cloudinaryUrl("/20210504-DSC00542") ,
+    "image": cloudinaryUrl("/20210505-DSC00886") ,
     "title": "Tiệc Bãi Biển (cos) #1",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1101,7 +1166,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-1",
-    "image": cloudinaryUrl("/20210504-DSC00553") ,
+    "image": cloudinaryUrl("/20210505-DSC00883") ,
     "title": "Tiệc Bãi Biển (cos) #2",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1109,7 +1174,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-2",
-    "image": cloudinaryUrl("/20210504-DSC00569") ,
+    "image": cloudinaryUrl("/20210505-DSC00838") ,
     "title": "Tiệc Bãi Biển (cos) #3",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1117,7 +1182,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-3",
-    "image": cloudinaryUrl("/20210505-DSC00671") ,
+    "image": cloudinaryUrl("/20210505-DSC00711") ,
     "title": "Tiệc Bãi Biển (cos) #4",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1125,7 +1190,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-4",
-    "image": cloudinaryUrl("/20210505-DSC00676") ,
+    "image": cloudinaryUrl("/20210505-DSC00876") ,
     "title": "Tiệc Bãi Biển (cos) #5",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1133,7 +1198,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-5",
-    "image": cloudinaryUrl("/20210505-DSC00681") ,
+    "image": cloudinaryUrl("/20210505-DSC00843") ,
     "title": "Tiệc Bãi Biển (cos) #6",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1141,7 +1206,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-6",
-    "image": cloudinaryUrl("/20210505-DSC00693") ,
+    "image": cloudinaryUrl("/20210505-DSC00794") ,
     "title": "Tiệc Bãi Biển (cos) #7",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1149,7 +1214,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-7",
-    "image": cloudinaryUrl("/20210505-DSC00694") ,
+    "image": cloudinaryUrl("/20210505-DSC00864") ,
     "title": "Tiệc Bãi Biển (cos) #8",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1157,7 +1222,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-8",
-    "image": cloudinaryUrl("/20210505-DSC00709") ,
+    "image": cloudinaryUrl("/20210505-DSC00841") ,
     "title": "Tiệc Bãi Biển (cos) #9",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1165,7 +1230,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-9",
-    "image": cloudinaryUrl("/20210505-DSC00711") ,
+    "image": cloudinaryUrl("/20210505-DSC00957") ,
     "title": "Tiệc Bãi Biển (cos) #10",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1173,7 +1238,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-10",
-    "image": cloudinaryUrl("/20210505-DSC00713") ,
+    "image": cloudinaryUrl("/20210505-DSC00790") ,
     "title": "Tiệc Bãi Biển (cos) #11",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1181,7 +1246,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-11",
-    "image": cloudinaryUrl("/20210505-DSC00719") ,
+    "image": cloudinaryUrl("/20210505-DSC00693") ,
     "title": "Tiệc Bãi Biển (cos) #12",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1189,7 +1254,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-12",
-    "image": cloudinaryUrl("/20210505-DSC00731") ,
+    "image": cloudinaryUrl("/20210505-DSC00785") ,
     "title": "Tiệc Bãi Biển (cos) #13",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1197,7 +1262,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-13",
-    "image": cloudinaryUrl("/20210505-DSC00739") ,
+    "image": cloudinaryUrl("/20210505-DSC00767") ,
     "title": "Tiệc Bãi Biển (cos) #14",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1205,7 +1270,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-14",
-    "image": cloudinaryUrl("/20210505-DSC00767") ,
+    "image": cloudinaryUrl("/20210505-DSC00709") ,
     "title": "Tiệc Bãi Biển (cos) #15",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1213,7 +1278,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-15",
-    "image": cloudinaryUrl("/20210505-DSC00769") ,
+    "image": cloudinaryUrl("/20210505-DSC00694") ,
     "title": "Tiệc Bãi Biển (cos) #16",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1221,7 +1286,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-16",
-    "image": cloudinaryUrl("/20210505-DSC00772") ,
+    "image": cloudinaryUrl("/20210505-DSC00959") ,
     "title": "Tiệc Bãi Biển (cos) #17",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1229,7 +1294,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-17",
-    "image": cloudinaryUrl("/20210505-DSC00785") ,
+    "image": cloudinaryUrl("/20210505-DSC00958") ,
     "title": "Tiệc Bãi Biển (cos) #18",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1237,7 +1302,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-18",
-    "image": cloudinaryUrl("/20210505-DSC00790") ,
+    "image": cloudinaryUrl("/20210505-DSC00870") ,
     "title": "Tiệc Bãi Biển (cos) #19",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1245,7 +1310,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-19",
-    "image": cloudinaryUrl("/20210505-DSC00794") ,
+    "image": cloudinaryUrl("/20210505-DSC00719") ,
     "title": "Tiệc Bãi Biển (cos) #20",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1253,7 +1318,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-20",
-    "image": cloudinaryUrl("/20210505-DSC00806") ,
+    "image": cloudinaryUrl("/20210505-DSC00953") ,
     "title": "Tiệc Bãi Biển (cos) #21",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1261,7 +1326,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-21",
-    "image": cloudinaryUrl("/20210505-DSC00838") ,
+    "image": cloudinaryUrl("/20210505-DSC00731") ,
     "title": "Tiệc Bãi Biển (cos) #22",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1269,7 +1334,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-22",
-    "image": cloudinaryUrl("/20210505-DSC00841") ,
+    "image": cloudinaryUrl("/20210505-DSC00850") ,
     "title": "Tiệc Bãi Biển (cos) #23",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1277,7 +1342,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-23",
-    "image": cloudinaryUrl("/20210505-DSC00843") ,
+    "image": cloudinaryUrl("/20210505-DSC00769") ,
     "title": "Tiệc Bãi Biển (cos) #24",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1285,7 +1350,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-24",
-    "image": cloudinaryUrl("/20210505-DSC00849") ,
+    "image": cloudinaryUrl("/20210505-DSC00938") ,
     "title": "Tiệc Bãi Biển (cos) #25",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1293,7 +1358,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-25",
-    "image": cloudinaryUrl("/20210505-DSC00850") ,
+    "image": cloudinaryUrl("/20210505-DSC00681") ,
     "title": "Tiệc Bãi Biển (cos) #26",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1301,7 +1366,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-26",
-    "image": cloudinaryUrl("/20210505-DSC00864") ,
+    "image": cloudinaryUrl("/20210505-DSC00713") ,
     "title": "Tiệc Bãi Biển (cos) #27",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1309,7 +1374,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-27",
-    "image": cloudinaryUrl("/20210505-DSC00870") ,
+    "image": cloudinaryUrl("/20210505-DSC00849") ,
     "title": "Tiệc Bãi Biển (cos) #28",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1317,7 +1382,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-28",
-    "image": cloudinaryUrl("/20210505-DSC00876") ,
+    "image": cloudinaryUrl("/20210505-DSC00806") ,
     "title": "Tiệc Bãi Biển (cos) #29",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1325,7 +1390,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-29",
-    "image": cloudinaryUrl("/20210505-DSC00883") ,
+    "image": cloudinaryUrl("/20210505-DSC00676") ,
     "title": "Tiệc Bãi Biển (cos) #30",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1333,7 +1398,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-30",
-    "image": cloudinaryUrl("/20210505-DSC00886") ,
+    "image": cloudinaryUrl("/20210504-DSC00569") ,
     "title": "Tiệc Bãi Biển (cos) #31",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1341,7 +1406,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-31",
-    "image": cloudinaryUrl("/20210505-DSC00938") ,
+    "image": cloudinaryUrl("/20210505-DSC00739") ,
     "title": "Tiệc Bãi Biển (cos) #32",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1349,7 +1414,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-32",
-    "image": cloudinaryUrl("/20210505-DSC00939") ,
+    "image": cloudinaryUrl("/20210504-DSC00542") ,
     "title": "Tiệc Bãi Biển (cos) #33",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1357,7 +1422,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-33",
-    "image": cloudinaryUrl("/20210505-DSC00953") ,
+    "image": cloudinaryUrl("/20210505-DSC00939") ,
     "title": "Tiệc Bãi Biển (cos) #34",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1365,7 +1430,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-34",
-    "image": cloudinaryUrl("/20210505-DSC00957") ,
+    "image": cloudinaryUrl("/20210505-DSC00772") ,
     "title": "Tiệc Bãi Biển (cos) #35",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1373,7 +1438,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-35",
-    "image": cloudinaryUrl("/20210505-DSC00958") ,
+    "image": cloudinaryUrl("/20210505-DSC00671") ,
     "title": "Tiệc Bãi Biển (cos) #36",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1381,7 +1446,7 @@ export const allItems = [
   },
   {
     "id": "tiec-bai-bien-cos-36",
-    "image": cloudinaryUrl("/20210505-DSC00959") ,
+    "image": cloudinaryUrl("/20210504-DSC00553") ,
     "title": "Tiệc Bãi Biển (cos) #37",
     "category": "tiec-bai-bien-cos",
     "categoryLabel": "Tiệc Bãi Biển (cos)",
@@ -1389,7 +1454,7 @@ export const allItems = [
   },
   {
     "id": "tomoyo-cos-0",
-    "image": cloudinaryUrl("/DSC01244") ,
+    "image": cloudinaryUrl("/DSC01295") ,
     "title": "Tomoyo (cos) #1",
     "category": "tomoyo-cos",
     "categoryLabel": "Tomoyo (cos)",
@@ -1397,7 +1462,7 @@ export const allItems = [
   },
   {
     "id": "tomoyo-cos-1",
-    "image": cloudinaryUrl("/DSC01254") ,
+    "image": cloudinaryUrl("/DSC01289") ,
     "title": "Tomoyo (cos) #2",
     "category": "tomoyo-cos",
     "categoryLabel": "Tomoyo (cos)",
@@ -1405,7 +1470,7 @@ export const allItems = [
   },
   {
     "id": "tomoyo-cos-2",
-    "image": cloudinaryUrl("/DSC01259") ,
+    "image": cloudinaryUrl("/DSC01472") ,
     "title": "Tomoyo (cos) #3",
     "category": "tomoyo-cos",
     "categoryLabel": "Tomoyo (cos)",
@@ -1413,7 +1478,7 @@ export const allItems = [
   },
   {
     "id": "tomoyo-cos-3",
-    "image": cloudinaryUrl("/DSC01260") ,
+    "image": cloudinaryUrl("/DSC01480") ,
     "title": "Tomoyo (cos) #4",
     "category": "tomoyo-cos",
     "categoryLabel": "Tomoyo (cos)",
@@ -1421,7 +1486,7 @@ export const allItems = [
   },
   {
     "id": "tomoyo-cos-4",
-    "image": cloudinaryUrl("/DSC01262") ,
+    "image": cloudinaryUrl("/DSC01604") ,
     "title": "Tomoyo (cos) #5",
     "category": "tomoyo-cos",
     "categoryLabel": "Tomoyo (cos)",
@@ -1429,7 +1494,7 @@ export const allItems = [
   },
   {
     "id": "tomoyo-cos-5",
-    "image": cloudinaryUrl("/DSC01289") ,
+    "image": cloudinaryUrl("/DSC01423") ,
     "title": "Tomoyo (cos) #6",
     "category": "tomoyo-cos",
     "categoryLabel": "Tomoyo (cos)",
@@ -1437,7 +1502,7 @@ export const allItems = [
   },
   {
     "id": "tomoyo-cos-6",
-    "image": cloudinaryUrl("/DSC01295") ,
+    "image": cloudinaryUrl("/DSC01307") ,
     "title": "Tomoyo (cos) #7",
     "category": "tomoyo-cos",
     "categoryLabel": "Tomoyo (cos)",
@@ -1445,7 +1510,7 @@ export const allItems = [
   },
   {
     "id": "tomoyo-cos-7",
-    "image": cloudinaryUrl("/DSC01303-Enhanced-NR") ,
+    "image": cloudinaryUrl("/DSC01262") ,
     "title": "Tomoyo (cos) #8",
     "category": "tomoyo-cos",
     "categoryLabel": "Tomoyo (cos)",
@@ -1453,7 +1518,7 @@ export const allItems = [
   },
   {
     "id": "tomoyo-cos-8",
-    "image": cloudinaryUrl("/DSC01307") ,
+    "image": cloudinaryUrl("/DSC01370") ,
     "title": "Tomoyo (cos) #9",
     "category": "tomoyo-cos",
     "categoryLabel": "Tomoyo (cos)",
@@ -1461,7 +1526,7 @@ export const allItems = [
   },
   {
     "id": "tomoyo-cos-9",
-    "image": cloudinaryUrl("/DSC01370") ,
+    "image": cloudinaryUrl("/DSC01303-Enhanced-NR") ,
     "title": "Tomoyo (cos) #10",
     "category": "tomoyo-cos",
     "categoryLabel": "Tomoyo (cos)",
@@ -1469,7 +1534,7 @@ export const allItems = [
   },
   {
     "id": "tomoyo-cos-10",
-    "image": cloudinaryUrl("/DSC01423") ,
+    "image": cloudinaryUrl("/DSC01254") ,
     "title": "Tomoyo (cos) #11",
     "category": "tomoyo-cos",
     "categoryLabel": "Tomoyo (cos)",
@@ -1477,7 +1542,7 @@ export const allItems = [
   },
   {
     "id": "tomoyo-cos-11",
-    "image": cloudinaryUrl("/DSC01472") ,
+    "image": cloudinaryUrl("/DSC01260") ,
     "title": "Tomoyo (cos) #12",
     "category": "tomoyo-cos",
     "categoryLabel": "Tomoyo (cos)",
@@ -1485,7 +1550,7 @@ export const allItems = [
   },
   {
     "id": "tomoyo-cos-12",
-    "image": cloudinaryUrl("/DSC01480") ,
+    "image": cloudinaryUrl("/DSC01259") ,
     "title": "Tomoyo (cos) #13",
     "category": "tomoyo-cos",
     "categoryLabel": "Tomoyo (cos)",
@@ -1493,7 +1558,7 @@ export const allItems = [
   },
   {
     "id": "tomoyo-cos-13",
-    "image": cloudinaryUrl("/DSC01604") ,
+    "image": cloudinaryUrl("/DSC01244") ,
     "title": "Tomoyo (cos) #14",
     "category": "tomoyo-cos",
     "categoryLabel": "Tomoyo (cos)",
@@ -1501,7 +1566,7 @@ export const allItems = [
   },
   {
     "id": "vincom-mall-cos-0",
-    "image": cloudinaryUrl("/DSC00215") ,
+    "image": cloudinaryUrl("/DSC00656") ,
     "title": "Vincom Mall (cos) #1",
     "category": "vincom-mall-cos",
     "categoryLabel": "Vincom Mall (cos)",
@@ -1509,7 +1574,7 @@ export const allItems = [
   },
   {
     "id": "vincom-mall-cos-1",
-    "image": cloudinaryUrl("/DSC00226") ,
+    "image": cloudinaryUrl("/DSC00697") ,
     "title": "Vincom Mall (cos) #2",
     "category": "vincom-mall-cos",
     "categoryLabel": "Vincom Mall (cos)",
@@ -1517,7 +1582,7 @@ export const allItems = [
   },
   {
     "id": "vincom-mall-cos-2",
-    "image": cloudinaryUrl("/DSC00233") ,
+    "image": cloudinaryUrl("/DSC00758") ,
     "title": "Vincom Mall (cos) #3",
     "category": "vincom-mall-cos",
     "categoryLabel": "Vincom Mall (cos)",
@@ -1525,7 +1590,7 @@ export const allItems = [
   },
   {
     "id": "vincom-mall-cos-3",
-    "image": cloudinaryUrl("/DSC00245") ,
+    "image": cloudinaryUrl("/DSC00668") ,
     "title": "Vincom Mall (cos) #4",
     "category": "vincom-mall-cos",
     "categoryLabel": "Vincom Mall (cos)",
@@ -1533,7 +1598,7 @@ export const allItems = [
   },
   {
     "id": "vincom-mall-cos-4",
-    "image": cloudinaryUrl("/DSC00323") ,
+    "image": cloudinaryUrl("/DSC00657") ,
     "title": "Vincom Mall (cos) #5",
     "category": "vincom-mall-cos",
     "categoryLabel": "Vincom Mall (cos)",
@@ -1541,7 +1606,7 @@ export const allItems = [
   },
   {
     "id": "vincom-mall-cos-5",
-    "image": cloudinaryUrl("/DSC00389") ,
+    "image": cloudinaryUrl("/DSC00660") ,
     "title": "Vincom Mall (cos) #6",
     "category": "vincom-mall-cos",
     "categoryLabel": "Vincom Mall (cos)",
@@ -1549,7 +1614,7 @@ export const allItems = [
   },
   {
     "id": "vincom-mall-cos-6",
-    "image": cloudinaryUrl("/DSC00396") ,
+    "image": cloudinaryUrl("/DSC00708") ,
     "title": "Vincom Mall (cos) #7",
     "category": "vincom-mall-cos",
     "categoryLabel": "Vincom Mall (cos)",
@@ -1557,7 +1622,7 @@ export const allItems = [
   },
   {
     "id": "vincom-mall-cos-7",
-    "image": cloudinaryUrl("/DSC00509") ,
+    "image": cloudinaryUrl("/DSC00686") ,
     "title": "Vincom Mall (cos) #8",
     "category": "vincom-mall-cos",
     "categoryLabel": "Vincom Mall (cos)",
@@ -1565,7 +1630,7 @@ export const allItems = [
   },
   {
     "id": "vincom-mall-cos-8",
-    "image": cloudinaryUrl("/DSC00656") ,
+    "image": cloudinaryUrl("/DSC00673") ,
     "title": "Vincom Mall (cos) #9",
     "category": "vincom-mall-cos",
     "categoryLabel": "Vincom Mall (cos)",
@@ -1573,7 +1638,7 @@ export const allItems = [
   },
   {
     "id": "vincom-mall-cos-9",
-    "image": cloudinaryUrl("/DSC00657") ,
+    "image": cloudinaryUrl("/DSC00691-Enhanced-NR") ,
     "title": "Vincom Mall (cos) #10",
     "category": "vincom-mall-cos",
     "categoryLabel": "Vincom Mall (cos)",
@@ -1581,7 +1646,7 @@ export const allItems = [
   },
   {
     "id": "vincom-mall-cos-10",
-    "image": cloudinaryUrl("/DSC00660") ,
+    "image": cloudinaryUrl("/DSC00509") ,
     "title": "Vincom Mall (cos) #11",
     "category": "vincom-mall-cos",
     "categoryLabel": "Vincom Mall (cos)",
@@ -1589,7 +1654,7 @@ export const allItems = [
   },
   {
     "id": "vincom-mall-cos-11",
-    "image": cloudinaryUrl("/DSC00668") ,
+    "image": cloudinaryUrl("/DSC00323") ,
     "title": "Vincom Mall (cos) #12",
     "category": "vincom-mall-cos",
     "categoryLabel": "Vincom Mall (cos)",
@@ -1597,7 +1662,7 @@ export const allItems = [
   },
   {
     "id": "vincom-mall-cos-12",
-    "image": cloudinaryUrl("/DSC00673") ,
+    "image": cloudinaryUrl("/DSC00389") ,
     "title": "Vincom Mall (cos) #13",
     "category": "vincom-mall-cos",
     "categoryLabel": "Vincom Mall (cos)",
@@ -1605,7 +1670,7 @@ export const allItems = [
   },
   {
     "id": "vincom-mall-cos-13",
-    "image": cloudinaryUrl("/DSC00686") ,
+    "image": cloudinaryUrl("/DSC00396") ,
     "title": "Vincom Mall (cos) #14",
     "category": "vincom-mall-cos",
     "categoryLabel": "Vincom Mall (cos)",
@@ -1613,7 +1678,7 @@ export const allItems = [
   },
   {
     "id": "vincom-mall-cos-14",
-    "image": cloudinaryUrl("/DSC00691-Enhanced-NR") ,
+    "image": cloudinaryUrl("/DSC00245") ,
     "title": "Vincom Mall (cos) #15",
     "category": "vincom-mall-cos",
     "categoryLabel": "Vincom Mall (cos)",
@@ -1621,7 +1686,7 @@ export const allItems = [
   },
   {
     "id": "vincom-mall-cos-15",
-    "image": cloudinaryUrl("/DSC00697") ,
+    "image": cloudinaryUrl("/DSC00233") ,
     "title": "Vincom Mall (cos) #16",
     "category": "vincom-mall-cos",
     "categoryLabel": "Vincom Mall (cos)",
@@ -1629,7 +1694,7 @@ export const allItems = [
   },
   {
     "id": "vincom-mall-cos-16",
-    "image": cloudinaryUrl("/DSC00708") ,
+    "image": cloudinaryUrl("/DSC00226") ,
     "title": "Vincom Mall (cos) #17",
     "category": "vincom-mall-cos",
     "categoryLabel": "Vincom Mall (cos)",
@@ -1637,7 +1702,7 @@ export const allItems = [
   },
   {
     "id": "vincom-mall-cos-17",
-    "image": cloudinaryUrl("/DSC00758") ,
+    "image": cloudinaryUrl("/DSC00215") ,
     "title": "Vincom Mall (cos) #18",
     "category": "vincom-mall-cos",
     "categoryLabel": "Vincom Mall (cos)",
